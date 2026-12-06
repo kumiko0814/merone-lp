@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net 'sha256-mxtknr8XJ423PFnO7fzy9Mv6+GPM6Xriu647v0zzSB4='; style-src 'unsafe-inline'; img-src https://inrvprlyobghviklulcv.supabase.co blob: data:; media-src https://inrvprlyobghviklulcv.supabase.co blob:; connect-src https://inrvprlyobghviklulcv.supabase.co wss://inrvprlyobghviklulcv.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net 'sha256-MftoYWeHfYgCC17F7cbAfyci/VFAjstBCJm7+Ej8sNc='; style-src 'unsafe-inline'; img-src https://inrvprlyobghviklulcv.supabase.co blob: data:; media-src https://inrvprlyobghviklulcv.supabase.co blob:; connect-src https://inrvprlyobghviklulcv.supabase.co wss://inrvprlyobghviklulcv.supabase.co; base-uri 'none'; form-action 'none'">
 <title>チャレンジ トークルーム</title><style>
 html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 /* レイアウト：スマホ1列（最大460px）。Meroneのトンマナ＝ブルー×パープル×ピンクのレインボーグラデ、白い面、ネイビーの見出し、游ゴシック。明るい1テーマで固定 */
@@ -269,6 +269,7 @@ function renderTop(){
   if(S.notes.size) h+='<div class="toprow"><span class="lab b">ノート</span><div class="chips">'+[...S.notes.values()].map(n=>'<button class="chip" data-act="note-go" data-v="'+esc(n.id)+'">'+esc(n.title)+'</button>').join("")+'</div></div>';
   let line="";
   if(i<0) line=rk.slice(0,3).map((x,k)=>(k+1)+"位 "+x.n+" "+x.p.total+"pt").join("　")||"ベスト3のプレゼントを見る";
+  else if(rk[i].p.total===0) line="まだ0pt　自己紹介を書くと"+pts().intro+"pt入ります";
   else if(i<3) line="いま"+(i+1)+"位（"+rk[i].p.total+"pt）　"+PR[i]+"の順位です";
   else line="いま"+(i+1)+"位（"+rk[i].p.total+"pt）　3位まであと"+(rk[2].p.total-rk[i].p.total+1)+"pt";
   h+='<div class="toprow"><span class="lab g">ベスト3</span><button class="ann" data-act="tab" data-v="rank">'+esc(line)+'</button></div>';
@@ -279,7 +280,7 @@ function renderRank(){
   let h='<div class="box"><h2>ベスト3のプレゼント</h2><p class="note">4日間のポイント上位3名さまにお贈りします。</p>'+PR.map((p,k)=>'<div class="prize"><div class="medal'+(k?" m"+(k+1):"")+'">'+(k+1)+'位</div><div><b>'+esc(p)+'</b><span>＋ スクール大幅割引</span></div></div>').join("")+'</div>';
   if(i>=0){
     const my=rk[i].p, third=rk[Math.min(2,rk.length-1)].p.total, gap=i<3?0:third-my.total+1, pct=i<3?100:Math.max(6,Math.round(my.total/(third+1)*100));
-    h+='<div class="mine"><span>'+esc(S.me.name)+'さんのいま</span><span class="big">'+(i+1)+'位　'+my.total+'pt</span><div class="bar"><i style="width:'+pct+'%"></i></div><span>'+(i<3?esc(PR[i])+"の順位です。この調子で進めましょう。":"3位まであと"+gap+"pt。その日の課題を出すと"+P.sub+"pt入ります。")+'</span></div>';
+    h+='<div class="mine"><span>'+esc(S.me.name)+'さんのいま</span><span class="big">'+(my.total>0?(i+1)+'位　':'')+my.total+'pt</span><div class="bar"><i style="width:'+(my.total>0?pct:6)+'%"></i></div><span>'+(my.total===0?"自己紹介を書くと"+P.intro+"pt入ります。":i<3?esc(PR[i])+"の順位です。この調子で進めましょう。":"3位まであと"+gap+"pt。その日の課題を出すと"+P.sub+"pt入ります。")+'</span></div>';
     const mine=allMsgs().filter(m=>m.by===S.me.id&&alive(m)), staffNotes=[...S.notes.values()].filter(n=>isStaffR(roleOf(n.by))), staffPolls=allMsgs().filter(m=>m.kind==="poll"&&alive(m)&&isStaffR(roleOf(m.by)));
     const today=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Tokyo"}), liveToday=S.live.some(l=>l.m===S.me.id&&l.d===today);
     const todo=[
@@ -293,7 +294,7 @@ function renderRank(){
       '<div class="todo"><span class="ck'+(liveToday?" on":"")+'">'+(liveToday?"✓":"")+'</span><span>ライブに参加して、合言葉を入れる　<b>+'+P.live+'</b></span>'+(liveToday?'<span class="note">今日はすみ</span>':'<span class="note">毎晩21:00</span>')+'</div>'+
       (liveToday?'':'<div class="grow"><input type="text" id="word" placeholder="今日の合言葉" aria-label="今日の合言葉"><button class="btn sub" data-act="word-send">送る</button></div>')+'</div>';
   }
-  h+='<div class="box"><h2>いまの順位</h2>'+(rk.map((x,k)=>'<div class="rk'+(k<3?" top":"")+(x.id===S.me.id?" self":"")+'"><span class="no">'+(k+1)+'</span><span><b>'+esc(x.n)+'</b>'+(k<3?'<span class="tag y">'+esc(PR[k])+'</span>':'')+'</span><b>'+x.p.total+'pt</b></div>').join("")||'<p class="note">まだ参加者がいません。</p>')+
+  h+='<div class="box"><h2>いまの順位</h2>'+(rk.map((x,k)=>'<div class="rk'+(k<3&&x.p.total>0?" top":"")+(x.id===S.me.id?" self":"")+'"><span class="no">'+(k+1)+'</span><span><b>'+esc(x.n)+'</b>'+(k<3&&x.p.total>0?'<span class="tag y">'+esc(PR[k])+'</span>':'')+'</span><b>'+x.p.total+'pt</b></div>').join("")||'<p class="note">まだ参加者がいません。</p>')+
     '<p class="note">配点：自己紹介'+P.intro+'・課題の提出'+P.sub+'・仲間へのコメント'+P.com+'・ノートのスタンプ'+P.note+'・投票'+P.vote+'・ライブ参加'+P.live+'</p></div>';
   $("rank").innerHTML=h;
 }
