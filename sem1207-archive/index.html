@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12/7 勉強会アーカイブ</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{
+  --bg:#f1f7fb; --navy:#26405f; --navy2:#1d3149;
+  --pink:#cf8f9c; --pink2:#b06f7d; --pinkbg:#fbeef1;
+  --blue:#7fb0d2; --text:#4a4446; --muted:#7f8c9a; --line:#d9e5ee;
+  color-scheme:light;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:"Yu Gothic","YuGothic","游ゴシック","Hiragino Kaku Gothic ProN","Hiragino Sans",sans-serif; background:#fff; color:var(--text); font-size:15px; line-height:2; -webkit-font-smoothing:antialiased; overflow-x:hidden; padding-bottom:96px;}
+.wrap{max-width:680px; margin:0 auto; padding:0 20px;}
+header.site{background:var(--navy2); color:#fff; padding:12px 18px; text-align:center;}
+header.site .lg{font-size:13px; font-weight:800; letter-spacing:.14em; color:#f3cdd7;}
+.hero{background:linear-gradient(168deg,#eaf3fa 0%,#f7fafc 46%,#fbeef1 100%); text-align:center; padding:40px 0 34px;}
+.hero .chip{display:inline-block; background:var(--navy); color:#fff; border-radius:999px; padding:6px 20px; font-size:12px; font-weight:700; letter-spacing:.14em; margin-bottom:14px;}
+.hero h1{color:var(--navy2); font-size:clamp(22px,6.2vw,32px); line-height:1.5; font-weight:800;}
+.hero h1 .em{color:var(--pink2);}
+.hero p.l{font-size:13.5px; margin-top:10px;}
+.deadline{margin-top:16px; display:inline-block; background:#fff; border:1.5px solid #ecd0d6; border-radius:14px; padding:10px 22px;}
+.deadline b{color:var(--pink2); font-size:15px; font-weight:800;}
+.deadline .cd{display:block; font-size:12.5px; color:var(--navy2); font-weight:800; margin-top:2px;}
+section{padding:48px 0;}
+section.alt{background:var(--bg);}
+section.altpink{background:var(--pinkbg);}
+.eyebrow{text-align:center; font-size:clamp(20px,5.4vw,26px); letter-spacing:.2em; color:var(--navy2); font-weight:800;}
+.eyebrow::after{content:""; display:block; width:52px; height:4px; border-radius:2px; margin:12px auto 0; background:linear-gradient(90deg,var(--pink2),var(--blue));}
+.sectitle{text-align:center; font-size:clamp(17px,4.8vw,22px); color:var(--navy2); font-weight:800; line-height:1.8; margin-top:16px;}
+.seclead{text-align:center; font-size:12.5px; color:var(--muted); margin-top:6px;}
+.vd{position:relative; width:100%; aspect-ratio:16/9; background:#1d3149; border-radius:18px; overflow:hidden; box-shadow:0 12px 34px rgba(38,64,95,.18); margin-top:24px;}
+@supports not (aspect-ratio:16/9){.vd{height:0; padding-top:56.25%;}}
+.vd iframe{position:absolute; top:0; left:0; right:0; bottom:0; width:100%; height:100%; border:0;}
+.vd .soon{position:absolute; top:0; left:0; right:0; bottom:0; display:flex; align-items:center; justify-content:center; color:#dbe7f1; font-size:14px; font-weight:700; text-align:center; padding:0 20px;}
+.vnote{font-size:12px; color:var(--muted); text-align:center; margin-top:10px;}
+.expired{display:none; margin-top:24px; background:#fff; border:1.5px solid var(--line); border-radius:16px; padding:18px 20px; text-align:center; font-size:14px; font-weight:700; color:var(--navy2);}
+
+/* 要点まとめ */
+.digest{display:grid; gap:12px; margin-top:24px;}
+.dg{background:#fff; border:1px solid var(--line); border-radius:18px; padding:16px 18px; box-shadow:0 6px 18px rgba(38,64,95,.07);}
+.dg .hd{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;}
+.dg .no{flex:none; font-size:11.5px; font-weight:800; letter-spacing:.1em; color:#fff; background:var(--navy); border-radius:999px; padding:0 11px; line-height:2;}
+.dg h3{font-size:16px; color:var(--navy2); line-height:1.7; flex:1 1 200px; min-width:0;}
+.dg ul{list-style:none; margin-top:6px;}
+.dg li{position:relative; padding-left:16px; font-size:14px; line-height:1.9; margin-top:4px;}
+.dg li::before{content:""; position:absolute; left:2px; top:.8em; width:7px; height:7px; border-radius:50%; background:var(--pink);}
+.jump{display:inline-flex; align-items:center; gap:8px; margin-top:10px; background:var(--bg); border:1px solid var(--line); border-radius:999px; padding:4px 16px; font:inherit; font-size:13px; font-weight:800; color:var(--navy); cursor:pointer; line-height:1.9;}
+.jump .t{color:var(--pink2); font-variant-numeric:tabular-nums;}
+.picks{margin-top:26px; background:var(--navy2); color:#fff; border-radius:18px; padding:18px 18px 14px;}
+.picks h3{font-size:15px; letter-spacing:.06em; color:#f7d9df; text-align:center;}
+.picks p{font-size:12.5px; text-align:center; color:#d5e1ec; margin-top:2px;}
+.picks ol{list-style:none; margin-top:8px;}
+.picks li{border-top:1px solid rgba(255,255,255,.16);}
+.picks li:first-child{border-top:0;}
+.picks button{display:flex; gap:12px; align-items:baseline; width:100%; background:none; border:0; padding:10px 2px; font:inherit; font-size:14px; color:#fff; text-align:left; cursor:pointer; line-height:1.7;}
+.picks button .t{flex:none; min-width:62px; font-weight:800; color:#f7d9df; font-variant-numeric:tabular-nums;}
+.picks button small{display:block; font-size:12px; color:#c9d7e4;}
+
+/* 目次（時間を押すと、その場面から再生） */
+.chap{display:none; margin-top:16px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:6px 16px 10px;}
+.chap summary{cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 0 8px; font-size:14.5px; font-weight:800; color:var(--navy2); line-height:1.6;}
+.chap summary::-webkit-details-marker{display:none;}
+.chap summary small{display:block; font-size:12px; font-weight:700; color:var(--muted);}
+.chap summary::after{content:"＋"; flex:none; color:var(--pink2); font-size:18px;}
+.chap[open] summary::after{content:"－";}
+.chap ol{list-style:none;}
+.chap li{border-top:1px solid #eef3f7;}
+.chap button{display:flex; gap:12px; align-items:baseline; width:100%; background:none; border:0; padding:9px 2px; font:inherit; font-size:14px; color:var(--text); text-align:left; cursor:pointer; line-height:1.7;}
+.chap button .t{flex:none; min-width:62px; font-weight:800; color:var(--pink2); font-variant-numeric:tabular-nums;}
+.hint{font-size:12px; color:var(--muted); margin-top:12px; text-align:center;}
+
+.seat{margin-top:12px; display:inline-flex; flex-wrap:wrap; justify-content:center; max-width:100%; align-items:center; gap:6px 10px; background:var(--navy2); color:#fff; border-radius:24px; padding:7px 10px 7px 16px; font-size:13px; font-weight:800; letter-spacing:.04em;}
+.seat .left{background:#fff; color:var(--pink2); border-radius:999px; padding:2px 14px; font-size:14px;}
+.seat .left b{font-size:19px; margin:0 2px;}
+.gifts{display:grid; gap:12px; margin-top:22px;}
+.gift{display:flex; gap:14px; align-items:flex-start; background:#fff; border:1px solid #f0d9de; border-radius:18px; padding:16px 18px; text-align:left; box-shadow:0 6px 18px rgba(176,111,125,.10);}
+.gift > div:last-child{min-width:0;}
+.gift .no{flex:none; width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,#b06f7d,#cf8f9c); color:#fff; font-weight:800; font-size:12px; line-height:1.15; display:flex; flex-direction:column; align-items:center; justify-content:center; letter-spacing:.06em;}
+.gift .no b{font-size:17px;}
+.gift h3{font-size:16.5px; color:var(--navy2); line-height:1.6;}
+.gift h3 .yen{color:var(--pink2); font-size:19px;}
+.gift p{font-size:13px; line-height:1.9; margin-top:2px;}
+.gift .until{display:inline-block; margin-top:6px; font-size:11.5px; font-weight:800; color:var(--navy); background:var(--bg); border-radius:999px; padding:1px 12px;}
+.seatbox{margin:22px auto 0; max-width:420px; background:var(--navy2); color:#fff; border-radius:18px; padding:14px 18px; text-align:center; font-weight:800; line-height:1.7;}
+.seatbox .a{font-size:13px; letter-spacing:.08em; color:#f3cdd7;}
+.seatbox .b{font-size:19px;}
+.seatbox .b b{font-size:30px; color:#f7d9df; margin:0 4px;}
+.fine{font-size:11px; color:#8f8488; line-height:1.8; margin-top:14px; text-align:center;}
+.words{display:grid; gap:10px; max-width:480px; margin:22px auto 0; text-align:left;}
+.word{display:flex; gap:14px; align-items:center; background:#fff; border:1px solid #f0d9de; border-radius:16px; padding:12px 16px;}
+.word b{flex:none; min-width:74px; text-align:center; background:linear-gradient(135deg,#b06f7d,#cf8f9c); color:#fff; border-radius:999px; padding:2px 0; font-size:16px; letter-spacing:.08em;}
+.word span{font-size:13.5px; line-height:1.8; min-width:0;}
+.ghostbtn{display:inline-block; background:#fff; color:var(--navy); border:2px solid #cdd8e4; border-radius:999px; padding:9px 22px; font-size:13.5px; font-weight:800; text-decoration:none; margin:8px 4px 0;}
+footer{text-align:center; font-size:11.5px; color:var(--muted); padding:26px 16px 10px;}
+#ctaFix{position:fixed; left:0; right:0; bottom:0; z-index:60; background:rgba(29,49,73,.97); color:#fff; text-align:center; font-size:13px; font-weight:800; line-height:1.7; padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));}
+#ctaFix b{color:#f7d9df; font-size:14.5px;}
+</style>
+</head>
+<body>
+<header class="site"><div class="lg">Re:che 勉強会</div></header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="chip">アーカイブ限定公開</div>
+    <h1>12/7 メルカリ勉強会＆<br>スクール説明会<br><span class="em">アーカイブ配信</span></h1>
+    <p class="l">当日の2時間を、要点まとめと目次つきでお届けします。</p>
+    <div class="deadline">
+      <b id="endLabel"></b>
+      <span class="cd" id="cd"></span>
+    </div>
+    <div><span class="seat"><span>今回のご入会は 先着<span class="js-total">8</span>名さま限定</span><span class="left">残り<b class="js-left">3</b>名さま</span></span></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">DIGEST</div>
+    <p class="sectitle">3分で読める、当日のお話</p>
+    <p class="seclead">お時間がない方は、こちらを読むだけで全体の流れがわかります</p>
+    <div class="digest" id="digest"></div>
+    <div class="picks" id="picks">
+      <h3>動画を見るなら、まずこの3か所</h3>
+      <p>時間を押すと、その場面から再生されます</p>
+      <ol></ol>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="eyebrow">MOVIE</div>
+    <p class="sectitle">勉強会＆スクール説明会（全編）</p>
+    <p class="seclead">約2時間。目次の時間を押すと、見たい場面から再生できます</p>
+    <div class="vd" id="vbox"></div>
+    <p class="vnote" id="vnote">音が出ます。イヤホンがあると聞き取りやすいです。</p>
+    <div id="chaps"></div>
+    <p class="hint" id="chint">時間を押すと、その場面から再生されます。</p>
+    <div class="expired" id="exp">アーカイブの公開は終了しました。ご質問は、LINEからいつでもどうぞ。</div>
+  </div>
+</section>
+
+<section class="altpink">
+  <div class="wrap">
+    <div class="eyebrow">SPECIAL</div>
+    <p class="sectitle">今回の勉強会からご入会の方への特典</p>
+    <p class="seclead">動画の中でお話ししている特典を、こちらにまとめました</p>
+    <div class="gifts">
+      <div class="gift"><div class="no">特典<b>1</b></div><div>
+        <h3>ご入学金 <span class="yen">18万円引き</span></h3>
+        <p>今回の勉強会からご入会の方だけの、特別なご案内です。</p></div></div>
+      <div class="gift"><div class="no">特典<b>2</b></div><div>
+        <h3>Amazonギフト券 <span class="yen">1万円分</span></h3>
+        <p>お申し込みの方全員にプレゼントします。</p>
+        <span class="until"><span class="js-gift"></span>までのお申し込みが対象</span></div></div>
+      <div class="gift"><div class="no">特典<b>3</b></div><div>
+        <h3>ブックオフパック <span class="yen">1箱</span></h3>
+        <p>最初の仕入れ1箱分をプレゼントします。古物商許可がなくても受け取れます。</p>
+        <span class="until"><span class="js-gift"></span>までのお申し込みが対象</span></div></div>
+      <div class="gift"><div class="no">特典<b>4</b></div><div>
+        <h3>森川の集中フォローアップ</h3>
+        <p>通常、森川による添削はありません。今回ご入会の方は、森川が直接やりとりするグループにご招待します。</p></div></div>
+    </div>
+    <div class="seatbox"><div class="a">先着<span class="js-total">8</span>名さま限定</div><div class="b">残り<b class="js-left">3</b>名さま</div></div>
+    <p class="fine">本キャンペーンは株式会社Meroneによる提供です。Amazon.co.jpは本キャンペーンのスポンサーではありません。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="text-align:center;">
+    <div class="eyebrow">JOIN</div>
+    <p class="sectitle">気になった方は、LINEでひとこと</p>
+    <p class="seclead">このページが届いたLINEに戻って、あてはまる言葉をひとつお送りください</p>
+    <div class="words">
+      <div class="word"><b>入会</b><span>お申し込みの方。お支払い方法は、あとから決めても大丈夫です。</span></div>
+      <div class="word"><b>相談</b><span>入会したい気持ちがあり、お支払い方法を相談したい方。</span></div>
+      <div class="word"><b>迷い</b><span>気持ちの面で迷っている方。森川が直接お返事します。</span></div>
+    </div>
+    <p style="font-size:13px; margin-top:16px;">お支払いは、分割・ローン・頭金払いなど、ご事情に合わせて一緒に決められます。</p>
+    <div style="margin-top:14px;">
+      <a class="ghostbtn" href="https://kumiko0814.github.io/reche-faq/" target="_blank" rel="noopener">よくあるご質問</a>
+      <a class="ghostbtn" href="https://lp.merone.jp/reche-interview/" target="_blank" rel="noopener">生徒のインタビュー</a>
+      <a class="ghostbtn" href="https://lp.merone.jp/reche-pamphlet/" target="_blank" rel="noopener">スクールのパンフレット</a>
+    </div>
+  </div>
+</section>
+
+<footer>Re:che（運営：株式会社Merone）</footer>
+
+<div id="ctaFix">このページが届いたLINEに<br><b>「入会」「相談」「迷い」</b>のどれかをお送りください</div>
+
+<script>
+/* ▼動画ID・公開期限・人数・特典の期限はここだけ直せば反映されます */
+var VIDEO="8lLLO-olkzk";  // YouTube の動画ID（例：https://youtu.be/XXXXXXXXXXX の XXXXXXXXXXX）
+var END=new Date("2026-12-08T23:59:00+09:00").getTime();
+var END_LABEL="公開は 12月8日（火）23:59 まで";
+var GIFT_UNTIL="12/8（火）";
+var SEATS_TOTAL=8, SEATS_LEFT=3;
+document.querySelectorAll(".js-total").forEach(function(e){ e.textContent=SEATS_TOTAL; });
+document.querySelectorAll(".js-left").forEach(function(e){ e.textContent=SEATS_LEFT; });
+document.querySelectorAll(".js-gift").forEach(function(e){ e.textContent=GIFT_UNTIL; });
+document.getElementById("endLabel").textContent=END_LABEL;
+
+/* 要点まとめ：[見出し, 再生開始の時間, [要点…]] */
+var DIGEST=[
+  ["はじめに：この時期に始める理由","8:18",[
+    "11月〜1月は、ふだんの月の約2倍売れやすい時期というお話",
+    "メルカリが初めての方、評価0の方でも大丈夫な理由",
+    "76歳で始めた森川の母が、1か月半で家の不要品を約50万円分販売したお話"]],
+  ["持ち帰ってほしい2つのこと","14:57",[
+    "ひとつめは、「自分にはできないかも」をいったん置いて聞くこと",
+    "ふたつめは、「これは売れない」を自分で決めないこと。お箸のセットや参考書、壊れたパソコンにも買い手がつく理由をお話ししています",
+    "写真は完璧でなくて大丈夫です。出品して5分で売れた方の実例もご紹介しています"]],
+  ["1日30分で取り組んだ方たちの1週間","16:26",[
+    "メルカリ初心者の方が、家の不要品だけで1週間に7,000円〜3万3,000円分を販売した記録",
+    "森川がLINEで添削しているやりとりを、そのままお見せしています"]],
+  ["ほかでは聞きにくい、メルカリと確定申告","26:18",[
+    "家の不要品を売ったときの、確定申告の考え方",
+    "副業の経費を申告すると税金が戻る仕組み（年収300万円のモデルケースで説明）",
+    "副業が禁止の会社にお勤めの方が、不要品の販売から始められる理由"]],
+  ["出品が楽になるAIの使い方","42:46",[
+    "商品名を入れるだけで、タイトル・説明文・価格の目安が出るツール",
+    "ChatGPTに、値下げする商品や文章を考えてもらう方法",
+    "夜に撮った写真の影や暗さを整える方法"]],
+  ["スクール Re:che のご説明","49:35",[
+    "定価12万円台のバッグを1,100円で仕入れられる理由（企業の余剰在庫を、提携先から直接仕入れる仕組み）",
+    "仕入れ先は5社と、1点から選べる自社サイト。写真と説明文もそのまま使えます",
+    "生徒1人に講師3人以上の個別グループ、自分専用のカルテ、弁護士・税理士への相談",
+    "受講期間は無期限で、追加の費用はありません"]],
+  ["特別なご案内と、質疑応答","1:15:37",[
+    "今回の特典と費用、お支払い方法（分割・ローン・頭金払いなど）",
+    "質疑応答では、ローンの不安、古物商許可、売れ残ったときのサポートなど、約20のご質問にお答えしています"]]
+];
+/* まずこの3か所：[時間, 見出し, 補足] */
+var PICKS=[
+  ["16:26","初心者の方たちの1週間と、写真のハードル","約8分"],
+  ["1:15:37","今回の特別なご案内と、お申し込み方法","約6分"],
+  ["1:47:22","仕入れ先・福利厚生・特典・費用をまとめておさらい","約3分"]
+];
+/* 目次：[パートの名前, 補足, [[時間, 見出し]…]] */
+var PARTS=[
+  ["前半｜メルカリ勉強会","0:00〜 約50分",[
+    ["0:00","はじめに・今日の流れ"],
+    ["2:48","自己紹介と、Meroneが大切にしていること"],
+    ["8:18","今日のテーマ：11〜12月はメルカリがよく売れる時期"],
+    ["10:56","76歳で始めた森川の母のお話"],
+    ["13:10","なぜ今の時期に始めるとよいのか"],
+    ["14:21","3人のお子さんがいる介護職の方の実例"],
+    ["14:57","今日のお約束（「できないかも」をいったん置く）"],
+    ["16:26","1日30分・家の不要品で取り組んだ方たちの1週間"],
+    ["18:00","写真は完璧でなくて大丈夫（出品して5分で売れた例）"],
+    ["19:57","「こんな物も売れるの？」の実例"],
+    ["21:55","壊れた物や古い物に買い手がつく理由"],
+    ["26:18","メルカリと確定申告のお話"],
+    ["29:16","家の不要品を売ったときの確定申告"],
+    ["33:10","副業の経費と、税金が戻る仕組み"],
+    ["39:33","モデルケースを画面つきで2分おさらい"],
+    ["41:35","副業が禁止の会社でも、不要品の販売ができる理由"],
+    ["42:46","AIツールのご紹介（タイトル・説明文・価格の目安を自動で）"],
+    ["44:57","ChatGPTに値下げや文章を考えてもらう"],
+    ["46:58","夜に撮った写真の影や暗さを整える"]
+  ]],
+  ["中盤｜スクール Re:che のご説明","49:35〜 約35分",[
+    ["49:35","最初にお伝えしたいこと"],
+    ["50:59","仕入れ値クイズ（定価12万円台のバッグはいくら？）"],
+    ["53:49","なぜ安く仕入れられるのか（企業の余剰在庫のお話）"],
+    ["56:00","スクールが大事にしていること"],
+    ["57:14","オンライン教材と、仕入れ先5社のご紹介"],
+    ["58:54","1点から選べる自社サイト（写真・説明文つき）"],
+    ["1:02:12","現地の買い付け会・オンラインの競り会"],
+    ["1:03:17","仕入れ先の一覧と、古物商許可について"],
+    ["1:04:25","サポート体制（生徒1人に講師3人以上）"],
+    ["1:06:08","月1回の勉強会と、過去のアーカイブ"],
+    ["1:06:40","自分専用のカルテ（実物を公開）"],
+    ["1:09:50","始めてからの進み方"],
+    ["1:10:37","イベント・表彰のご紹介"],
+    ["1:11:57","福利厚生（弁護士・税理士への相談など）"],
+    ["1:14:05","パートナー制度（ご家族やお友達も一緒に）"],
+    ["1:15:37","今回の特別なご案内"],
+    ["1:17:32","費用と分割払いについて"],
+    ["1:18:30","売れ残ったときのサポート"],
+    ["1:19:06","お支払い方法"],
+    ["1:20:01","スクール生の平均（受講料を回収するまでの期間）"],
+    ["1:20:46","お申し込み方法（LINEに「入会」「相談」「迷い」）"]
+  ]],
+  ["後半｜質疑応答","1:23:49〜 約35分",[
+    ["1:23:49","スクールの期間はどのくらいですか"],
+    ["1:25:40","eBayなど海外販売のサポートはありますか"],
+    ["1:26:50","振込での分割払いはできますか"],
+    ["1:28:55","入会したら、いつから始められますか"],
+    ["1:29:28","不要品の販売は副業にあたりますか"],
+    ["1:30:33","教材を全部見てからでないと始められませんか"],
+    ["1:32:04","学んだあとも続けられますか"],
+    ["1:32:51","入会後の手続きの流れ"],
+    ["1:37:21","ローンが組めるか不安です"],
+    ["1:37:55","特典のブックオフパックに古物商許可は必要ですか"],
+    ["1:38:38","スポーツブランドの仕入れはありますか"],
+    ["1:38:56","古物商許可があるとできること"],
+    ["1:40:13","頭金払いとは"],
+    ["1:40:58","カードの枠が足りないとき"],
+    ["1:41:54","古物商許可の取得にかかる期間と費用"],
+    ["1:45:47","売上50万円までどのくらいかかりますか"],
+    ["1:47:22","仕入れ先・福利厚生・特典・費用をまとめておさらい"],
+    ["1:50:37","売れ残りサポートの金額は決まっていますか"],
+    ["1:52:26","梱包・発送だけ外注している人はいますか"],
+    ["1:55:43","お店を回って仕入れる必要はありますか"],
+    ["1:58:18","さいごに"]
+  ]]
+];
+(function(){
+  function sec(t){ var p=t.split(":").map(Number); return p.length===3 ? p[0]*3600+p[1]*60+p[2] : p[0]*60+p[1]; }
+  var vbox=document.getElementById("vbox"), live=true;
+  function mount(start){
+    if(!live) return;
+    if(!VIDEO){ vbox.innerHTML='<div class="soon">動画はただいま準備中です。<br>もうしばらくお待ちください。</div>'; return; }
+    vbox.innerHTML='<iframe src="https://www.youtube.com/embed/'+VIDEO+'?rel=0'+(start?('&start='+start+'&autoplay=1'):'')+'" title="12/7 勉強会の動画" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+  }
+  function go(t){ mount(sec(t)); vbox.scrollIntoView({behavior:"smooth",block:"center"}); }
+  function tbtn(cls,t,label,sub){
+    var b=document.createElement("button"); b.type="button"; if(cls) b.className=cls;
+    var s=document.createElement("span"); s.className="t"; s.textContent=t; b.appendChild(s);
+    var x=document.createElement("span"); x.className="x"; x.textContent=label; b.appendChild(x);
+    if(sub){ var sm=document.createElement("small"); sm.textContent=sub; x.appendChild(sm); }
+    b.onclick=function(){ go(t); }; return b;
+  }
+  /* 要点まとめ */
+  var dg=document.getElementById("digest");
+  DIGEST.forEach(function(d,i){
+    var c=document.createElement("div"); c.className="dg";
+    var hd=document.createElement("div"); hd.className="hd";
+    var no=document.createElement("span"); no.className="no"; no.textContent="POINT "+(i+1); hd.appendChild(no);
+    var h=document.createElement("h3"); h.textContent=d[0]; hd.appendChild(h); c.appendChild(hd);
+    var ul=document.createElement("ul"); d[2].forEach(function(x){ var li=document.createElement("li"); li.textContent=x; ul.appendChild(li); }); c.appendChild(ul);
+    var j=tbtn("jump",d[1],"から動画で見る"); j.classList.add("js-jump"); c.appendChild(j);
+    dg.appendChild(c);
+  });
+  var pk=document.querySelector("#picks ol");
+  PICKS.forEach(function(p){ var li=document.createElement("li"); li.appendChild(tbtn("",p[0],p[1],p[2])); pk.appendChild(li); });
+  /* 目次 */
+  var cw=document.getElementById("chaps");
+  PARTS.forEach(function(p,i){
+    var d=document.createElement("details"); d.className="chap"; d.style.display="block"; if(i===0) d.open=true;
+    var s=document.createElement("summary"); var sp=document.createElement("span"); sp.textContent=p[0];
+    var sm=document.createElement("small"); sm.textContent=p[1]+"・"+p[2].length+"項目"; sp.appendChild(sm); s.appendChild(sp); d.appendChild(s);
+    var ol=document.createElement("ol"); p[2].forEach(function(c){ var li=document.createElement("li"); li.appendChild(tbtn("",c[0],c[1])); ol.appendChild(li); });
+    d.appendChild(ol); cw.appendChild(d);
+  });
+  function fmt(ms){
+    var m=Math.floor(ms/60000), d=Math.floor(m/1440), h=Math.floor((m%1440)/60), mm=m%60;
+    return (d>0?("あと"+d+"日と"+h+"時間"+mm+"分"):("あと"+h+"時間"+mm+"分"))+" ご覧いただけます";
+  }
+  function tick(){
+    var left=END-Date.now(), cd=document.getElementById("cd");
+    if(left<=0){
+      cd.textContent="アーカイブの公開は終了しました"; live=false;
+      vbox.style.display="none"; vbox.innerHTML=""; cw.style.display="none";
+      ["vnote","chint","picks"].forEach(function(i){ document.getElementById(i).style.display="none"; });
+      document.querySelectorAll(".js-jump").forEach(function(e){ e.style.display="none"; });
+      document.getElementById("exp").style.display="block"; return;
+    }
+    cd.textContent=fmt(left); setTimeout(tick,30000);
+  }
+  try{ tick(); }catch(e){}
+  if(live) mount(0);
+})();
+</script>
+</body>
+</html>
