@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net 'sha256-MftoYWeHfYgCC17F7cbAfyci/VFAjstBCJm7+Ej8sNc='; style-src 'unsafe-inline'; img-src https://inrvprlyobghviklulcv.supabase.co blob: data:; media-src https://inrvprlyobghviklulcv.supabase.co blob:; connect-src https://inrvprlyobghviklulcv.supabase.co wss://inrvprlyobghviklulcv.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js https://static.line-scdn.net/liff/edge/versions/2.32.1/sdk.js 'sha256-oH/+Iw4/tYYg1ztEsNG+Wv53T9LqpcRhPKZp1KguPek='; style-src 'unsafe-inline'; img-src https://inrvprlyobghviklulcv.supabase.co blob: data:; media-src https://inrvprlyobghviklulcv.supabase.co blob:; connect-src https://inrvprlyobghviklulcv.supabase.co wss://inrvprlyobghviklulcv.supabase.co https://api.line.me https://liffsdk.line-scdn.net https://uts-front.line-apps.com; base-uri 'none'; form-action 'none'">
 <title>チャレンジ トークルーム</title><style>
 html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 /* レイアウト：スマホ1列（最大460px）。Meroneのトンマナ＝ブルー×パープル×ピンクのレインボーグラデ、白い面、ネイビーの見出し、游ゴシック。明るい1テーマで固定 */
@@ -158,9 +158,12 @@ const CFG=window.CT_TEST||{url:"https://inrvprlyobghviklulcv.supabase.co",key:"s
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const SS={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
+const LIFF_SDK={src:"https://static.line-scdn.net/liff/edge/versions/2.32.1/sdk.js",sri:"sha384-peXbvRhYaTjUqQn7WAERjzdIo/Wiuk8JPhVO33g46OOxBLgkAcWsMStV3Nlw57X7"};
 const qs=new URLSearchParams(location.search);
 const hs=new URLSearchParams((location.hash||"").replace(/^#/,""));
-const arg=k=>hs.get(k)||qs.get(k);
+const ls=new URLSearchParams((qs.get("liff.state")||"").replace(/^[^?]*\??/,""));
+const arg=k=>hs.get(k)||qs.get(k)||ls.get(k);
 const ROOM=(arg("r")||LS.get("ct_room")||"").replace(/[^A-Za-z0-9_-]/g,"").slice(0,40);
 const RCLS={"管理者":"","共同管理者":" r2","講師":" r3","サポーター":" r4"};
 const STAMPS=["🙏","😊","🔥","👏","💓","🎉","😭","✨","💪","🥹","👀","🙆‍♀️"], REACTS=["👍","❤️","😆","😮","😢","🙏"];
@@ -172,7 +175,7 @@ const DRAFTS=[
  {l:"練習用スレッドの案内",t:"@All\n今日からの課題提出の方法を一回練習してみましょうーっ！\nこれもちゃーんとポイントになります🥰"},
  {l:"参加リンクの案内",t:"@All\n今日の参加リンクは、LINEで送りますね。"}
 ];
-const ERR={"ct:auth":"入室の情報が見つかりません。チャレンジ用LINEのメニューから開き直してください。","ct:left":"退会されたため、このルームには入れません。","ct:closed":"このルームは閉じました。","ct:key":"入室用のリンクが正しくありません。チャレンジ用LINEのメニューから開き直してください。","ct:uid":"LINEから開いたことを確認できませんでした。チャレンジ用LINEのメニューから開き直してください。","ct:name":"LINE名を読み取れませんでした。チャレンジ用LINEのメニューから開き直してください。","ct:room":"ルームが見つかりません。","ct:full":"満員のため入室できません。","ct:perm":"この操作はできません。","ct:empty":"内容を入れてください。","ct:lastadmin":"管理者は1人以上必要です。","ct:poll":"投票の内容を確かめてください。","ct:media":"このファイルは送れません。","ct:slow":"少し時間をおいてから、もう一度お試しください。","ct:busy":"いま入室が集中しています。1分ほどおいて、開き直してください。","ct:emoji":"このスタンプは使えません。","ct:staffkey":"運営の方は、専用のリンクから入り直してください。","ct:notifyurl":"LINE通知の送り先は、プロラインのフォームのURLを入れてください。","ct:settings":"設定の内容を確かめてください。"};
+const ERR={"ct:auth":"入室の情報が見つかりません。チャレンジ用LINEのメニューから開き直してください。","ct:left":"退会されたため、このルームには入れません。","ct:closed":"このルームは閉じました。","ct:key":"入室用のリンクが正しくありません。チャレンジ用LINEのメニューから開き直してください。","ct:uid":"LINEから開いたことを確認できませんでした。チャレンジ用LINEのメニューから開き直してください。","ct:name":"LINE名を読み取れませんでした。チャレンジ用LINEのメニューから開き直してください。","ct:room":"ルームが見つかりません。","ct:full":"満員のため入室できません。","ct:perm":"この操作はできません。","ct:empty":"内容を入れてください。","ct:lastadmin":"管理者は1人以上必要です。","ct:poll":"投票の内容を確かめてください。","ct:media":"このファイルは送れません。","ct:slow":"少し時間をおいてから、もう一度お試しください。","ct:busy":"いま入室が集中しています。1分ほどおいて、開き直してください。","ct:emoji":"このスタンプは使えません。","ct:staffkey":"運営の方は、専用のリンクから入り直してください。","ct:line":"LINEでの本人確認ができませんでした。チャレンジ用LINEのメニューから開き直してください。","ct:lineoff":"LINEログインの準備ができていません。運営にお知らせください。","ct:uselogin":"このルームはLINEログインで入室します。チャレンジ用LINEのメニューから開き直してください。","ct:notifyurl":"LINE通知の送り先は、プロラインのフォームのURLを入れてください。","ct:settings":"設定の内容を確かめてください。"};
 const S={token:null,me:null,room:null,members:new Map(),threads:[],notes:new Map(),msgs:new Map(),live:[],notify:[],bugs:[],words:[],since:null};
 let sb=null, tab="talk", curThread=null, q="", syncing=false, chan=null, annOpen=new Set(), pickOpen=new Set();
 const stage={main:null,thread:null}, reply={main:null,thread:null}, mentions={main:new Set(),thread:new Set()};
@@ -510,17 +513,53 @@ document.addEventListener("click",async e=>{
   if(a==="vote"){ await act("ct_vote",{p_msg:m.id,p_opt:+idv[1]}); return }
 });
 
+function loadLiff(){
+  if(window.CT_TEST&&window.liff) return Promise.resolve();
+  return new Promise((ok,ng)=>{ const e=document.createElement("script"); e.src=LIFF_SDK.src; e.integrity=LIFF_SDK.sri; e.crossOrigin="anonymous"; e.onload=()=>ok(); e.onerror=()=>ng(new Error("ct:line")); document.head.appendChild(e) });
+}
+// LINEログインで入室する。ログイン画面へ移動したときは null を返す
+async function lineJoin(liffId,p){
+  gate("LINEで本人確認をしています…");
+  await loadLiff();
+  await withTimeout(window.liff.init({liffId}),20000);
+  const L=window.liff, TK="ct_try_"+ROOM, PK="ct_pend_"+ROOM, done=()=>{ LS.del(TK); LS.del(PK) };
+  if(L.isLoggedIn()&&L.getIDToken()){
+    // 証明の期限は LINE のサーバーが判断する（端末の時計には頼らない）
+    try{ const j=await rpc("ct_join_line",{p_room:ROOM,p_id_token:L.getIDToken(),p_key:p.k||null,p_uid:p.u||null,p_via:p.v||null}); done(); return j }
+    catch(e){ if(codeOf(e)!=="ct:line") throw e }   // 期限切れなど、取り直しが要るときだけ下へ
+  }
+  if(L.isInClient&&L.isInClient()) throw new Error("ct:line");   // LINEの中の専用画面では、ログインのやり直しができない
+  // ログイン画面との往復は10分に2回まで（タブをまたいでも数える）
+  let t=null; try{ t=JSON.parse(LS.get(TK)||"null") }catch(e){}
+  const n=t&&Date.now()-t.at<600000?t.n:0;
+  if(n>=2){ done(); throw new Error("ct:line") }
+  LS.set(TK,JSON.stringify({n:n+1,at:Date.now()})); LS.set(PK,JSON.stringify(p));
+  if(L.isLoggedIn()) L.logout();
+  L.login({redirectUri:location.origin+location.pathname+"?r="+ROOM});
+  return null;
+}
 async function boot(){
+  let liffId=null;
+  // LINEのログイン画面から戻ってきた直後は、LINEの部品が読み終えるまでアドレスをさわらない
+  const back=qs.has("liffClientId")||qs.has("code")||qs.has("liff.state");
+  const clean=()=>{ try{ history.replaceState(null,"",location.pathname+"?r="+ROOM) }catch(e){} };
   try{
     if(!window.supabase||!window.supabase.createClient){ gate("読み込みに失敗しました。通信の状態を確かめて、開き直してください。",'<button class="btn" data-act="reload">開き直す</button>'); return }
     if(!ROOM){ gate("チャレンジ用LINEのメニューから開いてください。"); return }
     sb=window.supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:false,autoRefreshToken:false}});
     LS.set("ct_room",ROOM);
     const u=arg("u"), k=arg("k"), jn=arg("n")||"", jv=arg("v")||null, ja=arg("a")||null;
-    try{ history.replaceState(null,"",location.pathname+"?r="+ROOM) }catch(e){}
-    if(u&&k){
+    if(!back) clean();
+    try{ liffId=((await rpc("ct_room_info",{p_room:ROOM}))||{}).liff_id||null }catch(e){ liffId=null }
+    if(u&&k&&(ja||!liffId)){
       try{ const j=await rpc("ct_join",{p_room:ROOM,p_key:k,p_uid:u,p_name:jn,p_via:jv,p_admin_key:ja}); LS.set("ct_token_"+ROOM,j.token) }
       catch(e){ if(!LS.get("ct_token_"+ROOM)||codeOf(e)==="ct:left"){ gate(msgOf(e)); return } }
+    }
+    if(liffId&&(back||!LS.get("ct_token_"+ROOM))){
+      let pend={}; try{ pend=JSON.parse(LS.get("ct_pend_"+ROOM)||"{}")||{} }catch(e){}
+      const j=await lineJoin(liffId,{k:k||pend.k||null,u:u||pend.u||null,v:jv||pend.v||null});
+      if(!j) return;
+      LS.set("ct_token_"+ROOM,j.token); clean();
     }
     S.token=LS.get("ct_token_"+ROOM);
     if(!S.token){ gate("チャレンジ用LINEのメニューから開いてください。"); return }
@@ -531,8 +570,14 @@ async function boot(){
     else { $("app").hidden=false; window.scrollTo(0,document.body.scrollHeight) }
     startLoop();
   }catch(e){
-    const c=codeOf(e); if(c==="ct:auth") LS.del("ct_token_"+ROOM);
-    gate(c?ERR[c]:"読み込みに失敗しました。通信の状態を確かめて、開き直してください。",c?"":'<button class="btn" data-act="reload">開き直す</button>');
+    const c=codeOf(e);
+    if(back) clean();
+    if(c==="ct:auth"){
+      LS.del("ct_token_"+ROOM);
+      // 入室の情報が古いときは、LINEログインでもう一度入り直す（1回だけ）
+      if(liffId&&!SS.get("ct_re_"+ROOM)){ SS.set("ct_re_"+ROOM,"1"); location.replace(location.pathname+"?r="+ROOM); return }
+    }
+    gate(c?(ERR[c]||msgOf(e)):"読み込みに失敗しました。通信の状態を確かめて、開き直してください。",c?"":'<button class="btn" data-act="reload">開き直す</button>');
   }
 }
 if(window.CT_TEST) window.__ct={S,refresh};
