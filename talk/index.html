@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js https://static.line-scdn.net/liff/edge/ 'sha256-Hw7YMC0qTtxWqNH8zpI+y/F2kezvSXwzZ6H2qCGF8nw='; style-src 'unsafe-inline'; img-src https://inrvprlyobghviklulcv.supabase.co blob: data:; media-src https://inrvprlyobghviklulcv.supabase.co blob:; connect-src https://inrvprlyobghviklulcv.supabase.co wss://inrvprlyobghviklulcv.supabase.co https://api.line.me https://liffsdk.line-scdn.net https://uts-front.line-apps.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js https://static.line-scdn.net/liff/edge/ 'sha256-IdyrSUQ1hrbyRghIkupcDapMCmN8tMxgLl30l2TA4Dw='; style-src 'unsafe-inline'; img-src https://inrvprlyobghviklulcv.supabase.co blob: data:; media-src https://inrvprlyobghviklulcv.supabase.co blob:; connect-src https://inrvprlyobghviklulcv.supabase.co wss://inrvprlyobghviklulcv.supabase.co https://api.line.me https://liffsdk.line-scdn.net https://uts-front.line-apps.com; base-uri 'none'; form-action 'none'">
 <title>チャレンジ トークルーム</title><style>
 html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 /* レイアウト：スマホ1列（最大460px）。Meroneのトンマナ＝ブルー×パープル×ピンクのレインボーグラデ、白い面、ネイビーの見出し、游ゴシック。明るい1テーマで固定 */
@@ -367,7 +367,8 @@ th,td{border-bottom:1px solid var(--line);padding:5px 7px;text-align:right;white
 ・必ず自己紹介を書きましょう
 ・営業禁止
 ・積極的に参加しましょう！
-・他者に攻撃的なメッセージを送らないこと</p>
+・他者に攻撃的なメッセージを送らないこと
+・返信は、メッセージを長押し→「スレッド」</p>
   <div><button class="btn" data-act="rules-ok">ルールを読みました。入室する</button></div></div>
 </div>
 <div class="app" id="app" hidden>
@@ -781,7 +782,7 @@ const STAMPS=["🙏","😊","🔥","👏","💓","🎉","😭","✨","💪","�
 const DEF_PRIZES=["Amazonギフトカード 1万円分","高級牛肉","フルーツギフト"];
 const DEF_POINTS={intro:10,sub:20,com:5,note:3,vote:3,live:10};
 const DRAFTS=[
- {l:"ルール",t:"🌸 ルール 🌸\n・お名前はLINE名のままでご参加ください（変更はできません）\n・必ず自己紹介を書きましょう\n・営業禁止\n・積極的に参加しましょう！\n・他者に攻撃的なメッセージを送らないこと"},
+ {l:"ルール",t:"🌸 ルール 🌸\n・お名前はLINE名のままでご参加ください（変更はできません）\n・必ず自己紹介を書きましょう\n・営業禁止\n・積極的に参加しましょう！\n・他者に攻撃的なメッセージを送らないこと\n・返信は、メッセージを長押し→「スレッド」"},
  {l:"自己紹介の型",t:"🌱 自己紹介 🌱\n・お名前（読んでほしいニックネーム）\n・趣味\n・物販やメルカリ歴は？？\n・今お悩みのこと\n・この勉強会に期待すること"},
  {l:"練習用スレッドの案内",t:"@All\n今日からの課題提出の方法を一回練習してみましょうーっ！\nこれもちゃーんとポイントになります🥰"},
  {l:"参加リンクの案内",t:"@All\n今日の参加リンクは、LINEで送りますね。"}
