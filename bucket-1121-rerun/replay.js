@@ -100,7 +100,15 @@ var DIGEST=[
   function finish(){
     ended=true; bar.style.display="none"; gate.style.display="none"; document.getElementById("cover").style.display="none";
     document.getElementById("vbox").style.display="none"; document.getElementById("exp").style.display="block";
-    cd.textContent="この回は終了しました"; try{ player&&player.stopVideo(); }catch(e){}
+    cd.textContent="この回は終了しました";
+    var playerNote=document.getElementById("player-note");
+    if(playerNote) playerNote.hidden=true;
+    var watchLink=document.getElementById("watchLink");
+    if(watchLink){
+      watchLink.href="#next";
+      watchLink.textContent="入会・ご相談へ";
+    }
+    try{ player&&player.stopVideo(); }catch(e){}
   }
   function load(i,pos){ cur=i; try{ player.loadVideoById({videoId:PARTS[i].id, startSeconds:pos}); player.unMute(); }catch(x){} pt.textContent=PARTS[i].name; }
   function tick(){
@@ -108,7 +116,7 @@ var DIGEST=[
     var e=elapsed(), T=total();
     if(e<0){
       var s=Math.ceil(-e), d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60);
-      cd.textContent="開始まで "+(d?d+"日":"")+(h?h+"時間":"")+m+"分";
+      cd.textContent="開始まで "+(s<60?s+"秒":(d?d+"日":"")+(h?h+"時間":"")+m+"分");
       g2.textContent=ses.label.replace(/〜$/,"")+"から視聴できます"; g3.textContent="前半・後半を続けて約"+Math.round(T/60)+"分です。開始時刻になるとボタンが有効になります。"; btn.disabled=true;
     }else if(e>T){
       finish(); return;

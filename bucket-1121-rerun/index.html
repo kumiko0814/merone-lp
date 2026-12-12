@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="11月21日に開催したスクール説明会と公開添削勉強会の再放送。BUCKET LISTのお二人との質疑応答もご覧いただけます。">
-  <meta name="theme-color" content="#fff8de">
+  <meta name="theme-color" content="#fffaf0">
   <title>11/21 スクール説明会＆公開添削勉強会 再放送｜BUCKET LIST × Re:che</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Noto+Sans+JP:wght@400;500;600;700;800&amp;family=Noto+Serif+JP:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="replay.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261212-2">
+  <script src="replay.js?v=20261212-2" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">本文へ移動</a>
@@ -32,29 +32,30 @@
   <main id="main">
     <section class="hero" aria-labelledby="title">
       <div class="shell hero-grid">
-        <div class="hero-copy">
-          <p class="hero-date"><time datetime="2026-11-21">11.21</time><span>開催の再放送</span></p>
-          <h1 id="title"><span>スクール説明会</span><span class="hero-second"><span class="amp">＆</span>公開添削勉強会</span></h1>
-          <p class="hero-intro">スクールで何を学べるのか。<br class="desktop-break">実際の取り組み事例と、BUCKET LISTのお二人との質疑応答をお届けします。</p>
-          <div class="hero-actions">
-            <a class="button button-dark" href="#movie">再放送の会場へ</a>
-            <a class="text-link" href="#digest">当日の目次を見る</a>
-          </div>
-          <div class="deadline">
-            <span class="clock" aria-hidden="true"></span>
-            <div>
-              <strong id="startLabel">再放送の開始時刻</strong>
-              <span id="cd"></span>
-              <noscript><span>開始時刻の表示にはJavaScriptが必要です。</span></noscript>
-            </div>
-          </div>
-        </div>
+        <p class="hero-date"><time datetime="2026-11-21">11.21</time><span>開催の再放送</span></p>
         <figure class="hero-portrait">
           <div class="portrait-frame">
-            <img src="assets/bucket-list.png" width="1362" height="841" alt="BUCKET LISTのりょうすけさんとけいさん、ご家族" fetchpriority="high">
+            <img src="assets/bucket-list-portrait.jpg" width="1180" height="885" alt="笑顔で並ぶBUCKET LISTのりょうすけさんとけいさん" fetchpriority="high">
           </div>
-          <figcaption><b>BUCKET LIST</b><span>りょうすけさん・けいさん</span></figcaption>
+          <figcaption>りょうすけさん・けいさん</figcaption>
         </figure>
+        <div class="hero-copy">
+          <h1 id="title"><span>スクール説明会</span><span class="hero-second"><span class="amp">&amp;</span> 公開添削勉強会</span></h1>
+          <p class="hero-intro">何から出品する？ スクールでは何を学べる？<br>実際の事例と、BUCKET LISTのお二人との質疑応答をお届けします。</p>
+          <div class="hero-actions">
+            <a class="button button-gold" id="watchLink" href="#movie">視聴会場へ</a>
+            <a class="text-link" href="#digest">勉強会の要点を読む</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="schedule" aria-label="再放送の開始時刻">
+      <div class="shell schedule-row">
+        <span class="clock" aria-hidden="true"></span>
+        <strong id="startLabel">再放送の開始時刻</strong>
+        <span id="cd" role="timer"></span>
+        <noscript>開始時刻の表示にはJavaScriptが必要です。</noscript>
       </div>
     </section>
 
@@ -73,7 +74,7 @@
                 <p class="gate-label" id="g1">スクール説明会 ＆ 公開添削勉強会</p>
                 <p id="g2" class="gate-title">再放送の開始をお待ちください</p>
                 <p id="g3" class="gate-copy"></p>
-                <button class="button button-yellow" id="enter" disabled>再放送に入る</button>
+                <button class="button button-gold" id="enter" type="button" disabled>再放送に入る</button>
                 <p id="g4" class="gate-extra"></p>
               </div>
             </div>
@@ -88,10 +89,10 @@
               <p>入会・お支払いのご相談・個別カウンセリングは、引き続きLINEからご連絡いただけます。</p>
               <a class="text-link" href="#next">入会・ご相談へ</a>
             </div>
-            <p class="player-note">早送り・巻き戻しはできません。音声が流れますので、必要に応じてイヤホンをご利用ください。</p>
+            <p class="player-note" id="player-note">早送り・巻き戻しはできません。音声が流れますので、必要に応じてイヤホンをご利用ください。</p>
           </div>
           <aside class="program" aria-label="再放送のプログラム">
-            <h3>前半・後半を続けて放送</h3>
+            <h3>再放送のプログラム</h3>
             <div class="program-part">
               <div class="program-time"><b>前半</b><span>約1時間</span></div>
               <div><h4>勉強会＆スクールのご説明</h4><p>取り組みを始めた方の事例、何から出品するか、スクールの仕組みと費用。</p></div>
@@ -122,16 +123,16 @@
           <h2 id="next-title">入会・ご相談のご案内</h2>
           <p>ご希望のボタンを押すとLINEが開きます。入力されたメッセージを送信してください。</p>
         </div>
-        <div class="next-grid">
+        <aside class="gift" aria-label="ご入会特典">
+          <div class="gift-overview"><p>ご入会特典</p><strong>先着6名さま限定</strong></div>
+          <p class="gift-offer">高級牛肉 <span>＋</span> Amazonギフト券 <strong>5,000円分</strong></p>
+        </aside>
+        <div class="next-grid" id="ctaFix">
           <article class="choice choice-featured">
             <p class="choice-label">始めると決めた方へ</p>
             <h3>入会する</h3>
             <p>ご連絡をいただいた順に、担当からLINEでお返事します。お支払い方法もご相談いただけます。</p>
-            <div class="gift">
-              <p class="gift-label"><b>ご入会特典</b><span>先着6名さま限定</span></p>
-              <p>高級牛肉 ＋ Amazonギフト券 <strong>5,000円分</strong></p>
-            </div>
-            <a class="button button-dark choice-button" href="https://line.me/R/oaMessage/%40puz1675a/?Re%3Ache%E3%81%AB%E7%94%B3%E3%81%97%E8%BE%BC%E3%82%80">LINEで入会を申し込む</a>
+            <a class="button button-gold choice-button" href="https://line.me/R/oaMessage/%40puz1675a/?Re%3Ache%E3%81%AB%E7%94%B3%E3%81%97%E8%BE%BC%E3%82%80">LINEで入会を申し込む</a>
           </article>
           <article class="choice">
             <p class="choice-label">支払い方を決めたい方へ</p>
@@ -167,12 +168,5 @@
       </div>
     </div>
   </footer>
-  <nav class="sticky-actions" id="ctaFix" aria-label="LINEでのお申し込み・ご相談">
-    <div class="shell sticky-row">
-      <a href="https://line.me/R/oaMessage/%40puz1675a/?Re%3Ache%E3%81%AB%E7%94%B3%E3%81%97%E8%BE%BC%E3%82%80">入会する</a>
-      <a href="https://line.me/R/oaMessage/%40puz1675a/?%E3%81%8A%E6%94%AF%E6%89%95%E3%81%84%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99">お支払い相談</a>
-      <a href="https://line.me/R/oaMessage/%40puz1675a/?%E5%80%8B%E5%88%A5%E3%82%AB%E3%82%A6%E3%83%B3%E3%82%BB%E3%83%AA%E3%83%B3%E3%82%B0%E3%82%92%E4%BA%88%E7%B4%84%E3%81%99%E3%82%8B%E2%9C%85">個別カウンセリング</a>
-    </div>
-  </nav>
 </body>
 </html>
