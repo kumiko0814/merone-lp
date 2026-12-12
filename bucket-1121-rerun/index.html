@@ -1,451 +1,172 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>11/21 スクール説明会＆公開添削勉強会 再放送｜BUCKET LIST × Re:che</title>
-<meta name="robots" content="noindex, nofollow">
-<style>
-:root{
-  --bg:#f1f7fb; --navy:#26405f; --navy2:#1d3149;
-  --pink:#cf8f9c; --pink2:#b06f7d; --pinkbg:#fbeef1;
-  --blue:#7fb0d2; --text:#4a4446; --muted:#7f8c9a; --line:#d9e5ee;
-  color-scheme:light;
-}
-*{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:"Yu Gothic","YuGothic","游ゴシック","Hiragino Kaku Gothic ProN","Hiragino Sans",sans-serif; background:#fff; color:var(--text); font-size:15px; line-height:2; -webkit-font-smoothing:antialiased; overflow-x:hidden; padding-bottom:96px;}
-.wrap{max-width:680px; margin:0 auto; padding:0 20px;}
-header.site{background:var(--navy2); color:#fff; padding:12px 18px; text-align:center;}
-header.site .lg{font-size:13px; font-weight:800; letter-spacing:.14em; color:#f3cdd7;}
-.hero{background:linear-gradient(168deg,#eaf3fa 0%,#f7fafc 46%,#fbeef1 100%); text-align:center; padding:40px 0 34px;}
-.hero .chip{display:inline-block; background:var(--navy); color:#fff; border-radius:999px; padding:6px 20px; font-size:12px; font-weight:700; letter-spacing:.14em; margin-bottom:14px;}
-.hero h1{color:var(--navy2); font-size:clamp(22px,6.2vw,32px); line-height:1.5; font-weight:800;}
-.hero h1 .em{color:var(--pink2);}
-.hero p.l{font-size:13.5px; margin-top:10px;}
-.deadline{margin-top:16px; display:inline-block; background:#fff; border:1.5px solid #ecd0d6; border-radius:14px; padding:10px 22px;}
-.deadline b{color:var(--pink2); font-size:15px; font-weight:800;}
-.deadline .cd{display:block; font-size:12.5px; color:var(--navy2); font-weight:800; margin-top:2px;}
-section{padding:48px 0;}
-section.alt{background:var(--bg);}
-section.altpink{background:var(--pinkbg);}
-.eyebrow{text-align:center; font-size:clamp(20px,5.4vw,26px); letter-spacing:.2em; color:var(--navy2); font-weight:800;}
-.eyebrow::after{content:""; display:block; width:52px; height:4px; border-radius:2px; margin:12px auto 0; background:linear-gradient(90deg,var(--pink2),var(--blue));}
-.sectitle{text-align:center; font-size:clamp(17px,4.8vw,22px); color:var(--navy2); font-weight:800; line-height:1.8; margin-top:16px;}
-.seclead{text-align:center; font-size:12.5px; color:var(--muted); margin-top:6px;}
-.vd{position:relative; width:100%; aspect-ratio:16/9; background:#1d3149; border-radius:18px; overflow:hidden; box-shadow:0 12px 34px rgba(38,64,95,.18); margin-top:24px;}
-@supports not (aspect-ratio:16/9){.vd{height:0; padding-top:56.25%;}}
-.vd iframe{position:absolute; top:0; left:0; right:0; bottom:0; width:100%; height:100%; border:0;}
-.vd .soon{position:absolute; top:0; left:0; right:0; bottom:0; display:flex; align-items:center; justify-content:center; color:#dbe7f1; font-size:14px; font-weight:700; text-align:center; padding:0 20px;}
-.vnote{font-size:12px; color:var(--muted); text-align:center; margin-top:10px;}
-.expired{display:none; margin-top:24px; background:#fff; border:1.5px solid var(--line); border-radius:16px; padding:18px 20px; text-align:center; font-size:14px; font-weight:700; color:var(--navy2);}
-
-/* 要点まとめ */
-.digest{display:grid; gap:12px; margin-top:24px;}
-.dg{background:#fff; border:1px solid var(--line); border-radius:18px; padding:16px 18px; box-shadow:0 6px 18px rgba(38,64,95,.07);}
-.dg .hd{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;}
-.dg .no{flex:none; font-size:11.5px; font-weight:800; letter-spacing:.1em; color:#fff; background:var(--navy); border-radius:999px; padding:0 11px; line-height:2;}
-.dg h3{font-size:16px; color:var(--navy2); line-height:1.7; flex:1 1 200px; min-width:0;}
-.dg ul{list-style:none; margin-top:6px;}
-.dg li{position:relative; padding-left:16px; font-size:14px; line-height:1.9; margin-top:4px;}
-.dg li::before{content:""; position:absolute; left:2px; top:.8em; width:7px; height:7px; border-radius:50%; background:var(--pink);}
-.jump{display:inline-flex; align-items:center; gap:8px; margin-top:10px; background:var(--bg); border:1px solid var(--line); border-radius:999px; padding:4px 16px; font:inherit; font-size:13px; font-weight:800; color:var(--navy); cursor:pointer; line-height:1.9;}
-.jump .t{color:var(--pink2); font-variant-numeric:tabular-nums;}
-.picks{margin-top:26px; background:var(--navy2); color:#fff; border-radius:18px; padding:18px 18px 14px;}
-.picks h3{font-size:15px; letter-spacing:.06em; color:#f7d9df; text-align:center;}
-.picks p{font-size:12.5px; text-align:center; color:#d5e1ec; margin-top:2px;}
-.picks ol{list-style:none; margin-top:8px;}
-.picks li{border-top:1px solid rgba(255,255,255,.16);}
-.picks li:first-child{border-top:0;}
-.picks button{display:flex; gap:12px; align-items:baseline; width:100%; background:none; border:0; padding:10px 2px; font:inherit; font-size:14px; color:#fff; text-align:left; cursor:pointer; line-height:1.7;}
-.picks button .t{flex:none; min-width:62px; font-weight:800; color:#f7d9df; font-variant-numeric:tabular-nums;}
-.picks button small{display:block; font-size:12px; color:#c9d7e4;}
-
-/* 目次（時間を押すと、その場面から再生） */
-.chap{display:none; margin-top:16px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:6px 16px 10px;}
-.chap summary{cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 0 8px; font-size:14.5px; font-weight:800; color:var(--navy2); line-height:1.6;}
-.chap summary::-webkit-details-marker{display:none;}
-.chap summary small{display:block; font-size:12px; font-weight:700; color:var(--muted);}
-.chap summary::after{content:"＋"; flex:none; color:var(--pink2); font-size:18px;}
-.chap[open] summary::after{content:"－";}
-.chap ol{list-style:none;}
-.chap li{border-top:1px solid #eef3f7;}
-.chap button{display:flex; gap:12px; align-items:baseline; width:100%; background:none; border:0; padding:9px 2px; font:inherit; font-size:14px; color:var(--text); text-align:left; cursor:pointer; line-height:1.7;}
-.chap button .t{flex:none; min-width:62px; font-weight:800; color:var(--pink2); font-variant-numeric:tabular-nums;}
-.hint{font-size:12px; color:var(--muted); margin-top:12px; text-align:center;}
-
-.seat{margin-top:12px; display:inline-flex; flex-wrap:wrap; justify-content:center; max-width:100%; align-items:center; gap:6px 10px; background:var(--navy2); color:#fff; border-radius:24px; padding:7px 10px 7px 16px; font-size:13px; font-weight:800; letter-spacing:.04em;}
-.seat .left{background:#fff; color:var(--pink2); border-radius:999px; padding:2px 14px; font-size:14px;}
-.seat .left b{font-size:19px; margin:0 2px;}
-.gifts{display:grid; gap:12px; margin-top:22px;}
-.gift{display:flex; gap:14px; align-items:flex-start; background:#fff; border:1px solid #f0d9de; border-radius:18px; padding:16px 18px; text-align:left; box-shadow:0 6px 18px rgba(176,111,125,.10);}
-.gift > div:last-child{min-width:0;}
-.gift .no{flex:none; width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,#b06f7d,#cf8f9c); color:#fff; font-weight:800; font-size:12px; line-height:1.15; display:flex; flex-direction:column; align-items:center; justify-content:center; letter-spacing:.06em;}
-.gift .no b{font-size:17px;}
-.gift h3{font-size:16.5px; color:var(--navy2); line-height:1.6;}
-.gift h3 .yen{color:var(--pink2); font-size:19px;}
-.gift p{font-size:13px; line-height:1.9; margin-top:2px;}
-.gift .until{display:inline-block; margin-top:6px; font-size:11.5px; font-weight:800; color:var(--navy); background:var(--bg); border-radius:999px; padding:1px 12px;}
-.seatbox{margin:22px auto 0; max-width:420px; background:var(--navy2); color:#fff; border-radius:18px; padding:14px 18px; text-align:center; font-weight:800; line-height:1.7;}
-.seatbox .a{font-size:13px; letter-spacing:.08em; color:#f3cdd7;}
-.seatbox .b{font-size:19px;}
-.seatbox .b b{font-size:30px; color:#f7d9df; margin:0 4px;}
-.fine{font-size:11px; color:#8f8488; line-height:1.8; margin-top:14px; text-align:center;}
-.words{display:grid; gap:10px; max-width:480px; margin:22px auto 0; text-align:left;}
-.word{display:flex; gap:14px; align-items:center; background:#fff; border:1px solid #f0d9de; border-radius:16px; padding:12px 16px;}
-.word b{flex:none; min-width:74px; text-align:center; background:linear-gradient(135deg,#b06f7d,#cf8f9c); color:#fff; border-radius:999px; padding:2px 0; font-size:16px; letter-spacing:.08em;}
-.word span{font-size:13.5px; line-height:1.8; min-width:0;}
-.ghostbtn{display:inline-block; background:#fff; color:var(--navy); border:2px solid #cdd8e4; border-radius:999px; padding:9px 22px; font-size:13.5px; font-weight:800; text-decoration:none; margin:8px 4px 0;}
-footer{text-align:center; font-size:11.5px; color:var(--muted); padding:26px 16px 10px;}
-#ctaFix{position:fixed; left:0; right:0; bottom:0; z-index:60; background:rgba(29,49,73,.97); color:#fff; text-align:center; font-size:13px; font-weight:800; line-height:1.7; padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));}
-#ctaFix b{color:#f7d9df; font-size:14.5px;}
-
-/* 再放送用 */
-.stage{position:relative; margin-top:24px;}
-.vd .cover{position:absolute; top:0; left:0; right:0; bottom:0; z-index:5; background:transparent; cursor:default;}
-.vd .gate{position:absolute; top:0; left:0; right:0; bottom:0; z-index:6; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; background:linear-gradient(160deg,#1d3149 0%,#26405f 60%,#3a4f70 100%); color:#fff; text-align:center; padding:0 20px;}
-.vd .gate .t1{font-size:13px; letter-spacing:.14em; color:#f3cdd7; font-weight:800;}
-.vd .gate .t2{font-size:clamp(18px,5vw,24px); font-weight:800; line-height:1.5;}
-.vd .gate .t3{font-size:12.5px; color:#d5e1ec;}
-.vd .gate button{margin-top:6px; background:linear-gradient(135deg,#e07aaa,#9B5DE5); color:#fff; border:0; border-radius:999px; padding:12px 30px; font:inherit; font-size:15px; font-weight:800; cursor:pointer; box-shadow:0 8px 22px rgba(0,0,0,.25);}
-.vd .gate button[disabled]{opacity:.45; cursor:default;}
-.bar{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:8px 14px; font-size:12.5px; font-weight:800; color:var(--navy2);}
-.bar .on{display:inline-flex; align-items:center; gap:6px; color:var(--pink2);}
-.bar .on::before{content:""; width:9px; height:9px; border-radius:50%; background:#e0556f; box-shadow:0 0 0 4px rgba(224,85,111,.18); animation:pl 1.4s infinite;}
-@keyframes pl{0%,100%{opacity:1}50%{opacity:.35}}
-.bar .el{font-variant-numeric:tabular-nums; color:var(--muted); font-weight:700;}
-.bar button{background:var(--bg); border:1px solid var(--line); border-radius:999px; padding:4px 14px; font:inherit; font-size:12.5px; font-weight:800; color:var(--navy); cursor:pointer;}
-.note{margin-top:14px; background:#fff; border:1.5px dashed #ecd0d6; border-radius:14px; padding:12px 16px; font-size:13px; line-height:1.9; text-align:center;}
-.note b{color:var(--pink2);}
-.sched{margin-top:12px; font-size:12.5px; color:var(--muted); text-align:center;}
-/* 11/21 再放送：前半・後半の表示と、入会／個別カウンセリングの2択 */
-.bar .pt{font-size:12px; color:var(--navy); background:var(--bg); border-radius:999px; padding:1px 10px; white-space:nowrap;}
-.parts{display:grid; gap:10px; margin-top:14px;}
-.part{display:flex; gap:12px; align-items:center; background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 14px; font-size:13.5px; line-height:1.7;}
-.part .no{flex:none; width:38px; height:38px; border-radius:50%; background:var(--navy2); color:#f7d9df; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center;}
-.part b{color:var(--navy2);}
-.part small{display:block; font-size:12px; color:var(--muted);}
-.next2{display:grid; gap:14px; margin-top:24px; text-align:left;}
-@media (min-width:860px){ .next2{grid-template-columns:1fr 1fr 1fr;} }
-.nx{display:flex; flex-direction:column; background:#fff; border:1px solid #f0d9de; border-radius:20px; padding:20px 18px 18px; box-shadow:0 8px 22px rgba(176,111,125,.12);}
-.nx .who{align-self:flex-start; font-size:12px; font-weight:800; letter-spacing:.06em; color:var(--navy); background:var(--bg); border-radius:999px; padding:1px 14px;}
-.nx h3{font-size:20px; color:var(--navy2); line-height:1.5; margin-top:10px;}
-.nx p{font-size:13.5px; line-height:1.9; margin-top:6px;}
-.nx ul{list-style:none; margin-top:6px;}
-.nx li{position:relative; padding-left:22px; font-size:13.5px; line-height:1.9;}
-.nx li::before{content:"✔"; position:absolute; left:0; color:var(--pink2); font-weight:800;}
-.nx .sub{font-size:12px; color:var(--muted); margin-top:8px;}
-.nx .btn{display:block; margin-top:auto; text-align:center; background:linear-gradient(135deg,#b06f7d,#cf8f9c); color:#fff; border-radius:999px; padding:13px 16px; font-size:16px; font-weight:800; letter-spacing:.04em; text-decoration:none; box-shadow:0 10px 24px rgba(176,111,125,.28);}
-.nx .btn.mid{background:linear-gradient(135deg,#e07aaa,#9B5DE5); box-shadow:0 10px 24px rgba(155,93,229,.26);}
-.nx .btn.navy{background:linear-gradient(135deg,#1d3149,#3a5a80); box-shadow:0 10px 24px rgba(38,64,95,.26);}
-.nx .btn small{display:block; font-size:11px; font-weight:700; opacity:.92; line-height:1.4;}
-.nx .gap{height:14px;}
-.tk{margin-top:12px; background:var(--pinkbg); border:1.5px solid #ecd0d6; border-radius:14px; padding:10px 14px;}
-.tk1{display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; font-size:12.5px; font-weight:800; color:var(--navy2); letter-spacing:.06em;}
-.tk1 span{background:var(--navy2); color:#fff; border-radius:999px; padding:0 12px; font-size:11.5px; letter-spacing:.04em;}
-.tk2{font-size:15.5px; font-weight:800; color:var(--navy2); line-height:1.7; margin-top:2px;}
-.tk2 b{color:var(--pink2); font-size:18px;}
-#ctaFix{display:flex; gap:8px; padding:9px 12px calc(9px + env(safe-area-inset-bottom,0px));}
-#ctaFix a{flex:1 1 0; min-width:0; display:block; border-radius:999px; padding:9px 4px; font-size:12.5px; white-space:nowrap; font-weight:800; line-height:1.4; color:#fff; text-decoration:none; text-align:center;}
-#ctaFix a.a1{background:linear-gradient(135deg,#b06f7d,#cf8f9c);}
-#ctaFix a.a2{background:#fff; color:var(--navy2);}
-#ctaFix a.a3{background:linear-gradient(135deg,#e07aaa,#9B5DE5);}
-.vd .gate .t4{font-size:11px; color:#b9c7d6; line-height:1.5;}
-.vd.gated{min-height:250px;}
-.vd .gate{padding:14px 18px; gap:7px;}
-.vd .gate .t2{font-size:clamp(15px,4.3vw,22px);}
-.vd .gate .t3{font-size:12px; line-height:1.6;}
-.vd .gate button{padding:10px 26px; font-size:14px;}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="11月21日に開催したスクール説明会と公開添削勉強会の再放送。BUCKET LISTのお二人との質疑応答もご覧いただけます。">
+  <meta name="theme-color" content="#f8f6f1">
+  <title>11/21 スクール説明会＆公開添削勉強会 再放送｜BUCKET LIST × Re:che</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&amp;family=Noto+Serif+JP:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261212-3">
+  <script src="replay.js?v=20261212-3" defer></script>
 </head>
-<body>
-
-<header class="site"><div class="lg">BUCKET LIST × Re:che</div></header>
-
-<div class="hero">
-  <div class="wrap">
-    <div class="chip">再放送</div>
-    <h1>11/21 スクール説明会＆<br>公開添削勉強会<br><span class="em">再放送</span></h1>
-    <p class="l">当日の映像を、決まった時間に流します。途中からでも、そのときの場面から見られます。</p>
-    <div class="deadline">
-      <b id="startLabel"></b>
-      <span class="cd" id="cd"></span>
+<body id="top">
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="site">
+    <div class="shell site-row">
+      <a href="#top" class="brand" aria-label="BUCKET LIST × Re:che ページの先頭">
+        <span class="brand-guest">BUCKET LIST</span><span class="brand-cross" aria-hidden="true">×</span>
+        <img src="assets/reche.png" width="274" height="69" alt="Re:che">
+      </a>
+      <nav aria-label="ページ内の案内">
+        <a class="desktop-link" href="#movie">再放送</a>
+        <a class="desktop-link" href="#digest">目次</a>
+        <a class="nav-contact" href="#next">入会・ご相談</a>
+      </nav>
     </div>
-    <div><span class="seat" style="padding:9px 14px 10px; border-radius:20px; font-size:12.5px; line-height:1.6;"><span style="display:block; width:100%;">ご入会特典<br><span style="font-size:13.5px; white-space:nowrap;">高級牛肉＋Amazonギフト券5,000円分</span></span><span class="left">先着<b>6</b>名さま限定</span></span></div>
-  </div>
-</div>
+  </header>
 
-<section class="alt" id="movie">
-  <div class="wrap">
-    <div class="eyebrow">LIVE</div>
-    <p class="sectitle">再放送の会場</p>
-    <p class="seclead">開始時刻になると始まります。早送りと巻き戻しはできません</p>
-    <div class="stage">
-      <div class="vd gated" id="vbox">
-        <div id="yt"></div>
-        <div class="cover" id="cover"></div>
-        <div class="gate" id="gate">
-          <div class="t1" id="g1">再放送</div>
-          <div class="t2" id="g2"></div>
-          <div class="t3" id="g3"></div>
-          <div class="t4" id="g4"></div>
-          <button id="enter" disabled>再放送に入る</button>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="shell hero-grid">
+        <p class="hero-date"><time datetime="2026-11-21">11.21</time><span>開催の再放送</span></p>
+        <figure class="hero-portrait">
+          <div class="portrait-frame">
+            <img src="assets/bucket-list-family.jpg" width="1536" height="1024" alt="BUCKET LISTのリョースケさん、ケイさんとお子さんお二人のご家族写真" fetchpriority="high">
+          </div>
+          <figcaption>リョースケさん・ケイさんとご家族</figcaption>
+        </figure>
+        <div class="hero-copy">
+          <h1 id="title"><span>スクール説明会</span><span class="hero-second"><span class="amp">&amp;</span> 公開添削勉強会</span></h1>
+          <p class="hero-intro">何から出品する？ スクールでは何を学べる？ 実際の事例と、BUCKET LISTのお二人との質疑応答をお届けします。</p>
+          <div class="hero-actions">
+            <a class="button button-primary" id="watchLink" href="#movie">視聴会場へ</a>
+            <a class="text-link" href="#digest">勉強会の要点を読む</a>
+          </div>
         </div>
       </div>
-      <div class="bar" id="bar" style="display:none;">
-        <span class="on">再放送中</span>
-        <span class="pt" id="pt"></span>
-        <span class="el" id="el">00:00</span>
-        <button id="resync">音が出ないとき</button>
+    </section>
+
+    <section class="schedule" aria-label="再放送の視聴案内">
+      <div class="shell schedule-row">
+        <span class="clock" aria-hidden="true"></span>
+        <strong id="startLabel">再放送を始めるタイミング</strong>
+        <span id="cd" role="timer"></span>
+        <noscript>開始時刻の表示にはJavaScriptが必要です。</noscript>
+      </div>
+    </section>
+
+    <section class="section watch" id="movie" aria-labelledby="movie-title">
+      <div class="shell">
+        <div class="section-heading">
+          <h2 id="movie-title">再放送の会場</h2>
+          <p>視聴ボタンを押すと、当日の映像が前半から流れます。開き直した場合は、その時点の場面から見られます。</p>
+        </div>
+        <div class="watch-grid">
+          <div class="stage">
+            <div class="vd gated" id="vbox">
+              <div id="yt"></div>
+              <div class="cover" id="cover" aria-hidden="true"></div>
+              <div class="gate" id="gate">
+                <p class="gate-label" id="g1">スクール説明会 ＆ 公開添削勉強会</p>
+                <p id="g2" class="gate-title">再放送を読み込んでいます</p>
+                <p id="g3" class="gate-copy"></p>
+                <button class="button button-primary" id="enter" type="button" disabled>再放送を始める</button>
+                <p id="g4" class="gate-extra"></p>
+              </div>
+            </div>
+            <div class="bar" id="bar" style="display:none">
+              <span class="on">再放送中</span>
+              <span class="pt" id="pt"></span>
+              <span class="el" id="el">00:00</span>
+              <button id="resync" type="button">音が出ないとき</button>
+            </div>
+            <div class="expired" id="exp" style="display:none">
+              <h3 id="expiry-title">この回の再放送は終了しました</h3>
+              <p>入会・お支払いのご相談・個別カウンセリングは、引き続きLINEからご連絡いただけます。</p>
+              <a class="text-link" href="#next">入会・ご相談へ</a>
+            </div>
+            <p class="player-note" id="player-note">早送り・巻き戻しはできません。音声が流れますので、必要に応じてイヤホンをご利用ください。</p>
+          </div>
+          <aside class="program" aria-label="再放送のプログラム">
+            <h3>再放送のプログラム</h3>
+            <div class="program-part">
+              <div class="program-time"><b>前半</b><span>約1時間</span></div>
+              <div><h4>勉強会＆スクールのご説明</h4><p>取り組みを始めた方の事例、何から出品するか、スクールの仕組みと費用。</p></div>
+            </div>
+            <div class="program-part">
+              <div class="program-time"><b>後半</b><span>約1時間</span></div>
+              <div><h4>質疑応答</h4><p>BUCKET LISTのお二人への質問と、当日いただいた約20のご質問へのお返事。</p></div>
+            </div>
+            <p class="program-note">ご質問やご感想は、このページが届いたLINEにお送りください。順にお返事します。</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contents" aria-labelledby="contents-title">
+      <div class="shell contents-grid">
+        <div class="section-heading">
+          <h2 id="contents-title">当日のお話の流れ</h2>
+          <p>開始からの経過時間を目安に、気になる話題の要点を開いて確認できます。</p>
+        </div>
+        <div id="digest" class="digest"></div>
+      </div>
+    </section>
+
+    <section class="section next" id="next" aria-labelledby="next-title">
+      <div class="shell">
+        <div class="section-heading">
+          <h2 id="next-title">入会・ご相談のご案内</h2>
+          <p>ご希望のボタンを押すとLINEが開きます。入力されたメッセージを送信してください。</p>
+        </div>
+        <aside class="gift" aria-label="ご入会特典">
+          <div class="gift-overview"><p>ご入会特典</p><strong>先着6名さま限定</strong></div>
+          <p class="gift-offer">高級牛肉 <span>＋</span> Amazonギフト券 <strong>5,000円分</strong></p>
+        </aside>
+        <div class="next-grid" id="ctaFix">
+          <article class="choice choice-featured">
+            <p class="choice-label">始めると決めた方へ</p>
+            <h3>入会する</h3>
+            <p>ご連絡をいただいた順に、担当からLINEでお返事します。お支払い方法もご相談いただけます。</p>
+            <a class="button button-primary choice-button" href="https://line.me/R/oaMessage/%40puz1675a/?Re%3Ache%E3%81%AB%E7%94%B3%E3%81%97%E8%BE%BC%E3%82%80">LINEで入会を申し込む</a>
+          </article>
+          <article class="choice">
+            <p class="choice-label">支払い方を決めたい方へ</p>
+            <h3>お支払いについて相談する</h3>
+            <p>分割・ローン・頭金払いなど、ご希望のお支払い方法をお聞かせください。運営から個別にお返事します。</p>
+            <p class="choice-detail">「3回払いにしたい」など、ご希望に近い形をひとことでお送りいただけます。</p>
+            <a class="button button-outline choice-button" href="https://line.me/R/oaMessage/%40puz1675a/?%E3%81%8A%E6%94%AF%E6%89%95%E3%81%84%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99">LINEでお支払いを相談する</a>
+          </article>
+          <article class="choice">
+            <p class="choice-label">聞いてから決めたい方へ</p>
+            <h3>個別カウンセリングを受ける</h3>
+            <p>オンラインで60分前後。ご自身の状況を一緒に整理し、学び方や費用についてお答えします。</p>
+            <p class="choice-detail">メッセージを送ると、日程を選ぶボタンが届きます。</p>
+            <a class="button button-outline choice-button" href="https://line.me/R/oaMessage/%40puz1675a/?%E5%80%8B%E5%88%A5%E3%82%AB%E3%82%A6%E3%83%B3%E3%82%BB%E3%83%AA%E3%83%B3%E3%82%B0%E3%82%92%E4%BA%88%E7%B4%84%E3%81%99%E3%82%8B%E2%9C%85">LINEで日程を選ぶ</a>
+          </article>
+        </div>
+        <p class="line-help">LINEが開かない場合は、このページが届いたLINEに直接お問い合わせください。</p>
+        <nav class="resources" aria-label="スクールについて">
+          <a href="https://kumiko0814.github.io/reche-faq/" target="_blank" rel="noopener">よくあるご質問</a>
+          <a href="https://lp.merone.jp/reche-interview/" target="_blank" rel="noopener">生徒のインタビュー</a>
+          <a href="https://lp.merone.jp/reche-pamphlet/" target="_blank" rel="noopener">スクールのパンフレット</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-row">
+      <b>BUCKET LIST × Re:che</b>
+      <div>
+        <p>運営：株式会社Merone</p>
+        <p>本キャンペーンは株式会社Meroneによる提供です。Amazon.co.jpは本キャンペーンのスポンサーではありません。</p>
       </div>
     </div>
-    <div class="parts">
-      <div class="part"><div class="no">前半</div><div><b>勉強会＆スクールのご説明</b><small>約1時間。始めて数日で成果が出た方の実例、何から出すか、スクールの仕組みと費用</small></div></div>
-      <div class="part"><div class="no">後半</div><div><b>質疑応答</b><small>約1時間。BUCKET LIST のお二人への質問と、当日いただいた約20のご質問へのお返事</small></div></div>
-    </div>
-    <p class="vnote">音が出ます。イヤホンがあると聞き取りやすいです。</p>
-    <div class="note">見ながら気づいたこと、ご質問は<br><b>このページが届いたLINE</b>にそのままお送りください。順にお返事します。</div>
-    <div class="expired" id="exp">この回の再放送は終了しました。入会・お支払いのご相談・個別カウンセリングは、下のボタンからいつでもどうぞ。<br><span style="font-weight:700; color:var(--muted); font-size:12.5px;">もう一度ご覧になりたい方は、このページが届いたLINEにお知らせください。</span></div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="eyebrow">DIGEST</div>
-    <p class="sectitle">当日のお話の流れ</p>
-    <p class="seclead">見ながら、いまどこの話かの目安にしてください（時間は開始からの経過です）</p>
-    <div class="digest" id="digest"></div>
-  </div>
-</section>
-
-<section class="altpink" id="next">
-  <div class="wrap" style="text-align:center;">
-    <div class="eyebrow">NEXT</div>
-    <p class="sectitle">見終わったら、次の一歩は3つ</p>
-    <p class="seclead">どれも、ボタンを押すとLINEが開きます。<br>入っている文字を、そのまま送るだけです（10秒）</p>
-    <div class="next2">
-      <div class="nx">
-        <span class="who">始めると決めた方へ</span>
-        <h3>入会する</h3>
-        <p>ご連絡をいただいた順に、担当からLINEでお返事します。お支払い方法は、そのあと一緒に決められます。</p>
-        <div class="tk"><div class="tk1">ご入会特典<span>先着6名さま限定</span></div><div class="tk2">高級牛肉 ＋ <span style="white-space:nowrap;">Amazonギフト券 <b>5,000円分</b></span></div></div>
-        <div class="gap"></div>
-        <a class="btn" href="https://line.me/R/oaMessage/%40puz1675a/?Re%3Ache%E3%81%AB%E7%94%B3%E3%81%97%E8%BE%BC%E3%82%80"><small>LINEが開きます</small>入会する</a>
-      </div>
-      <div class="nx">
-        <span class="who">支払い方を決めたい方へ</span>
-        <h3>お支払いについて相談する</h3>
-        <p>入会したい気持ちがあり、分割・ローン・頭金払いなど、お支払い方法を一緒に決めたい方。</p>
-        <ul>
-          <li>ご希望に近い形をひとこと（例：「3回払いにしたい」「毎月◯万円くらいなら」）</li>
-          <li>内容を見て、運営から個別にお返事します</li>
-        </ul>
-        <div class="gap"></div>
-        <a class="btn mid" href="https://line.me/R/oaMessage/%40puz1675a/?%E3%81%8A%E6%94%AF%E6%89%95%E3%81%84%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99"><small>LINEが開きます</small>お支払いについて相談する</a>
-      </div>
-      <div class="nx">
-        <span class="who">聞いてから決めたい方へ</span>
-        <h3>個別カウンセリングを受ける</h3>
-        <ul>
-          <li>オンライン・60分前後</li>
-          <li>ご自身の場合はどうなるかを、一緒に整理します</li>
-          <li>学び方や費用のことも、気になる方にはここでお話しします</li>
-        </ul>
-        <p class="sub">送信すると、日程を選ぶボタンが届きます（1分）。</p>
-        <div class="gap"></div>
-        <a class="btn navy" href="https://line.me/R/oaMessage/%40puz1675a/?%E5%80%8B%E5%88%A5%E3%82%AB%E3%82%A6%E3%83%B3%E3%82%BB%E3%83%AA%E3%83%B3%E3%82%B0%E3%82%92%E4%BA%88%E7%B4%84%E3%81%99%E3%82%8B%E2%9C%85"><small>LINEが開きます</small>個別カウンセリングを受ける</a>
-      </div>
-    </div>
-    <p style="font-size:12.5px; margin-top:16px;">ボタンで開かないときは、このページが届いたLINEに、ひとことお送りください。</p>
-    <div style="margin-top:12px;">
-      <a class="ghostbtn" href="https://kumiko0814.github.io/reche-faq/" target="_blank" rel="noopener">よくあるご質問</a>
-      <a class="ghostbtn" href="https://lp.merone.jp/reche-interview/" target="_blank" rel="noopener">生徒のインタビュー</a>
-      <a class="ghostbtn" href="https://lp.merone.jp/reche-pamphlet/" target="_blank" rel="noopener">スクールのパンフレット</a>
-    </div>
-    <p class="fine">本キャンペーンは株式会社Meroneによる提供です。Amazon.co.jpは本キャンペーンのスポンサーではありません。</p>
-  </div>
-</section>
-
-<footer>BUCKET LIST × Re:che（運営：株式会社Merone）</footer>
-
-<div id="ctaFix">
-  <a class="a1" href="https://line.me/R/oaMessage/%40puz1675a/?Re%3Ache%E3%81%AB%E7%94%B3%E3%81%97%E8%BE%BC%E3%82%80">入会する</a>
-  <a class="a3" href="https://line.me/R/oaMessage/%40puz1675a/?%E3%81%8A%E6%94%AF%E6%89%95%E3%81%84%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99">お支払い相談</a>
-  <a class="a2" href="https://line.me/R/oaMessage/%40puz1675a/?%E5%80%8B%E5%88%A5%E3%82%AB%E3%82%A6%E3%83%B3%E3%82%BB%E3%83%AA%E3%83%B3%E3%82%B0%E3%82%92%E4%BA%88%E7%B4%84%E3%81%99%E3%82%8B%E2%9C%85">個別カウンセリング</a>
-</div>
-
-<script>
-/* ▼ここだけ直せば反映されます --------------------------------------------- */
-/* 続けて流す動画：id＝YouTube の動画ID、len＝長さ（秒・プレーヤーから取れないときの予備）、skip＝飛ばす区間 [[開始秒,終了秒],…] */
-var PARTS=[
-  {id:"zG-ZJyPCqMs", name:"前半 勉強会＆スクールのご説明", len:3645, skip:[]},
-  {id:"NGeF3vUS0Tk", name:"後半 質疑応答",               len:3614, skip:[]}
-];
-/* 開始のしかた：
-   "personal" ＝ 見る人ごとに始まる。「再放送を始める」を押した時刻が、その人の開始（開いただけでは始まらない）。閉じて開き直しても続きから。PERSONAL_UNTIL を過ぎると新しく始められない
-   "schedule" ＝ 下の SESSIONS／DAILY の決まった時刻に、全員いっしょに始まる */
-var MODE="personal";
-var PERSONAL_UNTIL="2026-12-21T23:59:00+09:00";   // 個人ごとの開始を受け付ける期限（日本時間）
-/* 再放送の回（schedule のとき）：start＝開始（日本時間）、label＝見出し（曜日は間違えやすいので確認）。URLに ?s=2026-12-13T20:00 を付けると、その回を開く */
-var SESSIONS=[
-  {start:"2026-12-13T20:00:00+09:00", label:"12月13日（日）20:00〜"}
-];
-/* 毎日同じ時刻に流すとき：from〜to の毎日 time に1回ずつ（SESSIONS に足される）。使わないときは null */
-var DAILY=null;   // 例：{from:"2026-12-14", to:"2026-12-16", time:"20:00"}
-/* ------------------------------------------------------------------------- */
-
-/* お話の流れ：[見出し, 開始の目安（開始からの経過）, [要点…]] */
-var DIGEST=[
-  ["はじめに：始めて数日で成果が出た方たち","開始〜",[
-    "4〜5日で5,000円〜3万円の利益が出たというご報告の紹介",
-    "最初の宿題：家の不要品の数と、1日に出品できる数を決める"]],
-  ["写真は「60点」で出品する","9分ごろ〜",[
-    "写真に時間をかけすぎないこと",
-    "けいさんは1日に何品出品しているか",
-    "何から出すか（優先順位のつけ方）"]],
-  ["スクール Re:che のご説明","27分ごろ〜",[
-    "仕入れ先のご紹介と、AIの出品サポート",
-    "生徒1人に講師3人がつく個別グループなどのサポート体制",
-    "イベント・福利厚生"]],
-  ["費用とお支払い方法","55分ごろ〜",[
-    "費用、お支払い方法、このあとの質疑応答について",
-    "動画の中でお話ししている当日限りの特典は、11/21 当日のものです。この再放送の特典は、下の「入会する」の枠をご覧ください"]],
-  ["後半：BUCKET LIST のお二人へ","1時間1分ごろ〜",[
-    "始めてみてどうでしたか",
-    "お二人がこのスクールを紹介している理由",
-    "「本当に私にできるのか」と迷っている方へ"]],
-  ["ご質問にお答えします（前半）","1時間16分ごろ〜",[
-    "副業禁止の会社でもできますか／失業保険について",
-    "やめたいときはどうなりますか／利益が出ない人はいますか",
-    "入会金の分を回収できるか不安です／出品を続けられるか不安です",
-    "仕入れのジャンルは選べますか／お支払いについて（分割と、利益から払う考え方）"]],
-  ["ご質問にお答えします（後半）","1時間37分ごろ〜",[
-    "経費と確定申告の話／フルタイムで働きながら始めた人はいますか",
-    "仕入れは毎月必要ですか／売上は自分のお金になりますか",
-    "入会金を少しずつ払うことはできますか／仕入れた品が売れ残ったら",
-    "家の不要品やヤフオクの出品も相談できますか／さいごに"]]
-];
-
-(function(){
-  var q=new URLSearchParams(location.search);
-  var NOW0=q.get("now")?new Date(q.get("now").length<=16?q.get("now")+":00+09:00":q.get("now")).getTime():null, T0=Date.now();
-  function now(){ return NOW0?NOW0+(Date.now()-T0):Date.now(); }   // ?now=… は表示の確認用
-  function pad(n){ return (n<10?"0":"")+n; }
-  var W=["日","月","火","水","木","金","土"];
-  if(DAILY && DAILY.from && DAILY.to && DAILY.time){
-    var d0=new Date(DAILY.from+"T00:00:00+09:00"), d1=new Date(DAILY.to+"T00:00:00+09:00");
-    for(var d=new Date(d0); d<=d1; d=new Date(d.getTime()+86400000)){
-      var j=new Date(d.getTime()+9*3600000); var ymd=j.getUTCFullYear()+"-"+pad(j.getUTCMonth()+1)+"-"+pad(j.getUTCDate());
-      var s0=ymd+"T"+DAILY.time+":00+09:00"; if(SESSIONS.some(function(s){ return s.start===s0; })) continue;
-      SESSIONS.push({start:s0, label:(j.getUTCMonth()+1)+"月"+j.getUTCDate()+"日（"+W[j.getUTCDay()]+"）"+DAILY.time+"〜"});
-    }
-  }
-  SESSIONS.forEach(function(s){ s.t=new Date(s.start).getTime(); });
-  SESSIONS.sort(function(a,b){ return a.t-b.t; });
-  var total=function(){ return PARTS.reduce(function(a,p){ return a+p.len-p.skip.reduce(function(x,r){ return x+(r[1]-r[0]); },0); },0); };
-  var ses=null, want=q.get("s"), personal=(MODE==="personal");
-  var KEY="bucket1121_rerun_start_v1";
-  function jlabel(t){ var j=new Date(t+9*3600000); return (j.getUTCMonth()+1)+"月"+j.getUTCDate()+"日（"+W[j.getUTCDay()]+"）"+pad(j.getUTCHours())+":"+pad(j.getUTCMinutes())+"〜"; }
-  if(personal){
-    if(q.get("reset")==="1"){ try{ localStorage.removeItem(KEY); }catch(x){} }
-    var saved=null; try{ saved=Number(localStorage.getItem(KEY))||null; }catch(x){}
-    var until=new Date(PERSONAL_UNTIL).getTime();
-    if(saved){ ses={start:new Date(saved).toISOString(), t:saved, label:jlabel(saved), mine:true}; }                 // すでに始めた人＝続きから
-    else if(now()>until){ ses={t:now()-(total()+1)*1000, label:"受付は終了しました", mine:true}; }                   // 期限を過ぎてから初めて開いた
-    else { ses={t:null, label:"まだ始まっていません", mine:true, pending:true}; }                                     // 「再放送を始める」を押した時刻が、その人の開始
-  }else{
-    if(want){ ses=SESSIONS.filter(function(s){ return s.start.indexOf(want)===0; })[0]; }
-    if(!ses){ var n=now(); var cur=SESSIONS.filter(function(s){ return s.t<=n && n<s.t+total()*1000+600000; })[0];
-      ses=cur||SESSIONS.filter(function(s){ return s.t>n; })[0]||SESSIONS[SESSIONS.length-1]; }
-  }
-  document.getElementById("startLabel").textContent=(personal?"あなたの回：":"再放送 ")+ses.label;
-  var g4=document.getElementById("g4"); if(personal){ g4.textContent="このページを開いた方だけの回です。閉じても、開き直せば続きから見られます"; }
-
-  var player=null, ready=false, entered=false, ended=false, cur=-1;   // cur＝いま読み込んでいる動画の番号
-  var gate=document.getElementById("gate"), g2=document.getElementById("g2"), g3=document.getElementById("g3"), btn=document.getElementById("enter");
-  var bar=document.getElementById("bar"), el=document.getElementById("el"), cd=document.getElementById("cd"), pt=document.getElementById("pt");
-  function hms(s){ s=Math.max(0,Math.floor(s)); var h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; return (h?h+":"+pad(m):m)+":"+pad(x); }
-  function plen(p){ return p.len-p.skip.reduce(function(x,r){ return x+(r[1]-r[0]); },0); }   // 飛ばす区間を除いた長さ
-  /* 経過秒 → {i:動画の番号, pos:その動画の中の位置} */
-  function locate(e){ var acc=0; for(var i=0;i<PARTS.length;i++){ var L=plen(PARTS[i]); if(e<acc+L){ var v=e-acc; PARTS[i].skip.slice().sort(function(a,b){return a[0]-b[0];}).forEach(function(r){ if(v>=r[0]) v+=(r[1]-r[0]); }); return {i:i,pos:v}; } acc+=L; } return null; }
-  function elapsed(){ return (now()-ses.t)/1000; }
-
-  function finish(){
-    ended=true; bar.style.display="none"; gate.style.display="none"; document.getElementById("cover").style.display="none";
-    document.getElementById("vbox").style.display="none"; document.getElementById("exp").style.display="block";
-    cd.textContent=(ses.mine?"あなたの回は終了しました":"この回は終了しました"); try{ player&&player.stopVideo(); }catch(e){}
-  }
-  function load(i,pos){ cur=i; try{ player.loadVideoById({videoId:PARTS[i].id, startSeconds:pos}); player.unMute(); }catch(x){} pt.textContent=PARTS[i].name; }
-  function tick(){
-    if(ended) return;
-    var T=total();
-    if(ses.pending){
-      cd.textContent="「再放送を始める」を押した時刻から、約"+Math.round(T/60)+"分流れます";
-      g2.textContent="準備ができたら、押してください"; g3.textContent="押した時刻から前半・後半を続けて約"+Math.round(T/60)+"分、ライブのように流れます（早送り・巻き戻しはできません）"; btn.textContent="再放送を始める"; btn.disabled=!ready;
-      setTimeout(tick,1000); return;
-    }
-    var e=elapsed();
-    if(e<0){
-      var s=Math.ceil(-e), d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60);
-      cd.textContent="開始まで "+(d?d+"日":"")+(h?h+"時間":"")+m+"分";
-      g2.textContent=(personal?"あなたの回は ":"")+ses.label+" に始まります"; g3.textContent="時間になると、このボタンが押せるようになります（前半・後半を続けて約"+Math.round(T/60)+"分）"; btn.disabled=true;
-    }else if(e>T){
-      finish(); return;
-    }else{
-      var at=locate(e);
-      cd.textContent="再放送中・あと"+hms(T-e)+"で終了";
-      if(!entered){ g2.textContent="再放送中です（"+(at?PARTS[at.i].name:"")+"）"; g3.textContent=hms(e)+" 経過・ここから入ると、いまの場面から見られます"; btn.disabled=!ready; }
-      el.textContent=hms(e)+" / "+hms(T);
-      if(entered && player && ready && at){
-        try{
-          if(at.i!==cur){ load(at.i,at.pos); }
-          else{
-            var c=player.getCurrentTime(), st=player.getPlayerState();
-            if(Math.abs(c-at.pos)>4){ player.seekTo(at.pos,true); }
-            if(st!==1 && st!==3){ player.playVideo(); }
-            var dur=player.getDuration(); if(dur>600 && Math.abs(dur-PARTS[cur].len)>2){ PARTS[cur].len=dur; }   // 実際の長さに合わせる
-          }
-        }catch(x){}
-      }
-    }
-    setTimeout(tick,1000);
-  }
-  function enter(){
-    if(!ready) return;
-    if(ses.pending){
-      var t0=Math.floor(now()/1000)*1000; ses.t=t0; ses.start=new Date(t0).toISOString(); ses.label=jlabel(t0); ses.pending=false;
-      if(!NOW0){ try{ localStorage.setItem(KEY,String(t0)); }catch(x){} }
-      document.getElementById("startLabel").textContent="あなたの回："+ses.label; btn.textContent="再放送に入る";
-    }
-    if(elapsed()<0) return;
-    var at=locate(elapsed()); if(!at) return;
-    entered=true; gate.style.display="none"; bar.style.display="flex"; document.getElementById("vbox").classList.remove("gated"); pt.textContent=PARTS[at.i].name;
-    if(at.i!==cur){ load(at.i,at.pos); } else { try{ player.unMute(); player.seekTo(at.pos,true); player.playVideo(); }catch(x){} }
-  }
-  btn.addEventListener("click",enter);
-  document.getElementById("resync").addEventListener("click",function(){ var at=locate(elapsed()); if(!at) return; try{ player.unMute(); player.setVolume(100); if(at.i!==cur){ load(at.i,at.pos); } else { player.seekTo(at.pos,true); player.playVideo(); } }catch(x){} });
-  document.getElementById("cover").addEventListener("click",function(ev){ ev.preventDefault(); });
-
-  window.onYouTubeIframeAPIReady=function(){
-    player=new YT.Player("yt",{videoId:PARTS[0].id, width:"100%", height:"100%",
-      playerVars:{controls:0, disablekb:1, rel:0, modestbranding:1, playsinline:1, fs:0, iv_load_policy:3, autoplay:0},
-      events:{
-        onReady:function(){ ready=true; cur=0; try{ var d=player.getDuration(); if(d>600) PARTS[0].len=d; }catch(x){} },
-        onStateChange:function(ev){ if(ev.data===0 && entered){ var at=locate(elapsed()); if(!at){ finish(); } else if(at.i!==cur){ load(at.i,at.pos); } } }
-      }});
-  };
-  var tag=document.createElement("script"); tag.src="https://www.youtube.com/iframe_api"; document.head.appendChild(tag);
-
-  var dg=document.getElementById("digest");
-  DIGEST.forEach(function(d){
-    var c=document.createElement("div"); c.className="dg";
-    var hd=document.createElement("div"); hd.className="hd";
-    var no=document.createElement("span"); no.className="no"; no.textContent=d[1]; hd.appendChild(no);
-    var h=document.createElement("h3"); h.textContent=d[0]; hd.appendChild(h); c.appendChild(hd);
-    var ul=document.createElement("ul"); d[2].forEach(function(x){ var li=document.createElement("li"); li.textContent=x; ul.appendChild(li); }); c.appendChild(ul);
-    dg.appendChild(c);
-  });
-  tick();
-})();
-</script>
+  </footer>
 </body>
 </html>

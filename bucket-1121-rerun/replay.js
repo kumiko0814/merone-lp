@@ -5,7 +5,7 @@ var PARTS=[
   {id:"NGeF3vUS0Tk", name:"後半 質疑応答",               len:3614, skip:[]}
 ];
 /* 開始のしかた：
-   "personal" ＝ 開いた人ごとに始まる。はじめて開いた時刻から「次の5分の区切り」が、その人の開始。閉じて開き直しても続きから。PERSONAL_UNTIL を過ぎると終了
+   "personal" ＝ 「再放送を始める」を押した時刻が視聴者ごとの開始。PERSONAL_UNTIL を過ぎると新しく始められない。
    "schedule" ＝ 下の SESSIONS／DAILY の時刻に、共通の回が始まる */
 var MODE="personal";
 var PERSONAL_UNTIL="2026-12-21T23:59:00+09:00";   // 個人ごとの開始を受け付ける期限（日本時間）
@@ -68,25 +68,25 @@ var DIGEST=[
   var total=function(){ return PARTS.reduce(function(a,p){ return a+p.len-p.skip.reduce(function(x,r){ return x+(r[1]-r[0]); },0); },0); };
   var ses=null, want=q.get("s"), personal=(MODE==="personal");
   var KEY="bucket1121_rerun_start_v1";
+  var until=new Date(PERSONAL_UNTIL).getTime();
   function jlabel(t){ var j=new Date(t+9*3600000); return (j.getUTCMonth()+1)+"月"+j.getUTCDate()+"日（"+W[j.getUTCDay()]+"）"+pad(j.getUTCHours())+":"+pad(j.getUTCMinutes())+"〜"; }
   if(personal){
     if(q.get("reset")==="1"){ try{ localStorage.removeItem(KEY); }catch(x){} }
     var saved=null; try{ saved=Number(localStorage.getItem(KEY))||null; }catch(x){}
-    var until=new Date(PERSONAL_UNTIL).getTime();
-    if(!saved){
-      var n0=now()+60000; var st0=Math.ceil(n0/300000)*300000;           // 1分以上あとの、次の5分の区切り
-      if(st0>until){ st0=until+1; }                                        // 期限を過ぎていたら「終了」の表示へ
-      saved=st0; if(!NOW0){ try{ localStorage.setItem(KEY,String(saved)); }catch(x){} }
+    if(saved && saved<=until){
+      ses={t:saved, label:jlabel(saved)};
+    }else{
+      ses={t:null, pending:true, label:"視聴ボタンを押すと再放送が始まります"};
     }
-    ses={start:new Date(saved).toISOString(), t:saved, label:jlabel(saved), mine:true};
-    if(saved>until){ ses.t=now()-(total()+1)*1000; ses.label="再放送の受付は終了しました"; }
   }else{
     if(want){ ses=SESSIONS.filter(function(s){ return s.start.indexOf(want)===0; })[0]; }
     if(!ses){ var n=now(); var cur=SESSIONS.filter(function(s){ return s.t<=n && n<s.t+total()*1000+600000; })[0];
       ses=cur||SESSIONS.filter(function(s){ return s.t>n; })[0]||SESSIONS[SESSIONS.length-1]; }
   }
-  document.getElementById("startLabel").textContent=ses.label.endsWith("〜")?(personal?"開始予定 ":"再放送 ")+ses.label:ses.label;
-  var g4=document.getElementById("g4"); if(personal){ g4.textContent="このページを開いた方だけの回です。閉じても、開き直せば続きから見られます"; }
+  var startLabel=document.getElementById("startLabel");
+  startLabel.textContent=ses.pending?ses.label:(personal?"視聴回 ":"再放送 ")+ses.label;
+  var g4=document.getElementById("g4");
+  if(personal){ g4.textContent="開き直すと、その時点の場面から見られます。"; }
 
   var player=null, ready=false, entered=false, ended=false, cur=-1;   // cur＝いま読み込んでいる動画の番号
   var gate=document.getElementById("gate"), g2=document.getElementById("g2"), g3=document.getElementById("g3"), btn=document.getElementById("enter");
@@ -110,20 +110,43 @@ var DIGEST=[
     }
     try{ player&&player.stopVideo(); }catch(e){}
   }
+  function closeAdmission(){
+    finish();
+    startLabel.textContent="再放送の受付は終了しました";
+    cd.textContent="";
+    var expiryTitle=document.getElementById("expiry-title");
+    if(expiryTitle) expiryTitle.textContent=startLabel.textContent;
+  }
   function load(i,pos){ cur=i; try{ player.loadVideoById({videoId:PARTS[i].id, startSeconds:pos}); player.unMute(); }catch(x){} pt.textContent=PARTS[i].name; }
   function tick(){
     if(ended) return;
-    var e=elapsed(), T=total();
+    var T=total();
+    if(ses.pending){
+      if(now()>until){ closeAdmission(); return; }
+      cd.textContent="視聴開始の受付は "+jlabel(until).replace(/〜$/,"")+"まで";
+      g2.textContent=ready?"前半から視聴できます":"再放送を読み込んでいます";
+      g3.textContent="前半・後半を続けて約"+Math.round(T/60)+"分です。";
+      btn.textContent="再放送を始める";
+      btn.disabled=!ready;
+      setTimeout(tick,1000);
+      return;
+    }
+    var e=elapsed();
     if(e<0){
       var s=Math.ceil(-e), d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60);
       cd.textContent="開始まで "+(s<60?s+"秒":(d?d+"日":"")+(h?h+"時間":"")+m+"分");
       g2.textContent=ses.label.replace(/〜$/,"")+"から視聴できます"; g3.textContent="前半・後半を続けて約"+Math.round(T/60)+"分です。開始時刻になるとボタンが有効になります。"; btn.disabled=true;
-    }else if(e>T){
+    }else if(e>=T){
       finish(); return;
     }else{
       var at=locate(e);
       cd.textContent="再放送中・あと"+hms(T-e)+"で終了";
-      if(!entered){ g2.textContent="再放送中です（"+(at?PARTS[at.i].name:"")+"）"; g3.textContent=hms(e)+" 経過・ここから入ると、いまの場面から見られます"; btn.disabled=!ready; }
+      if(!entered){
+        g2.textContent="再放送中です（"+(at?PARTS[at.i].name:"")+"）";
+        g3.textContent=hms(e)+" 経過・ここから入ると、いまの場面から見られます";
+        btn.textContent=personal?"続きから視聴する":"再放送に入る";
+        btn.disabled=!ready;
+      }
       el.textContent=hms(e)+" / "+hms(T);
       if(entered && player && ready && at){
         try{
@@ -140,9 +163,18 @@ var DIGEST=[
     setTimeout(tick,1000);
   }
   function enter(){
-    if(!ready||elapsed()<0) return;
+    if(!ready||ended||entered) return;
+    if(ses.pending){
+      var clickedAt=now();
+      if(clickedAt>until){ closeAdmission(); return; }
+      ses={t:clickedAt, label:jlabel(clickedAt)};
+      if(!NOW0){ try{ localStorage.setItem(KEY,String(clickedAt)); }catch(x){} }
+      startLabel.textContent="視聴回 "+ses.label;
+    }
+    if(elapsed()<0) return;
     var at=locate(elapsed()); if(!at) return;
     entered=true; gate.style.display="none"; bar.style.display="flex"; document.getElementById("vbox").classList.remove("gated");
+    pt.textContent=PARTS[at.i].name;
     if(at.i!==cur){ load(at.i,at.pos); } else { try{ player.unMute(); player.seekTo(at.pos,true); player.playVideo(); }catch(x){} }
   }
   btn.addEventListener("click",enter);
