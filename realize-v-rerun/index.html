@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Re:alize Ⅴ 説明会 再放送</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2b2522; --text:#4a4140; --muted:#8b8278; --line:#ede5dc;
+  --accent:#c25b3f; --accent2:#a64626; --leaf:#7a9070; --leaf2:#5a7050; --leafbg:#eef2ea;
+  --pink:#e8b6bc; --pinkbg:#fcf1f2; --soft:#fdfaf7; --gold:#c9a574;
+  color-scheme:light;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:"Yu Gothic","YuGothic","游ゴシック","Hiragino Kaku Gothic ProN","Hiragino Sans",sans-serif; background:#fff; color:var(--text); font-size:15px; line-height:2; -webkit-font-smoothing:antialiased; overflow-x:hidden; padding-bottom:110px;}
+.wrap{max-width:680px; margin:0 auto; padding:0 20px;}
+.serif{font-family:"Cormorant Garamond","Yu Mincho","游明朝",serif; letter-spacing:.04em;}
+header.site{background:var(--ink); color:#fff; padding:10px 18px; text-align:center;}
+header.site .lg{font-size:21px; font-weight:700; color:#f3d9c9; line-height:1.4;}
+.hero{background:linear-gradient(168deg,#fdfaf7 0%,#fcf1f2 55%,#eef2ea 100%); text-align:center; padding:40px 0 34px;}
+.hero .chip{display:inline-block; background:var(--accent); color:#fff; border-radius:999px; padding:6px 20px; font-size:12px; font-weight:700; letter-spacing:.14em; margin-bottom:14px;}
+.hero .ttl{font-size:clamp(34px,10vw,50px); font-weight:700; color:var(--ink); line-height:1.15;}
+.hero h1{color:var(--ink); font-size:clamp(21px,5.8vw,29px); line-height:1.5; font-weight:800; margin-top:6px;}
+.hero h1 .em{color:var(--accent);}
+.hero .sub{font-size:13px; font-weight:800; letter-spacing:.12em; color:var(--leaf2); margin-top:8px;}
+.hero p.l{font-size:13.5px; margin-top:10px;}
+.deadline{margin-top:16px; display:inline-block; background:#fff; border:1.5px solid #efd3cb; border-radius:14px; padding:10px 22px;}
+.deadline b{color:var(--accent2); font-size:15px; font-weight:800;}
+.deadline .cd{display:block; font-size:12.5px; color:var(--ink); font-weight:800; margin-top:2px;}
+.pricechip{margin-top:12px; display:inline-flex; flex-wrap:wrap; justify-content:center; max-width:100%; align-items:center; gap:6px 10px; background:var(--ink); color:#fff; border-radius:24px; padding:7px 10px 7px 16px; font-size:13px; font-weight:800; letter-spacing:.04em;}
+.pricechip .v{background:#fff; color:var(--accent2); border-radius:999px; padding:2px 14px; font-size:14px;}
+.pricechip .v b{font-size:19px; margin:0 1px;}
+
+section{padding:48px 0;}
+section.alt{background:var(--soft);}
+section.altpink{background:var(--pinkbg);}
+section.altleaf{background:var(--leafbg);}
+.eyebrow{text-align:center; font-family:"Cormorant Garamond",serif; font-size:clamp(24px,6.4vw,30px); letter-spacing:.18em; color:var(--ink); font-weight:700; line-height:1.4;}
+.eyebrow::after{content:""; display:block; width:52px; height:3px; border-radius:2px; margin:10px auto 0; background:linear-gradient(90deg,var(--accent),var(--pink),var(--leaf));}
+.sectitle{text-align:center; font-size:clamp(17px,4.8vw,22px); color:var(--ink); font-weight:800; line-height:1.8; margin-top:14px;}
+.seclead{text-align:center; font-size:12.5px; color:var(--muted); margin-top:6px;}
+
+/* 映像 */
+.vd{position:relative; width:100%; aspect-ratio:16/10; background:#2b2522; border-radius:18px; overflow:hidden; box-shadow:0 12px 34px rgba(43,37,34,.18); margin-top:24px;}
+@supports not (aspect-ratio:16/10){.vd{height:0; padding-top:62.5%;}}
+.vd iframe{position:absolute; top:0; left:0; right:0; bottom:0; width:100%; height:100%; border:0;}
+.vnote{font-size:12px; color:var(--muted); text-align:center; margin-top:10px; line-height:1.9;}
+.vnote a{color:var(--accent2); font-weight:700;}
+.note{margin-top:14px; background:#fff; border:1.5px dashed #efd3cb; border-radius:14px; padding:12px 16px; font-size:13px; line-height:1.9; text-align:center;}
+.note b{color:var(--accent2);}
+
+/* お話の流れ */
+.digest{display:grid; gap:12px; margin-top:24px;}
+.dg{background:#fff; border:1px solid var(--line); border-radius:18px; padding:16px 18px; box-shadow:0 6px 18px rgba(43,37,34,.06);}
+.dg .hd{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;}
+.dg .no{flex:none; font-size:11.5px; font-weight:800; letter-spacing:.06em; color:#fff; background:var(--leaf); border-radius:999px; padding:0 11px; line-height:2;}
+.dg h3{font-size:16px; color:var(--ink); line-height:1.7; flex:1 1 200px; min-width:0;}
+.dg ul{list-style:none; margin-top:6px;}
+.dg li{position:relative; padding-left:16px; font-size:14px; line-height:1.9; margin-top:4px;}
+.dg li::before{content:""; position:absolute; left:2px; top:.8em; width:7px; height:7px; border-radius:50%; background:var(--pink);}
+
+/* 参加費 */
+.prices{display:grid; gap:12px; margin-top:24px;}
+.pc{background:#fff; border:1px solid var(--line); border-radius:18px; padding:16px 18px; text-align:center;}
+.pc .k{font-size:13px; font-weight:800; color:var(--muted); letter-spacing:.06em;}
+.pc .y{font-size:26px; font-weight:800; color:var(--ink); line-height:1.5;}
+.pc .y small{font-size:15px;}
+.pc .s{font-size:12.5px; color:var(--muted);}
+.pc.hot{border:2px solid var(--accent); box-shadow:0 10px 26px rgba(194,91,63,.14); position:relative;}
+.pc.hot .k{color:var(--accent2); font-size:14px;}
+.pc.hot .y{color:var(--accent2); font-size:34px;}
+.pc.hot .s{color:var(--text); font-size:13px;}
+.inc{margin-top:20px; background:#fff; border-radius:18px; padding:16px 18px; border:1px solid var(--line);}
+.inc h3{font-size:15px; color:var(--ink); text-align:center; letter-spacing:.04em;}
+.inc .grp{font-size:12px; font-weight:800; color:var(--leaf2); margin-top:10px; letter-spacing:.06em;}
+.inc ul{list-style:none;}
+.inc li{position:relative; padding-left:16px; font-size:14px; line-height:1.9; margin-top:4px;}
+.inc li::before{content:""; position:absolute; left:2px; top:.8em; width:7px; height:7px; border-radius:50%; background:var(--leaf);}
+.inc li.new::before{background:var(--accent);}
+.period{margin-top:14px; font-size:13px; text-align:center; line-height:1.9;}
+.period b{color:var(--ink);}
+
+/* 追加特典 */
+.gift{margin-top:24px; background:#fff; border:1px solid #f0d6d9; border-radius:20px; padding:22px 20px; text-align:center; box-shadow:0 8px 24px rgba(194,91,63,.10);}
+.gift .tag{display:inline-block; font-size:12px; font-weight:800; letter-spacing:.12em; color:#fff; background:linear-gradient(135deg,var(--accent2),var(--accent)); border-radius:999px; padding:1px 16px;}
+.gift h3{font-size:clamp(20px,5.6vw,24px); color:var(--ink); line-height:1.6; margin-top:10px;}
+.gift p{font-size:15px; line-height:2; margin-top:8px; color:var(--text);}
+.gift p b{color:var(--accent2);}
+
+/* お申し込み */
+.words{display:grid; gap:10px; max-width:480px; margin:22px auto 0; text-align:left;}
+.word{display:flex; gap:14px; align-items:center; background:#fff; border:1px solid #f0d6d9; border-radius:16px; padding:12px 16px;}
+.word b{flex:none; min-width:82px; text-align:center; background:linear-gradient(135deg,var(--accent2),var(--accent)); color:#fff; border-radius:999px; padding:2px 0; font-size:15px; letter-spacing:.06em;}
+.word.soft b{background:linear-gradient(135deg,var(--leaf2),var(--leaf));}
+.word span{font-size:13.5px; line-height:1.8; min-width:0;}
+.btns{display:none; flex-direction:column; gap:10px; max-width:420px; margin:18px auto 0;}
+.btn{display:block; text-align:center; text-decoration:none; border-radius:999px; padding:13px 20px; font-size:15px; font-weight:800; line-height:1.5;}
+.btn.main{background:linear-gradient(135deg,var(--accent2),var(--accent)); color:#fff; box-shadow:0 8px 20px rgba(194,91,63,.25);}
+.btn.sub{background:#fff; color:var(--leaf2); border:2px solid #c9d5c2;}
+.addline{display:none; font-size:12.5px; margin-top:10px; text-align:center;}
+.addline a{color:var(--accent2); font-weight:700;}
+.flow{list-style:none; max-width:480px; margin:26px auto 0; text-align:left; counter-reset:f;}
+.flow li{position:relative; padding:0 0 14px 44px; font-size:14px; line-height:1.8; counter-increment:f;}
+.flow li::before{content:counter(f); position:absolute; left:0; top:0; width:30px; height:30px; border-radius:50%; background:var(--ink); color:#fff; font-size:13px; font-weight:800; display:flex; align-items:center; justify-content:center; line-height:1;}
+.flow li::after{content:""; position:absolute; left:14px; top:32px; bottom:2px; width:2px; background:var(--line);}
+.flow li:last-child::after{display:none;}
+.flow li b{color:var(--ink);}
+.flow li small{display:block; font-size:12.5px; color:var(--muted);}
+.fliphead{font-size:14px; font-weight:800; color:var(--ink); text-align:center; margin-top:30px;}
+
+footer{text-align:center; font-size:11.5px; color:var(--muted); padding:26px 16px 10px;}
+#ctaFix{position:fixed; left:0; right:0; bottom:0; z-index:60; background:rgba(43,37,34,.96); color:#fff; text-align:center; font-size:13px; font-weight:800; line-height:1.7; padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));}
+#ctaFix b{color:#f6d3c6; font-size:14.5px;}
+#ctaFix .sm{display:block; font-size:11.5px; color:#d9cfc8; font-weight:700;}
+</style>
+</head>
+<body>
+
+<header class="site"><div class="lg serif">Re:alize Ⅴ</div></header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="chip">再放送</div>
+    <div class="ttl serif">Re:alize Ⅴ</div>
+    <h1>説明会 <span class="em">再放送</span></h1>
+    <p class="sub">人生を変える力をつける</p>
+    <p class="l">12月11日（金）の説明会の映像です。<br>ご都合のよい時間にご覧いただけます。</p>
+    <div class="deadline">
+      <b>募集は 12月14日（月）まで</b>
+      <span class="cd" id="cd"></span>
+    </div>
+    <div><span class="pricechip"><span>先着10名さま</span><span class="v"><b>9万9,000</b>円</span></span></div>
+  </div>
+</div>
+
+<section class="alt" id="movie">
+  <div class="wrap">
+    <div class="eyebrow">MOVIE</div>
+    <p class="sectitle">説明会の映像（約1時間23分）</p>
+    <p class="seclead">はじめの3分ほどは、開始前の待ち時間です</p>
+    <div class="vd">
+      <iframe src="https://drive.google.com/file/d/1OAJlDaAHBe7wScARquZ2DBQdiHWffKUR/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="Re:alize Ⅴ 説明会"></iframe>
+    </div>
+    <p class="vnote">音が出ます。イヤホンがあると聞き取りやすいです。<br>映像が表示されないときは <a href="https://drive.google.com/file/d/1OAJlDaAHBe7wScARquZ2DBQdiHWffKUR/view" target="_blank" rel="noopener">こちら</a> から開けます。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">DIGEST</div>
+    <p class="sectitle">説明会のお話の流れ</p>
+    <p class="seclead">見ながら、いまどこの話かの目安にしてください</p>
+    <div class="digest">
+      <div class="dg"><div class="hd"><span class="no">3分ごろ〜</span><h3>はじめに：清水の自己紹介</h3></div><ul>
+        <li>大きな挫折で心身を崩したところから、立て直してきた経験</li>
+        <li>いちばん伝えたいのは「人生は、いつからでも角度を変えられる」ということ</li>
+        <li>今日のテーマは「目標管理」</li></ul></div>
+      <div class="dg"><div class="hd"><span class="no">9分ごろ〜</span><h3>聞き方の3つのお願い</h3></div><ul>
+        <li>なんとなく聞くと、残るのは5%。自分から聞きにいくと、残る量が増える</li>
+        <li>自己開示：ふだん言えないことこそ、成長のきっかけになる</li>
+        <li>雰囲気づくり：雰囲気がいいから、うまくいく。人より先に反応する</li></ul></div>
+      <div class="dg"><div class="hd"><span class="no">14分ごろ〜</span><h3>目標がないと、どうなる？</h3></div><ul>
+        <li>ゴールが見えないことが、心をいちばん疲れさせる</li>
+        <li>目標がないと、達成できたかも分からず、振り返れない＝次に生かせない</li>
+        <li>「初月で利益50万円」と決めた方が、1か月で56万円、のちに月150万円まで伸ばしたお話</li></ul></div>
+      <div class="dg"><div class="hd"><span class="no">24分ごろ〜</span><h3>目標管理でやることは、3つだけ</h3></div><ul>
+        <li>いつまでに、どうなるかを決める</li>
+        <li>いま、どこにいるかを知る</li>
+        <li>定期的に、振り返る</li>
+        <li>「2026年こそ」と決めた目標がいまどうなっているか、書き出してみるワーク</li></ul></div>
+      <div class="dg"><div class="hd"><span class="no">29分ごろ〜</span><h3>結果が変わる、目標の置き方</h3></div><ul>
+        <li>美容サロンの例：お店をきれいにするより、単価・席の数・回転数を変える。1日3万円が15万円に</li>
+        <li>Meroneも使っている「OKR」という目標の分け方。清水のOKRは、家族・仕事・健康の3つ</li>
+        <li>追いかけるのは3つまで。4つを超えると、うまくいかなくなる</li></ul></div>
+      <div class="dg"><div class="hd"><span class="no">38分ごろ〜</span><h3>振り返りの時間をとる</h3></div><ul>
+        <li>清水は毎週日曜の朝8時〜10時を、自分のための振り返りの時間にしている</li>
+        <li>30分でも1時間でも。週に一度、自分の人生に本気になる時間を</li>
+        <li>やることを絞った人たちの例（26歳の森川が、1日200品を出品していたお話など）</li></ul></div>
+      <div class="dg"><div class="hd"><span class="no">47分ごろ〜</span><h3>質疑応答</h3></div><ul>
+        <li>無理だと思う目標を立てるのは、ありですか？</li>
+        <li>振り返りの2時間は、何をしていますか？</li>
+        <li>目標が見つからないときは、どうしたらいいですか？</li></ul></div>
+      <div class="dg"><div class="hd"><span class="no">57分ごろ〜</span><h3>決めたことが続かなくなる理由と、Re:alize</h3></div><ul>
+        <li>人は、決めたことをいつの間にかやらなくなる。ほとんどの人がそう</li>
+        <li>だから「続けられる仕組み」をつくったのが Re:alize</li>
+        <li>理想の自分に向けて、自分をつくり直す半年間のコミュニティ</li></ul></div>
+      <div class="dg"><div class="hd"><span class="no">1時間2分ごろ〜</span><h3>Re:alize でやっていること</h3></div><ul>
+        <li>期ごとのグループ。運営が話さなくても、みなさんの会話が続くあたたかい場</li>
+        <li>毎週の報告と、月1回の定例（清水も毎月参加）</li>
+        <li>参加者アンケートで「目標を追えるようになった」と感じた方が100%</li>
+        <li>4期の参加者さんが、半年で起こした変化のお話</li></ul></div>
+      <div class="dg"><div class="hd"><span class="no">1時間10分ごろ〜</span><h3>5期から新しく加わる3つ</h3></div><ul>
+        <li>参加者さんと運営の個別グループ。もっと深い相談ができる場</li>
+        <li>5期のみなさんでつくる合言葉（MVV）</li>
+        <li>Re:alize ラボ：1〜4期の、うまくいった例も、つまずいた例も共有</li></ul></div>
+      <div class="dg"><div class="hd"><span class="no">1時間13分ごろ〜</span><h3>参加費と、お申し込みの流れ</h3></div><ul>
+        <li>月2万2,000円×6か月＝13万2,000円。先着10名さまと、4期から続ける方は9万9,000円</li>
+        <li>募集は12月14日（月）まで</li>
+        <li>公式LINEに「参加」→お支払い→エントリーフォーム→専用グループへご招待→1月にキックオフ</li></ul></div>
+      <div class="dg"><div class="hd"><span class="no">1時間16分ごろ〜</span><h3>森川からのひとこと</h3></div><ul>
+        <li>目標達成は「やめなければいい」だけ</li>
+        <li>「次の電柱まで」と思いながら走る、マラソン選手のお話</li>
+        <li>1人ではなく、仲間と一緒だから続けられる</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="altpink">
+  <div class="wrap">
+    <div class="eyebrow">PRICE</div>
+    <p class="sectitle">Re:alize Ⅴ の参加費</p>
+    <p class="seclead">募集は 12月14日（月）まで</p>
+    <div class="prices">
+      <div class="pc hot">
+        <div class="k">先着10名さま</div>
+        <div class="y">9万9,000<small>円</small></div>
+        <div class="s">4期から続けてご参加の方も、<br>この金額でご案内します</div>
+      </div>
+      <div class="pc">
+        <div class="k">通常</div>
+        <div class="y">13万2,000<small>円</small></div>
+        <div class="s">月2万2,000円 × 6か月</div>
+      </div>
+    </div>
+    <div class="inc">
+      <h3>Re:alize Ⅴ でご一緒すること</h3>
+      <div class="grp">これまでと同じ</div>
+      <ul>
+        <li>Re:alize Ⅴ のグループ（1月〜6月30日）</li>
+        <li>毎週の報告</li>
+        <li>月1回の定例</li>
+      </ul>
+      <div class="grp">5期から新しく</div>
+      <ul>
+        <li class="new">参加者さんと運営の個別グループ</li>
+        <li class="new">5期のみなさんでつくる合言葉（MVV）</li>
+        <li class="new">Re:alize ラボ（1〜4期の事例の共有）</li>
+      </ul>
+    </div>
+    <p class="period">期間は <b>2027年1月〜6月30日の半年間</b>。<br>キックオフは1月、いちばん多くの方が参加できる日に行います。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">SPECIAL</div>
+    <p class="sectitle">ご参加の方への追加特典</p>
+    <p class="seclead">説明会ではご案内できなかった特典です</p>
+    <div class="gift">
+      <span class="tag">追加特典</span>
+      <h3>鬼コーチ👹くみこ👹</h3>
+      <p><b>あなたへの喝！</b>と<br>"その問題、森川くみこならどう考えるか"の<br>思考法とアドバイスをあなたに</p>
+    </div>
+  </div>
+</section>
+
+<section class="altleaf">
+  <div class="wrap" style="text-align:center;">
+    <div class="eyebrow">JOIN</div>
+    <p class="sectitle">Re:alize の公式LINEに、ひとこと</p>
+    <p class="seclead">あてはまる方をお送りください</p>
+    <div class="words">
+      <div class="word"><b>参加</b><span>ご参加の方は「参加」とお送りください。</span></div>
+      <div class="word soft"><b>ご相談</b><span>迷っている方は、迷っていることをそのままお送りください。</span></div>
+    </div>
+    <div class="btns" id="btns">
+      <a class="btn main" id="bJoin" href="#">公式LINEに「参加」を送る</a>
+      <a class="btn sub" id="bAsk" href="#">公式LINEで相談する</a>
+    </div>
+    <p class="addline" id="addline">公式LINEをまだ追加していない方は <a id="addA" href="#" target="_blank" rel="noopener">こちら</a> から</p>
+
+    <p class="fliphead">「参加」のあとの流れ</p>
+    <ol class="flow">
+      <li><b>公式LINEに「参加」</b></li>
+      <li><b>参加費のお支払い</b></li>
+      <li><b>エントリーフォームのご記入</b><small>いま向き合っていること、悩んでいることを書く欄があります</small></li>
+      <li><b>専用グループにご招待</b></li>
+      <li><b>1月にキックオフ</b><small>6月30日まで、みなさんと一緒に進みます</small></li>
+    </ol>
+  </div>
+</section>
+
+<footer>Re:alize（運営：株式会社Merone）</footer>
+
+<div id="ctaFix">Re:alize の公式LINEに<br><b>「参加」</b>またはご相談内容をお送りください<span class="sm" id="ctaCd"></span></div>
+
+<script>
+/* ▼ここだけ直せば反映されます --------------------------------------------- */
+var DEADLINE="2026-12-14T23:59:59+09:00";   // 募集の締め切り（日本時間）
+var LINE_ID="";     // Re:alize 公式LINEのID（例 "@abc1234"）。入れると「参加を送る」「相談する」ボタンが出ます
+var LINE_ADD="";    // 公式LINEの友だち追加URL（プロラインのURL）。入れると「まだ追加していない方」の案内が出ます
+/* ------------------------------------------------------------------------- */
+(function(){
+  var q=new URLSearchParams(location.search);
+  var NOW0=q.get("now")?new Date(q.get("now").length<=16?q.get("now")+":00+09:00":q.get("now")).getTime():null, T0=Date.now();
+  function now(){ return NOW0?NOW0+(Date.now()-T0):Date.now(); }   // ?now=… は表示の確認用
+  var end=new Date(DEADLINE).getTime(), cd=document.getElementById("cd"), cc=document.getElementById("ctaCd");
+  function tick(){
+    var s=Math.floor((end-now())/1000), t;
+    if(s<=0){ t="募集は締め切りました"; }
+    else{ var d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60);
+      t="締め切りまで あと"+(d?d+"日":"")+(d||h?h+"時間":"")+m+"分"; }
+    cd.textContent=t; cc.textContent=(s>0?"募集は12月14日（月）まで・":"")+t;
+    if(s>0) setTimeout(tick,30000);
+  }
+  tick();
+  if(LINE_ID){
+    var base="https://line.me/R/oaMessage/"+encodeURIComponent(LINE_ID)+"/?";
+    document.getElementById("bJoin").href=base+encodeURIComponent("参加");
+    document.getElementById("bAsk").href=base+encodeURIComponent("相談です：");
+    document.getElementById("btns").style.display="flex";
+  }
+  if(LINE_ADD){
+    document.getElementById("addA").href=LINE_ADD;
+    document.getElementById("addline").style.display="block";
+  }
+})();
+</script>
+
+</body>
+</html>
