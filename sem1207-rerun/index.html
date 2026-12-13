@@ -37,6 +37,7 @@ header.wrap{min-height:80px}.brand img{width:164px;display:block}.nav a{min-heig
 @media(max-width:700px){.stamp span b{font-size:.74rem}.stamp span small{font-size:.69rem}.stamp span{max-width:10.5em}.stamp{left:3.5%}}
 
 #sound.needsound{background:#c9405a;color:#fff;border-color:#c9405a;font-weight:800;animation:needs 1.6s ease-in-out infinite}@keyframes needs{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.forname{display:inline-block;margin:0 0 14px;padding:5px 16px;border-radius:999px;background:#fff;border:1.5px solid #f3c2d2;color:#b2456f;font-weight:800;font-size:15px;line-height:1.6;letter-spacing:.02em;box-shadow:0 4px 12px rgba(178,69,111,.12);max-width:100%;word-break:break-word}
 </style></head><body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.9Q6 2.8 8 4L20 11Q21.7 12 20 13L8 20Q6 21.2 6 19Z"/></symbol>
@@ -56,7 +57,7 @@ header.wrap{min-height:80px}.brand img{width:164px;display:block}.nav a{min-heig
 <svg class="swirl" viewBox="0 0 120 74"><path d="M1 70C49 62 78 10 62 6 47 2 46 43 72 46 85 48 102 35 117 11"/></svg>
 </div>
 <svg class="tw a3" viewBox="0 0 78 83"><use href="#spark"/></svg>
-<div class="copy"><div class="stamp"><strong id="heroDate">12/13</strong><i></i><span><b>クリスマス再放送</b><small id="heroTime">日曜日 15:00 開始</small></span></div>
+<div class="copy"><p class="forname" id="forName" hidden></p><div class="stamp"><strong id="heroDate">12/13</strong><i></i><span><b>クリスマス再放送</b><small id="heroTime">日曜日 15:00 開始</small></span></div>
 <h1><span>メルカリ</span>勉強会<em>&amp;</em><br><b>スクール説明会</b></h1>
 <p class="intro">おうちにあるもので、何から売ってみる？<br>12月7日の勉強会を、もう一度お届けします。</p>
 <div class="actions"><a class="primary" id="watchLink" href="#movie"><svg aria-hidden="true"><use href="#play"/></svg><span id="hero-action">視聴会場へ</span></a>
@@ -110,6 +111,7 @@ const selected=namedSession || personalSession(query.get('start')) ||
   sessions.find(s=>Date.parse(s.start)<=now()&&now()<Date.parse(s.start)+(fallbackLength+600)*1000)||
   sessions.filter(s=>Date.parse(s.start)>now()).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start))[0]||sessions[sessions.length-1];
 const start=Date.parse(selected.start), cutoff=Date.parse(selected.gift);
+{const nm=(query.get('n')||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,20);if(nm){const f=byId('forName');f.textContent=nm+' さま専用の再放送です';f.hidden=false;}}
 const pad=n=>String(n).padStart(2,'0');
 function tokyo(ms){
   const d=new Date(ms+9*3600000);
