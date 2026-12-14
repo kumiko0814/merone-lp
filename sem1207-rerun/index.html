@@ -120,9 +120,19 @@ function bookingSession(){
   return null;
 }
 const bookedSession=bookingSession();
+function anytimeSession(){
+  // any=1：開いた時点から始まる回（いつでも見られる共有用）。同じ端末で開き直すと続きの時刻から。終わっていれば最初から。
+  if(query.get('any')!=='1') return null;
+  const KEY='sem1207_any_start', span=(fallbackLength+600)*1000, n=now(); let t=NaN;
+  try{t=Number(localStorage.getItem(KEY));}catch(e){}
+  if(!Number.isFinite(t)||t<=0||n<t||n>=t+span){t=n;try{localStorage.setItem(KEY,String(t));}catch(e){}}
+  const clock=new Date(t+9*3600000).toISOString();
+  const nextDay=new Date(Date.parse(clock.slice(0,10)+'T00:00:00Z')+86400000).toISOString().slice(0,10);
+  return {start:clock.slice(0,19)+'+09:00', gift:nextDay+'T23:59:00+09:00'};
+}
 const sessionKey=query.get('s');
 const namedSession=sessionKey && sessions.find(s=>s.start.startsWith(sessionKey));
-const selected=namedSession || personalSession(query.get('start')) || bookedSession ||
+const selected=namedSession || personalSession(query.get('start')) || bookedSession || anytimeSession() ||
   sessions.find(s=>Date.parse(s.start)<=now()&&now()<Date.parse(s.start)+(fallbackLength+600)*1000)||
   sessions.filter(s=>Date.parse(s.start)>now()).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start))[0]||sessions[sessions.length-1];
 const start=Date.parse(selected.start), cutoff=Date.parse(selected.gift);
