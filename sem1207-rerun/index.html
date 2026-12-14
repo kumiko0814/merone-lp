@@ -105,9 +105,24 @@ function personalSession(value){
   const nextDay = new Date(localClock + 86400000).toISOString().slice(0,10);
   return {start:value + ':00+09:00', gift:nextDay + 'T23:59:00+09:00'};
 }
+function bookingSession(){
+  // プロラインの予約日時の差し込みを、個別リンク（start=）と同じ扱いにする。
+  // 例：d=2026年12月15日 (火)&t=09:00 ／ dt=2026年12月15日 (火) 09:00 ／ d=2026-12-15&t=9:00
+  const clean=v=>{let s=String(v||'');if(/%[0-9A-Fa-f]{2}/.test(s)){try{s=decodeURIComponent(s);}catch(e){}}return s.normalize('NFKC').replace(/\+/g,' ').trim();};
+  const dateOf=s=>{const m=s.match(/(\d{4})\s*[年\/.\-]\s*(\d{1,2})\s*[月\/.\-]\s*(\d{1,2})/);return m?{ymd:m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0'),rest:s.slice(m.index+m[0].length)}:null;};
+  const timeOf=s=>{const m=s.match(/(?:^|[^\d])(\d{1,2})\s*(?::\s*(\d{2})|時\s*(?:(\d{1,2})\s*分?)?)/);return m?m[1].padStart(2,'0')+':'+(m[2]||m[3]||'0').padStart(2,'0'):null;};
+  for(const [dv,tv] of [[query.get('dt'),null],[query.get('d'),query.get('t')]]){
+    if(!dv) continue;
+    const d=dateOf(clean(dv)); if(!d) continue;
+    const t=timeOf(tv?clean(tv):d.rest); if(!t) continue;
+    const found=personalSession(d.ymd+'T'+t); if(found) return found;
+  }
+  return null;
+}
+const bookedSession=bookingSession();
 const sessionKey=query.get('s');
 const namedSession=sessionKey && sessions.find(s=>s.start.startsWith(sessionKey));
-const selected=namedSession || personalSession(query.get('start')) ||
+const selected=namedSession || personalSession(query.get('start')) || bookedSession ||
   sessions.find(s=>Date.parse(s.start)<=now()&&now()<Date.parse(s.start)+(fallbackLength+600)*1000)||
   sessions.filter(s=>Date.parse(s.start)>now()).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start))[0]||sessions[sessions.length-1];
 const start=Date.parse(selected.start), cutoff=Date.parse(selected.gift);
@@ -232,6 +247,7 @@ byId('add-cal').addEventListener('click',()=>{
   const eventPage=new URL('https://lp.merone.jp/sem1207-rerun/');
   if(namedSession) eventPage.searchParams.set('s',selected.start.slice(0,16));
   else if(query.get('start') && selected.start.slice(0,16)===query.get('start')) eventPage.searchParams.set('start',query.get('start'));
+  else if(bookedSession && selected===bookedSession) eventPage.searchParams.set('start',selected.start.slice(0,16));
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Merone//Reche Replay//JA','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:sem1207-'+utc(start)+'@lp.merone.jp','DTSTAMP:'+utc(Date.now()),'DTSTART:'+utc(start),'SUMMARY:Re:che メルカリ勉強会＆スクール説明会 再放送','URL:'+eventPage.href,'END:VEVENT','END:VCALENDAR',''].join('\r\n');
   const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');
   a.href=url;a.download='Reche-Christmas-Replay.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);
