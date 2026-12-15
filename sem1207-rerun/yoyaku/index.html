@@ -45,6 +45,13 @@ h1 span{color:var(--rose2)}
 .current{background:#fff;border:1px dashed #e3b9c8;border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:14px;color:var(--sub);display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
 .current b{color:var(--rose)}
 .textbtn{color:#855467;text-decoration:underline;text-underline-offset:4px;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+.namebox{margin-bottom:22px}
+.namebox input{display:block;width:100%;min-height:54px;border-radius:14px;border:1.5px solid #e6ccd6;background:#fff;color:var(--navy);font:600 17px/1.4 "Helvetica Neue","Yu Gothic",YuGothic,"Hiragino Sans",sans-serif;padding:10px 16px;-webkit-appearance:none;appearance:none;box-shadow:0 6px 18px rgba(118,56,82,.05)}
+.namebox input::placeholder{color:#c3b5bb;font-weight:500}
+.namebox input:focus{outline:none;border-color:#b94075;box-shadow:0 0 0 4px rgba(185,64,117,.14)}
+.namebox input[aria-invalid="true"]{border-color:#c9405a;background:#fff7f9}
+.hint{margin:8px 2px 0;font-size:13px;color:var(--sub)}
+.hint.warn{color:#b3304f;font-weight:700}
 .note{margin-top:16px;font-size:13px;color:var(--sub);line-height:1.8}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -10px 28px rgba(80,40,58,.1);padding-top:12px;padding-bottom:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
 .bar .wrap{display:flex;flex-direction:column;gap:9px}
@@ -83,6 +90,7 @@ footer{margin-top:34px;text-align:center;font-size:12px;color:#8a7f85}
 </div>
 <div class="wrap">
 <p class="current" id="current" hidden><span>いまのご予約：<b id="currentWhen"></b></span><button type="button" class="textbtn" id="keep">変更しない</button></p>
+<div class="namebox" id="nameBox" hidden><label class="sectitle" for="nameInput">LINEのお名前</label><input id="nameInput" type="text" maxlength="20" autocomplete="nickname" autocapitalize="off" enterkeyhint="done" placeholder="例）さくら" aria-describedby="nameHint"><p class="hint" id="nameHint">ご予約の確認に使います。</p></div>
 <h2 class="sectitle">日時をえらぶ</h2>
 <div id="days"></div>
 <p class="note">時間は日本時間です。ご予約のあとに日時を変えたいときは、このページをもう一度開くと選び直せます。</p>
@@ -111,7 +119,7 @@ footer{margin-top:34px;text-align:center;font-size:12px;color:#8a7f85}
 'use strict';
 (function(){
 // 再放送の予約ページ。時刻はすべて日本時間。選んだ回は視聴ページ（../?start=）にそのまま渡す。
-var SLOTS=['10:00','15:00','18:00','21:00'], DAYS=4, LENGTH=7140, SPAN=(LENGTH+600)*1000, KEY='sem1207_yoyaku';
+var SLOTS=['10:00','15:00','18:00','21:00'], DAYS=4, LENGTH=7140, SPAN=(LENGTH+600)*1000, KEY='sem1207_yoyaku', NAMEKEY='sem1207_yoyaku_name', API='https://merone-ai-boss-bot-production.up.railway.app/rerun/api/book';
 var query=new URLSearchParams(location.search);
 if(query.get('debug')==='1'){window.addEventListener('error',function(e){var el=document.getElementById('err')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'err'}));el.textContent+=(e.message||'error')+' @'+(e.lineno||'')+'\n';});}
 function byId(id){return document.getElementById(id);}
@@ -133,10 +141,41 @@ function parts(key){
 }
 function label(key){var p=parts(key);return p.m+'/'+p.d+'（'+p.w+'）'+p.t;}
 function spoken(key){var p=parts(key);return p.m+'月'+p.d+'日'+p.w+'曜日 '+p.t;}
-var name=(function(raw){var out='';Array.from(raw).some(function(ch){if(out.length+ch.length>20)return true;out+=ch;return false;});return out.trim();})((query.get('n')||'').replace(/[\u0000-\u001f<>]/g,'').trim());
-function load(){var v=null;try{v=localStorage.getItem(KEY);}catch(e){}return valid(v)&&now()<slotMs(v)+SPAN?v:null;}
-function save(v){try{localStorage.setItem(KEY,v);}catch(e){}}
+function cleanName(raw){
+  raw=String(raw||'').replace(/[\u0000-\u001f\u007f<>]/g,'').trim();
+  if(/\[\[|\]\]/.test(raw))return ''; // 差し込みが置き換わらずに届いたものは名前にしない
+  var out='';Array.from(raw).some(function(ch){if(out.length+ch.length>20)return true;out+=ch;return false;});return out.trim();
+}
+var urlName=cleanName(query.get('n')), name=urlName;
+if(!name){try{name=cleanName(localStorage.getItem(NAMEKEY));}catch(e){}}
+var uid=/^[A-Za-z0-9_-]{1,64}$/.test(query.get('u')||'')?query.get('u'):'';
+var acct=/^[a-z0-9]{1,12}$/.test(query.get('a')||'')?query.get('a'):'';
+function newId(){var a=new Uint8Array(8);try{crypto.getRandomValues(a);}catch(e){for(var i=0;i<8;i++)a[i]=Math.floor(Math.random()*256);}return Array.prototype.map.call(a,function(x){return ('0'+x.toString(16)).slice(-2);}).join('');}
+var rec=null; // {slot,id,first,sent}
+function load(){
+  var v=null,r=null;try{v=localStorage.getItem(KEY);}catch(e){}
+  if(valid(v)){r={slot:v,id:newId(),first:Date.now(),sent:''};try{localStorage.setItem(KEY,JSON.stringify(r));}catch(e){}}
+  else if(v){try{var o=JSON.parse(v);if(o&&valid(o.slot)&&/^[a-f0-9]{16}$/.test(o.id))r={slot:o.slot,id:o.id,first:Number(o.first)||Date.now(),sent:String(o.sent||''),prev:valid(o.prev)?o.prev:''};}catch(e){}}
+  if(r&&now()<slotMs(r.slot)+SPAN){rec=r;return r.slot;}
+  rec=null;return null;
+}
+function save(){if(!rec)return;try{localStorage.setItem(KEY,JSON.stringify({slot:rec.slot,id:rec.id,first:rec.first,sent:rec.sent,prev:rec.prev||''}));}catch(e){}}
 var booked=load(), picked=null, changing=false;
+// 予約の記録を送る（届かなかったら、次に開いたときにもう一度）
+var sending=false, lastTry=0;
+function report(prev){
+  if(!rec||!name||sending)return;
+  var sig=rec.slot+'|'+name+'|'+uid+'|'+acct;
+  if(rec.sent===sig)return;
+  if(prev)rec.prev=prev;
+  var body={id:rec.id,slot:rec.slot,prev:rec.prev||'',name:name,uid:uid,acct:acct,first:rec.first}, mine=rec;
+  sending=true;lastTry=Date.now();
+  var done=function(final){sending=false;if(final&&rec===mine&&rec.slot===body.slot){rec.sent=sig;delete rec.prev;save();}};
+  try{
+    fetch(API,{method:'POST',mode:'cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)})
+      .then(function(r){done(r.ok||(r.status>=400&&r.status<500&&r.status!==429));},function(){done(false);});
+  }catch(e){done(false);}
+}
 
 function focusOn(id){try{byId(id).focus({preventScroll:true});}catch(e){}}
 function watchUrl(key){
@@ -185,7 +224,7 @@ function drawDays(){
   if(held){var again=box.querySelector('.slot[data-key="'+held+'"]');if(again&&!again.disabled)again.focus({preventScroll:true});}
 }
 function render(){
-  if(booked&&now()>=slotMs(booked)+SPAN){booked=null;changing=false;}
+  if(booked&&now()>=slotMs(booked)+SPAN){booked=null;rec=null;changing=false;}
   var showDone=!!booked&&!changing;
   byId('done').hidden=!showDone;byId('pick').hidden=showDone;
   if(showDone){
@@ -202,7 +241,8 @@ function render(){
     if(name){byId('doneName').textContent=name+' さまのご予約';byId('doneName').hidden=false;}
     return;
   }
-  if(name){byId('forName').textContent=name+' さま専用のご予約ページです';byId('forName').hidden=false;}
+  if(urlName){byId('forName').textContent=urlName+' さま専用のご予約ページです';byId('forName').hidden=false;}
+  byId('nameBox').hidden=!!urlName;
   byId('current').hidden=!(booked&&changing);
   if(booked&&changing)byId('currentWhen').textContent=label(booked);
   drawDays();
@@ -218,16 +258,32 @@ byId('days').addEventListener('click',function(e){
 });
 byId('book').addEventListener('click',function(){
   if(!picked||slotMs(picked)<=now()){picked=null;render();return;}
-  booked=picked;picked=null;changing=false;save(booked);drawn='';render();
+  if(!urlName){
+    var typed=cleanName(byId('nameInput').value);
+    if(!typed){
+      var inp=byId('nameInput'), hint=byId('nameHint');
+      inp.setAttribute('aria-invalid','true');hint.textContent='お名前を入れてくださいね。';hint.className='hint warn';
+      try{inp.scrollIntoView({block:'center'});}catch(e){inp.scrollIntoView();}
+      inp.focus();return;
+    }
+    name=typed;try{localStorage.setItem(NAMEKEY,name);}catch(e){}
+  }
+  var prev=booked&&booked!==picked?booked:'';
+  if(!rec||!booked)rec={slot:picked,id:newId(),first:Date.now(),sent:''};
+  rec.slot=picked;
+  booked=picked;picked=null;changing=false;save();drawn='';render();
+  report(prev);
   window.scrollTo(0,0);focusOn('doneTitle');
 });
+byId('nameInput').addEventListener('input',function(){this.removeAttribute('aria-invalid');var h=byId('nameHint');h.textContent='ご予約の確認に使います。';h.className='hint';});
+if(!urlName&&name)byId('nameInput').value=name;
 byId('change').addEventListener('click',function(){changing=true;picked=null;drawn='';render();window.scrollTo(0,0);focusOn('pickTitle');});
 byId('keep').addEventListener('click',function(){changing=false;picked=null;render();window.scrollTo(0,0);focusOn('doneTitle');});
-function refresh(){if(!changing&&!picked){var v=load();if(v!==booked){booked=v;drawn='';}}render();}
+function refresh(){if(!changing&&!picked&&!sending){var v=load();if(v!==booked){booked=v;drawn='';}}render();if(Date.now()-lastTry>15000)report();}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh();});
 window.addEventListener('pageshow',refresh);
-setInterval(render,20000);
-render();
+setInterval(function(){render();if(Date.now()-lastTry>60000)report();},20000);
+render();report();
 })();
 </script>
 </body></html>
