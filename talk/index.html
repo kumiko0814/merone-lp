@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js https://static.line-scdn.net/liff/edge/ 'sha256-KpYdqqDJuLa7fHMIrDt0o1SsDQBWyIxSDJsegw6RxbE='; style-src 'unsafe-inline'; img-src https://inrvprlyobghviklulcv.supabase.co blob: data:; media-src https://inrvprlyobghviklulcv.supabase.co blob:; connect-src https://inrvprlyobghviklulcv.supabase.co wss://inrvprlyobghviklulcv.supabase.co https://api.line.me https://liffsdk.line-scdn.net https://uts-front.line-apps.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js https://static.line-scdn.net/liff/edge/ 'sha256-lgQCescXNDoAHNuN9+6hJGciv0OnHZtA7TOaUEILIOQ='; style-src 'unsafe-inline'; img-src https://inrvprlyobghviklulcv.supabase.co blob: data:; media-src https://inrvprlyobghviklulcv.supabase.co blob:; connect-src https://inrvprlyobghviklulcv.supabase.co wss://inrvprlyobghviklulcv.supabase.co https://api.line.me https://liffsdk.line-scdn.net https://uts-front.line-apps.com; base-uri 'none'; form-action 'none'">
 <title>チャレンジ トークルーム</title><style>
 html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 /* レイアウト：スマホ1列（最大460px）。Meroneのトンマナ＝ブルー×パープル×ピンクのレインボーグラデ、白い面、ネイビーの見出し、游ゴシック。明るい1テーマで固定 */
@@ -1129,6 +1129,11 @@ function goMsg(m){
   if(m.ch==="main") show("talk"); else openThread(m.ch);
   const el=$("m"+m.id); if(el&&el.scrollIntoView){ el.scrollIntoView({block:"center"}); el.classList.add("hit"); setTimeout(()=>el.classList.remove("hit"),1600) }
 }
+// LINEの通知のリンク（&m=メッセージの番号）で開いたとき：入室できたら、そのメッセージ（スレッドの中ならスレッドを開いて）へ飛ぶ。
+// LINEログインをはさむとアドレスから消えるので、端末に10分だけ控える（12/15 くみこ「飛んだらそこに飛ぶように」）
+function jumpPending(){ let j=null; try{ j=JSON.parse(LS.get("ct_jump_"+ROOM)||"null") }catch(e){} if(!j) return; LS.del("ct_jump_"+ROOM);
+  if(Date.now()-j.at>600000) return; const m=S.msgs.get(+j.m); if(!m||(m.ch!=="main"&&!S.threads.find(t=>t.id===m.ch))) return;
+  goMsg(m); const k=m.ch==="main"?"main":"thread", sc=$("sc-"+k); stick[k]=sc.scrollHeight-sc.scrollTop-sc.clientHeight<60; if(!stick[k]) updateNew(k) }
 function closeMenu(){ const mn=$("menu"); if(mn.hidden) return; mn.hidden=true; menuFor=null; document.querySelectorAll(".msg.sel").forEach(e=>e.classList.remove("sel")) }
 function openMenu(m,anchor){
   if(!m||m.kind==="sys"||!alive(m)||!anchor) return;
@@ -1290,7 +1295,7 @@ let leaveArmed=false, kickArmed=null, noteArmed=null;
 document.addEventListener("click",async e=>{
   const b=e.target.closest("[data-act]"); if(!b) return; const a=b.dataset.act, v=b.dataset.v||"";
   if(Date.now()-lpAt<350&&!e.target.closest(".menu-box")){ e.preventDefault(); return }   // 長押しで指を離したときの「押した」は数えない
-  if(a==="rules-ok"){ LS.set("ct_rules_"+ROOM,"1"); $("rules").hidden=true; $("app").hidden=false; fit(); restore(); return }
+  if(a==="rules-ok"){ LS.set("ct_rules_"+ROOM,"1"); $("rules").hidden=true; $("app").hidden=false; fit(); restore(); jumpPending(); return }
   if(a==="reload"){ location.reload(); return }
   if(!S.me) return;
   if(a==="menu-x"){ closeMenu(); return }
@@ -1388,6 +1393,7 @@ async function boot(){
     const u=arg("u"), k=arg("k"), jn=arg("n")||"", jv=arg("v")||null, ja=arg("a")||null;
     // 初回に通信でつまずいても開き直して入れるように、リンクの中身を端末に控えておく（入室できたら消す）
     if(!back&&k&&!ja) LS.set("ct_pend_"+ROOM,JSON.stringify({k,u:u||null,v:jv}));
+    const jm=(arg("m")||"").replace(/\D/g,"").slice(0,15); if(!back&&jm) LS.set("ct_jump_"+ROOM,JSON.stringify({m:+jm,at:Date.now()}));
     if(!back) clean();
     // ルームの情報が読めないときは、ここで止めて「開き直す」を出す（古い入室のしかたに落とさない）
     liffId=((await rpc("ct_room_info",{p_room:ROOM}))||{}).liff_id||null;
@@ -1410,7 +1416,7 @@ async function boot(){
     $("comp-main").innerHTML=composerHTML("main"); $("comp-thread").innerHTML=composerHTML("thread"); wire();
     render(true); $("gate").hidden=true;
     if(!LS.get("ct_rules_"+ROOM)){ $("rules-name").textContent="お名前："+S.me.name; const pin=allMsgs().find(m=>m.pinned&&alive(m)&&/ルール/.test(m.body)); if(pin) $("rules-text").textContent=pin.body; $("rules").hidden=false }
-    else { $("app").hidden=false; fit(); restore() }
+    else { $("app").hidden=false; fit(); restore(); jumpPending() }
     startLoop();
   }catch(e){
     const c=codeOf(e);
