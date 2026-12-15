@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js https://static.line-scdn.net/liff/edge/ 'sha256-lgQCescXNDoAHNuN9+6hJGciv0OnHZtA7TOaUEILIOQ='; style-src 'unsafe-inline'; img-src https://inrvprlyobghviklulcv.supabase.co blob: data:; media-src https://inrvprlyobghviklulcv.supabase.co blob:; connect-src https://inrvprlyobghviklulcv.supabase.co wss://inrvprlyobghviklulcv.supabase.co https://api.line.me https://liffsdk.line-scdn.net https://uts-front.line-apps.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js https://static.line-scdn.net/liff/edge/ 'sha256-fTNDY6nQoo/fv1Sv0sCWLcKc7mdB/iMFKrE6vUnC7Qw='; style-src 'unsafe-inline'; img-src https://inrvprlyobghviklulcv.supabase.co blob: data:; media-src https://inrvprlyobghviklulcv.supabase.co blob:; connect-src https://inrvprlyobghviklulcv.supabase.co wss://inrvprlyobghviklulcv.supabase.co https://api.line.me https://liffsdk.line-scdn.net https://uts-front.line-apps.com; base-uri 'none'; form-action 'none'">
 <title>チャレンジ トークルーム</title><style>
 html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 /* レイアウト：スマホ1列（最大460px）。Meroneのトンマナ＝ブルー×パープル×ピンクのレインボーグラデ、白い面、ネイビーの見出し、游ゴシック。明るい1テーマで固定 */
@@ -981,13 +981,17 @@ let _rk=null, _rkV=-1;
 function ranking(){
   if(_rkV===ver) return _rk;
   const P=pts(), task=new Set(S.threads.filter(t=>t.kind==="task").map(t=>t.id)), by=new Map();
-  const g=id=>{ let x=by.get(id); if(!x){ x={intro:0,sub:new Set(),com:0,nt:0,vt:0,live:0}; by.set(id,x) } return x };
+  const g=id=>{ let x=by.get(id); if(!x){ x={intro:0,sub:new Set(),com:0,hello:new Set(),nt:0,vt:0,live:0}; by.set(id,x) } return x };
+  // 他の方の自己紹介へのご挨拶（その自己紹介から始めたスレッドの書き込み・引用の返信）も「仲間へのコメント」。同じ人へは何度書いても1回（12/16 くみこ「ご挨拶をしに行くほどポイントが高く」）
+  const introBy=new Map(); allMsgs().forEach(m=>{ if(alive(m)&&isIntro(m)) introBy.set(m.id,m.by) });
+  const helloTh=new Map(); S.threads.forEach(t=>{ if(t.kind==="msg"&&t.root!=null&&introBy.has(Number(t.root))) helloTh.set(t.id,introBy.get(Number(t.root))) });
   allMsgs().forEach(m=>{ if(!alive(m)) return; const x=g(m.by); if(isIntro(m)) x.intro=Math.max(x.intro,introMul(m));   // 何度か書いたら、いちばん丁寧なもので数える
     if(task.has(m.ch)){ if(!m.reply_to) x.sub.add(m.ch); else if((S.msgs.get(m.reply_to)||{}).by!==m.by) x.com++ }
+    const to=helloTh.get(m.ch)||(m.ch==="main"&&m.reply_to?introBy.get(m.reply_to):null); if(to&&to!==m.by) x.hello.add(to);
     if(m.kind==="poll"&&isStaffR(roleOf(m.by))) new Set(m.votes.map(v=>v.m)).forEach(id=>{ g(id).vt++ }) });
   S.notes.forEach(n=>{ if(isStaffR(roleOf(n.by))) new Set(n.reacts).forEach(id=>{ g(id).nt++ }) });
   S.live.forEach(l=>{ g(l.m).live++ });
-  const pt=id=>{ const x=g(id), o={intro:x.intro?Math.round(P.intro*x.intro):0,sub:x.sub.size*P.sub,com:x.com*P.com,nt:x.nt*P.note,vt:x.vt*P.vote,live:x.live*P.live}; o.total=o.intro+o.sub+o.com+o.nt+o.vt+o.live; return o };
+  const pt=id=>{ const x=g(id), o={intro:x.intro?Math.round(P.intro*x.intro):0,sub:x.sub.size*P.sub,com:(x.com+x.hello.size)*P.com,hello:x.hello.size,nt:x.nt*P.note,vt:x.vt*P.vote,live:x.live*P.live}; o.total=o.intro+o.sub+o.com+o.nt+o.vt+o.live; return o };
   _rk=active().filter(m=>!isStaffR(m.role)).map(m=>({id:m.id,n:m.name,p:pt(m.id)})).sort((a,b)=>b.p.total-a.p.total); _rkV=ver; return _rk;
 }
 
@@ -1010,11 +1014,12 @@ function renderRank(){
   let h='<div class="box"><h2>ベスト3のプレゼント</h2><p class="note">4日間のポイント上位3名さまにお贈りします。</p>'+PR.map((p,k)=>'<div class="prize"><div class="medal'+(k?" m"+(k+1):"")+'">'+(k+1)+'位</div><div><b>'+esc(p)+'</b><span>＋ スクール大幅割引</span></div></div>').join("")+'</div>';
   if(i>=0){
     const my=rk[i].p, third=rk[Math.min(2,rk.length-1)].p.total, gap=i<3?0:third-my.total+1, pct=i<3?100:Math.max(6,Math.round(my.total/(third+1)*100));
-    h+='<div class="mine"><span>'+esc(S.me.name)+'さんのいま</span><span class="big">'+(my.total>0?(i+1)+'位　':'')+my.total+'pt</span><div class="bar"><i style="width:'+(my.total>0?pct:6)+'%"></i></div><span>'+(my.total===0?"自己紹介を書くと"+introPts(P)+"pt入ります。丁寧に書くほど高くなります。":i<3?esc(PR[i])+"の順位です。この調子で進めましょう。":"3位まであと"+gap+"pt。その日の課題を出すと"+P.sub+"pt入ります。")+'</span></div>';
+    h+='<div class="mine"><span>'+esc(S.me.name)+'さんのいま</span><span class="big">'+(my.total>0?(i+1)+'位　':'')+my.total+'pt</span><div class="bar"><i style="width:'+(my.total>0?pct:6)+'%"></i></div><span>'+(my.total===0?"自己紹介を書くと"+introPts(P)+"pt入ります。自己紹介をたくさん書いたり、他の方の自己紹介にご挨拶をしに行ったりなど、活動をたくさんすればするほどポイントが高くなります。":i<3?esc(PR[i])+"の順位です。この調子で進めましょう。":"3位まであと"+gap+"pt。その日の課題を出すと"+P.sub+"pt入ります。")+'</span></div>';
     const mine=allMsgs().filter(m=>m.by===S.me.id&&alive(m)), staffNotes=[...S.notes.values()].filter(n=>isStaffR(roleOf(n.by))), staffPolls=allMsgs().filter(m=>m.kind==="poll"&&alive(m)&&isStaffR(roleOf(m.by)));
     const today=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Tokyo"}), liveToday=S.live.some(l=>l.m===S.me.id&&l.d===today);
     const todo=[
-      [my.intro>0,"自己紹介を書く（丁寧に書くほど高く）",my.intro>0?"+"+my.intro:"+"+introPts(P),"talk"],
+      [my.intro>0,"自己紹介を書く（たくさん書くほど高く）",my.intro>0?"+"+my.intro:"+"+introPts(P),"talk"],
+      [false,"他の方の自己紹介にご挨拶をしに行く（1人につき）",my.hello>0?"+"+(my.hello*P.com)+"（"+my.hello+"人）":"+"+P.com,"talk"],   // 何人にでも行けるので「すみ」にはしない
       [!!lastTask&&mine.some(m=>m.ch===lastTask.id&&!m.reply_to),"今日の課題を出す","+"+P.sub,lastTask?"th:"+lastTask.id:""],
       [mine.some(m=>taskIds.includes(m.ch)&&m.reply_to),"仲間の課題にコメントする","+"+P.com,lastTask?"th:"+lastTask.id:""],
       [staffNotes.length>0&&staffNotes.every(n=>n.reacts.includes(S.me.id)),"運営のノートにスタンプを押す","+"+P.note,"notes"],
@@ -1025,7 +1030,7 @@ function renderRank(){
       (liveToday?'':'<div class="grow"><input type="text" id="word" placeholder="今日の合言葉" aria-label="今日の合言葉"><button class="btn sub" data-act="word-send">送る</button></div>')+'</div>';
   }
   h+='<div class="box"><h2>いまの順位</h2>'+(rk.map((x,k)=>'<div class="rk'+(k<3&&x.p.total>0?" top":"")+(x.id===S.me.id?" self":"")+'"><span class="no">'+(k+1)+'</span><span><b>'+esc(x.n)+'</b>'+(k<3&&x.p.total>0?'<span class="tag y">'+esc(PR[k])+'</span>':'')+'</span><b>'+x.p.total+'pt</b></div>').join("")||'<p class="note">まだ参加者がいません。</p>')+
-    '<p class="note">配点：自己紹介'+introPts(P)+'（丁寧に書くほど高く）・課題の提出'+P.sub+'・仲間へのコメント'+P.com+'・ノートのスタンプ'+P.note+'・投票'+P.vote+'・ライブ参加'+P.live+'</p></div>';
+    '<p class="note">配点：自己紹介'+introPts(P)+'（たくさん書くほど高く）・課題の提出'+P.sub+'・仲間へのコメント・ご挨拶'+P.com+'・ノートのスタンプ'+P.note+'・投票'+P.vote+'・ライブ参加'+P.live+'</p></div>';
   setHTML($("rank"),h);
 }
 function renderThreads(){
@@ -1092,7 +1097,7 @@ function renderStaff(){
     const ca=S.room.closed_at?new Date(Date.parse(S.room.closed_at)-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16):"";
     h+='<div class="box"><h2>ルームの設定</h2><div class="set"><label for="set-close">閉じる日時</label><input type="datetime-local" id="set-close" value="'+ca+'">'+
       PR.map((p,k)=>'<label for="set-pr'+k+'">'+(k+1)+'位の賞品</label><input type="text" id="set-pr'+k+'" value="'+esc(p)+'">').join("")+
-      [["intro","自己紹介（基本。丁寧さで半分〜2倍）"],["sub","課題の提出"],["com","仲間へのコメント"],["note","ノートのスタンプ"],["vote","投票"],["live","ライブ参加"]].map(x=>'<label for="set-pt-'+x[0]+'">'+x[1]+'の点</label><input type="number" id="set-pt-'+x[0]+'" min="0" max="100" value="'+P[x[0]]+'" style="width:90px">').join("")+
+      [["intro","自己紹介（基本。たくさん書くほど半分〜2倍）"],["sub","課題の提出"],["com","仲間へのコメント・ご挨拶"],["note","ノートのスタンプ"],["vote","投票"],["live","ライブ参加"]].map(x=>'<label for="set-pt-'+x[0]+'">'+x[1]+'の点</label><input type="number" id="set-pt-'+x[0]+'" min="0" max="100" value="'+P[x[0]]+'" style="width:90px">').join("")+
       '<label for="set-nurl">LINE通知の送り先</label><input type="text" id="set-nurl" value="'+esc(st.notify_url||"")+'" placeholder="プロラインのフォームURL">'+
       '<label for="set-nfield">通知の項目名</label><input type="text" id="set-nfield" value="'+esc(st.notify_field||"form1-1")+'" style="width:120px"></div>'+
       '<p class="note">名前はLINE名で固定です。退会した人は入り直せません。閉じたあとは、参加者は読むだけになります。</p><div class="r"><button class="btn sub" data-act="set-save">設定を保存</button><button class="btn sub" data-act="set-open">閉じる日時を消す</button><button class="btn sub" data-act="export">トーク履歴を書き出す</button></div><textarea id="export" rows="5" hidden aria-label="書き出したトーク履歴"></textarea></div>';
