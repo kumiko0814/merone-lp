@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js https://static.line-scdn.net/liff/edge/ https://www.youtube.com/iframe_api https://www.youtube.com/s/ 'sha256-EJbpQ56OMOVeP98TTp7xDhMorlh5gUF0pP/KdHFSpCM='; style-src 'unsafe-inline'; img-src https://inrvprlyobghviklulcv.supabase.co blob: data:; media-src https://inrvprlyobghviklulcv.supabase.co blob:; connect-src https://inrvprlyobghviklulcv.supabase.co wss://inrvprlyobghviklulcv.supabase.co https://api.line.me https://liffsdk.line-scdn.net https://uts-front.line-apps.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js https://static.line-scdn.net/liff/edge/ https://www.youtube.com/iframe_api https://www.youtube.com/s/ 'sha256-nYGaxcp7YVCBX2GJNJndZfH6Ur3ZaDJtsnv+qVKLe1A='; style-src 'unsafe-inline'; img-src https://inrvprlyobghviklulcv.supabase.co blob: data:; media-src https://inrvprlyobghviklulcv.supabase.co blob:; connect-src https://inrvprlyobghviklulcv.supabase.co wss://inrvprlyobghviklulcv.supabase.co https://api.line.me https://liffsdk.line-scdn.net https://uts-front.line-apps.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
 <title>チャレンジ トークルーム</title><style>
 html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 /* レイアウト：スマホ1列（最大460px）。Meroneのトンマナ＝ブルー×パープル×ピンクのレインボーグラデ、白い面、ネイビーの見出し、游ゴシック。明るい1テーマで固定 */
@@ -800,7 +800,7 @@ const introPts=P=>Math.round(P.intro*INTRO_TIERS[INTRO_TIERS.length-1][1])+"〜"
 const ERR={"ct:auth":"入室の情報が見つかりません。チャレンジ用LINEのメニューから開き直してください。","ct:left":"退会されたため、このルームには入れません。","ct:closed":"このルームは閉じました。","ct:key":"入室用のリンクが正しくありません。チャレンジ用LINEのメニューから開き直してください。","ct:uid":"LINEから開いたことを確認できませんでした。チャレンジ用LINEのメニューから開き直してください。","ct:name":"LINE名を読み取れませんでした。チャレンジ用LINEのメニューから開き直してください。","ct:room":"ルームが見つかりません。","ct:full":"満員のため入室できません。","ct:perm":"この操作はできません。","ct:empty":"内容を入れてください。","ct:lastadmin":"管理者は1人以上必要です。","ct:poll":"投票の内容を確かめてください。","ct:media":"このファイルは送れません。","ct:slow":"少し時間をおいてから、もう一度お試しください。","ct:busy":"いま入室が集中しています。1分ほどおいて、開き直してください。","ct:emoji":"このスタンプは使えません。","ct:staffkey":"運営の方は、専用のリンクから入り直してください。","ct:line":"LINEでの本人確認ができませんでした。チャレンジ用LINEのメニューから開き直してください。","ct:lineoff":"LINEログインの準備ができていません。運営にお知らせください。","ct:uselogin":"このルームはLINEログインで入室します。チャレンジ用LINEのメニューから開き直してください。","ct:notifyurl":"LINE通知の送り先は、プロラインのフォームのURLを入れてください。","ct:settings":"設定の内容を確かめてください。","ct:thread":"もとのメッセージが取り消されたため、送れませんでした。","ct:liveword":"合言葉は「順位」の画面に入れてくださいね☺️ トークに送った合言葉は、自動で消えます"};
 const S={token:null,me:null,room:null,members:new Map(),threads:[],notes:new Map(),msgs:new Map(),live:[],pen:[],notify:[],bugs:[],words:[],since:null};
 let sb=null, tab="talk", curThread=null, q="", syncing=false, chan=null, annOpen=false, menuFor=null, lpAt=0, ver=0, memVer=0, maxH=0, kbWas=false, skipPop=0;
-const stage={main:null,thread:null}, reply={main:null,thread:null}, mentions={main:new Set(),thread:new Set()}, noteStage=[], noteReply={};   // noteStage＝ノートに付ける写真（4枚まで・12/16）／noteReply＝ノートのコメントの返信先（ノートID→{id,name}・12/16）
+const stage={main:null,thread:null}, reply={main:null,thread:null}, mentions={main:new Set(),thread:new Set()}, noteStage=[], noteReply={}, noteOpen=new Set();   // noteOpen＝コメントを開いているノート（v15b・12/17 くみこ「コメントがバーッと下に流れてノートが見にくい」→「コメントを見る」で開く）／noteStage＝ノートに付ける写真（4枚まで・12/16）／noteReply＝ノートのコメントの返信先（ノートID→{id,name}・12/16）
 const stick={main:true,thread:true}, pos={main:0,thread:0}, unreadFrom={main:null,thread:null}, seen={main:0,thread:0}, entered={main:false,thread:null}, mnAuto={main:false,thread:false}, dirty=new Set(), comp={main:false,thread:false}, touching={main:false,thread:false}, wheelAt={main:0,thread:0}, hstk=[];
 let thrFrom=null;
 const DESK=!!(window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)").matches);
@@ -1182,10 +1182,13 @@ function noteReplyHTML(n){ const r=noteReply[n.id]; return '<div class="rep" id=
 function renderNotes(){
   const keep={}; document.querySelectorAll('#notes input[type=text],#notes textarea').forEach(e=>{if(e.value)keep[e.id]=e.value});
   setHTML($("notes"),([...S.notes.values()].map(n=>{const non=active().filter(m=>!isStaffR(m.role)&&!n.reacts.includes(m.id)).map(m=>m.name);
-   return '<div class="box" id="note-'+esc(n.id)+'"><h2>'+esc(n.title)+'</h2><p class="note">'+esc(nameOf(n.by))+'　'+esc(tm(n.at))+'</p>'+(n.body?'<p style="white-space:pre-line;overflow-wrap:anywhere">'+fmt(n.body)+'</p>':'')+notePhotos(n)+'<div class="acts"><button class="'+(n.reacts.includes(S.me.id)?"on":"")+'" data-act="note-react" data-v="'+esc(n.id)+'">スタンプを押す　'+n.reacts.length+'</button>'+((n.by===S.me.id||meManage())?'<button data-act="note-del" data-v="'+esc(n.id)+'">ノートを消す</button>':'')+'</div>'+
-   noteComments(n)+
+   const cs=Array.isArray(n.comments)?n.comments:[], open=noteOpen.has(n.id), cm=cs.length>0||canWrite();   // v15b：コメント・入力欄・スタンプがない人の一覧は「コメントを見る」を押してから出す
+   return '<div class="box" id="note-'+esc(n.id)+'"><h2>'+esc(n.title)+'</h2><p class="note">'+esc(nameOf(n.by))+'　'+esc(tm(n.at))+'</p>'+(n.body?'<p style="white-space:pre-line;overflow-wrap:anywhere">'+fmt(n.body)+'</p>':'')+notePhotos(n)+'<div class="acts"><button class="'+(n.reacts.includes(S.me.id)?"on":"")+'" data-act="note-react" data-v="'+esc(n.id)+'">スタンプを押す　'+n.reacts.length+'</button>'+
+   (cm?'<button class="'+(open?"on":"")+'" data-act="note-cm" data-v="'+esc(n.id)+'" aria-expanded="'+(open?"true":"false")+'">'+(open?'コメントを閉じる':'コメントを見る　'+cs.length)+'</button>':'')+
+   ((n.by===S.me.id||meManage())?'<button data-act="note-del" data-v="'+esc(n.id)+'">ノートを消す</button>':'')+'</div>'+
+   (open?'<div class="ncw" id="ncw-'+esc(n.id)+'" style="margin-top:6px">'+noteComments(n)+
    (canWrite()?noteReplyHTML(n)+'<div class="grow"><input type="text" id="nc-'+esc(n.id)+'" placeholder="コメントを書く" aria-label="ノートへのコメント"><button class="btn sub" data-act="note-comment" data-v="'+esc(n.id)+'">送る</button></div>':'')+
-   (meStaff()?'<p class="note">まだスタンプがない人（'+non.length+'人）：'+(non.map(esc).join("、")||"なし")+'</p>':'')+'</div>'}).join("")||'<div class="box"><p class="note">まだノートがありません。</p></div>')+
+   (meStaff()?'<p class="note">まだスタンプがない人（'+non.length+'人）：'+(non.map(esc).join("、")||"なし")+'</p>':'')+'</div>':'')+'</div>'}).join("")||'<div class="box"><p class="note">まだノートがありません。</p></div>')+
    (canNote()?'<div class="box"><h3>ノートを書く</h3><input type="text" id="nt-title" placeholder="タイトル" aria-label="ノートのタイトル"><textarea id="nt-body" rows="3" placeholder="本文" aria-label="ノートの本文"></textarea>'+noteStageHTML()+'<label class="note"><input type="checkbox" id="nt-share" checked> トークにも「ノートをシェアしました」と流す</label><div><button class="btn sub" data-act="note-make">ノートを投稿</button></div></div>':''));
   Object.keys(keep).forEach(id=>{const e=$(id); if(e) e.value=keep[id]});
 }
@@ -1272,7 +1275,7 @@ function goMsg(m){
 // LINEログインをはさむとアドレスから消えるので、端末に10分だけ控える（12/15 くみこ「飛んだらそこに飛ぶように」）
 function jumpPending(){ let j=null; try{ j=JSON.parse(LS.get("ct_jump_"+ROOM)||"null") }catch(e){} if(!j) return; LS.del("ct_jump_"+ROOM);
   if(Date.now()-j.at>600000) return;
-  if(j.note){ if(S.notes.has(j.note)){ show("notes"); const el=$("note-"+j.note); if(el&&el.scrollIntoView) el.scrollIntoView({block:"start"}) } return }
+  if(j.note){ if(S.notes.has(j.note)){ noteOpen.add(j.note); $("notes")._h=null; renderNotes(); show("notes"); const el=$("note-"+j.note); if(el&&el.scrollIntoView) el.scrollIntoView({block:"start"}) } return }
   if(j.tab){ if(["rank","notes","threads","members"].includes(j.tab)) show(j.tab); return }
   const m=S.msgs.get(+j.m); if(!m||(m.ch!=="main"&&!S.threads.find(t=>t.id===m.ch))) return;
   goMsg(m); const k=m.ch==="main"?"main":"thread", sc=$("sc-"+k); stick[k]=sc.scrollHeight-sc.scrollTop-sc.clientHeight<60; if(!stick[k]) updateNew(k) }
@@ -1467,6 +1470,7 @@ document.addEventListener("click",async e=>{
   if(a==="thread-back"){ threadBack(); return }
   if(a==="thread-make"){ const n=$("th-name").value.trim(); if(!n){toast("名前を入れてください");return} await act("ct_thread_create",{p_name:n,p_kind:$("th-task").checked?"task":"chat",p_due:$("th-due").value.trim()},"スレッドを作りました"); return }
   if(a==="note-go"){ show("notes"); const el=$("note-"+v); if(el&&el.scrollIntoView) el.scrollIntoView({block:"start"}); return }
+  if(a==="note-cm"){ if(noteOpen.has(v)) noteOpen.delete(v); else noteOpen.add(v); $("notes")._h=null; renderNotes(); return }   // v15b：ノートのコメントを開く・閉じる
   if(a==="note-react"){ await act("ct_note_react",{p_note:v}); return }
   if(a==="note-del"){ if(noteArmed!==v){ noteArmed=v; b.textContent="もう一度押すと消します"; setTimeout(()=>{ if(noteArmed===v){noteArmed=null; $("notes")._h=null; renderNotes()} },5000); return } noteArmed=null; await act("ct_note_delete",{p_note:v},"ノートを消しました"); return }
   if(a==="note-comment"){ const inp=$("nc-"+v), t=inp.value.trim(); if(!t) return; inp.value=""; const rr=noteReply[v]; const r=await act("ct_note_comment",{p_note:v,p_body:t,p_reply_to:rr?rr.id:null}); if(r){ delete noteReply[v]; $("notes")._h=null; renderNotes() } else inp.value=t; return }
