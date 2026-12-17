@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js https://static.line-scdn.net/liff/edge/ https://www.youtube.com/iframe_api https://www.youtube.com/s/ 'sha256-Dg1S5kJhtD2aOLdjvBSCISXFoJ/bzzJC/Mm3LJxWQ9Q='; style-src 'unsafe-inline'; img-src https://inrvprlyobghviklulcv.supabase.co blob: data:; media-src https://inrvprlyobghviklulcv.supabase.co blob:; connect-src https://inrvprlyobghviklulcv.supabase.co wss://inrvprlyobghviklulcv.supabase.co https://api.line.me https://liffsdk.line-scdn.net https://uts-front.line-apps.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js https://static.line-scdn.net/liff/edge/ https://www.youtube.com/iframe_api https://www.youtube.com/s/ 'sha256-xqziiBVYR/fVi1hc8Os8iPA/cvUyimQZQlXZs6Ly8Z4='; style-src 'unsafe-inline'; img-src https://inrvprlyobghviklulcv.supabase.co blob: data:; media-src https://inrvprlyobghviklulcv.supabase.co blob:; connect-src https://inrvprlyobghviklulcv.supabase.co wss://inrvprlyobghviklulcv.supabase.co https://api.line.me https://liffsdk.line-scdn.net https://uts-front.line-apps.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
 <title>チャレンジ トークルーム</title><style>
 html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 /* レイアウト：スマホ1列（最大460px）。Meroneのトンマナ＝ブルー×パープル×ピンクのレインボーグラデ、白い面、ネイビーの見出し、游ゴシック。明るい1テーマで固定 */
@@ -818,6 +818,7 @@ const isStaffR=r=>["管理者","共同管理者","講師","サポーター"].inc
 const meStaff=()=>isStaffR(S.me.role), meManage=()=>["管理者","共同管理者"].includes(S.me.role), meAdmin=()=>S.me.role==="管理者";
 const closed=()=>S.room.closed_at&&Date.parse(S.room.closed_at)<=Date.now();
 const canWrite=()=>!closed()||meManage();
+const canNote=()=>canWrite()&&["管理者","共同管理者","講師"].includes(S.me.role);   // v14（12/17 くみこ「運営の人しかノートを作れないように。Re:che のサポーターも作れないように」）
 const prizes=()=>{const p=(S.room.settings||{}).prizes;return Array.isArray(p)&&p.length===3&&p.every(x=>typeof x==="string")?p:DEF_PRIZES};
 const pts=()=>{const o=Object.assign({},DEF_POINTS),s=(S.room.settings||{}).points||{};for(const k in DEF_POINTS){const n=Number(s[k]);if(Number.isFinite(n))o[k]=Math.max(0,Math.min(100,Math.round(n)))}return o};
 const roleTag=r=>r&&Object.prototype.hasOwnProperty.call(RCLS,r)?'<span class="role'+RCLS[r]+'">'+esc(rlabel(r))+'</span>':"";
@@ -1185,7 +1186,7 @@ function renderNotes(){
    noteComments(n)+
    (canWrite()?noteReplyHTML(n)+'<div class="grow"><input type="text" id="nc-'+esc(n.id)+'" placeholder="コメントを書く" aria-label="ノートへのコメント"><button class="btn sub" data-act="note-comment" data-v="'+esc(n.id)+'">送る</button></div>':'')+
    (meStaff()?'<p class="note">まだスタンプがない人（'+non.length+'人）：'+(non.map(esc).join("、")||"なし")+'</p>':'')+'</div>'}).join("")||'<div class="box"><p class="note">まだノートがありません。</p></div>')+
-   (canWrite()?'<div class="box"><h3>ノートを書く</h3><input type="text" id="nt-title" placeholder="タイトル" aria-label="ノートのタイトル"><textarea id="nt-body" rows="3" placeholder="本文" aria-label="ノートの本文"></textarea>'+noteStageHTML()+'<label class="note"><input type="checkbox" id="nt-share" checked> トークにも「ノートをシェアしました」と流す</label><div><button class="btn sub" data-act="note-make">ノートを投稿</button></div></div>':''));
+   (canNote()?'<div class="box"><h3>ノートを書く</h3><input type="text" id="nt-title" placeholder="タイトル" aria-label="ノートのタイトル"><textarea id="nt-body" rows="3" placeholder="本文" aria-label="ノートの本文"></textarea>'+noteStageHTML()+'<label class="note"><input type="checkbox" id="nt-share" checked> トークにも「ノートをシェアしました」と流す</label><div><button class="btn sub" data-act="note-make">ノートを投稿</button></div></div>':''));
   Object.keys(keep).forEach(id=>{const e=$(id); if(e) e.value=keep[id]});
 }
 function renderMembers(){
@@ -1196,7 +1197,7 @@ function renderMembers(){
     (m.id!==S.me.id&&m.role!=="管理者"&&(meAdmin()||(meManage()&&!m.role))?'<button class="kick" data-act="kick" data-v="'+esc(m.id)+'">退会させる</button>':'')+'</span>'+
     (meAdmin()?'<select class="role-sel" data-id="'+esc(m.id)+'" aria-label="'+esc(m.name)+'の役割">'+opt(m.role||"")+'</select>':(m.id!==S.me.id&&canWrite()?'<button class="lk" data-act="mention-to" data-v="'+esc(m.id)+'">メンションする</button>':'<span></span>'))+'</div>').join("")+'</div>';
   if(meAdmin()) h+='<div class="box"><h2>役割ごとにできること</h2><div class="tbl"><table><tr><th>できること</th><th>管理者</th><th>共同管理者</th><th>講師</th><th>Re:che生サポーター</th></tr>'+
-   [["役割を変える・設定","○","","",""],["アナウンスにする・投稿を削除","○","○","",""],["退会させる","○","参加者だけ","",""],["スレッドを作る・合言葉を決める","○","○","",""],["運営の画面を見る","○","○","○","○"]].map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join("")+'</tr>').join("")+'</table></div></div>';
+   [["役割を変える・設定","○","","",""],["アナウンスにする・投稿を削除","○","○","",""],["退会させる","○","参加者だけ","",""],["スレッドを作る・合言葉を決める","○","○","",""],["ノートを書く","○","○","○",""],["運営の画面を見る","○","○","○","○"]].map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join("")+'</tr>').join("")+'</table></div></div>';
   if(!meAdmin()) h+='<div class="box"><p class="note">退会すると、もう一度入ることはできません。</p><div><button class="lk" data-act="leave" id="leave-btn">このルームを退会する</button></div></div>';
   setHTML($("members"),h);
 }
