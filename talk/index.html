@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js https://static.line-scdn.net/liff/edge/ https://www.youtube.com/iframe_api https://www.youtube.com/s/ 'sha256-3hU8EFJx5IRidmhoqHAfIEGWLxy0kZ3CZqiuavVuro4='; style-src 'unsafe-inline'; img-src https://inrvprlyobghviklulcv.supabase.co blob: data:; media-src https://inrvprlyobghviklulcv.supabase.co blob:; connect-src https://inrvprlyobghviklulcv.supabase.co wss://inrvprlyobghviklulcv.supabase.co https://api.line.me https://liffsdk.line-scdn.net https://uts-front.line-apps.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js https://static.line-scdn.net/liff/edge/ https://www.youtube.com/iframe_api https://www.youtube.com/s/ 'sha256-RJ+4dk1aFz+tdfF0tNJWnCWKdp1tiCIFJPSKlGFHqvo='; style-src 'unsafe-inline'; img-src https://inrvprlyobghviklulcv.supabase.co blob: data:; media-src https://inrvprlyobghviklulcv.supabase.co blob:; connect-src https://inrvprlyobghviklulcv.supabase.co wss://inrvprlyobghviklulcv.supabase.co https://api.line.me https://liffsdk.line-scdn.net https://uts-front.line-apps.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
 <title>チャレンジ トークルーム</title><style>
 html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 /* レイアウト：スマホ1列（最大460px）。Meroneのトンマナ＝ブルー×パープル×ピンクのレインボーグラデ、白い面、ネイビーの見出し、游ゴシック。明るい1テーマで固定 */
@@ -960,7 +960,7 @@ function composerHTML(k){
     '<label class="pm-line manage-only" hidden><input type="checkbox" id="ln-'+k+'"> この投稿をLINEでも全員に知らせる</label></div>'+
   '<div class="sub-panel" id="st-'+k+'" hidden>'+STAMPS.map(s=>'<button type="button" class="st" data-act="stamp" data-v="'+k+':'+s+'">'+s+'</button>').join("")+'</div>'+
   '<div class="sub-panel" id="mn-'+k+'" hidden></div>'+
-  '<div class="sub-panel" id="pl-'+k+'" hidden><input type="text" id="plq-'+k+'" placeholder="質問" aria-label="投票の質問"><input type="text" id="plo-'+k+'" placeholder="選択肢を「、」で区切る" aria-label="投票の選択肢"><button type="button" class="btn sub" data-act="poll-make" data-v="'+k+'">投票を投稿</button></div>'+
+  '<div class="sub-panel" id="pl-'+k+'" hidden><input type="text" id="plq-'+k+'" placeholder="質問" aria-label="投票の質問"><input type="text" id="plo-'+k+'" class="plo" placeholder="選択肢1" aria-label="投票の選択肢1"><input type="text" class="plo" placeholder="選択肢2" aria-label="投票の選択肢2"><button type="button" class="lk" data-act="poll-add" data-v="'+k+'">＋ 選択肢を追加</button><button type="button" class="btn sub" data-act="poll-make" data-v="'+k+'">投票を投稿</button></div>'+
   '<div class="row"><button type="button" class="ic" data-act="open" data-v="pm-'+k+'" aria-label="写真・投票などのメニュー">'+IC.plus+'</button>'+
     '<label class="ic ph-ic" aria-label="写真・動画を送る">'+IC.image+'<input type="file" accept="image/*,video/*" data-k="'+k+'" hidden></label>'+
     '<textarea id="txt-'+k+'" rows="1" aria-label="メッセージ" placeholder="メッセージを入力"></textarea>'+
@@ -1062,6 +1062,7 @@ function lvPick(){ const now=Date.now(); let cur=null,next=null; const recs=[]; 
 '.app.live-on .topbox{padding:3px 13px 4px;gap:0;max-height:none}.app.live-on .topbox .chips{display:none}.app.live-on .annbar .ann{min-height:26px;font-size:12px}'+
 '.app.live-on .lv-bar{min-height:28px;padding:3px max(10px,env(safe-area-inset-right,0px)) 3px max(12px,env(safe-area-inset-left,0px));font-size:12px}'+
 '.app.live-on .lv-vid{max-height:min(30vh,210px)}'+
+'.sub-panel[id^="pl-"]{max-height:46vh}'+
 '.app.live-on .lv-under{padding:4px max(10px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));font-size:11.5px;gap:6px}'+
 '.lv-ses{border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:6px}';
 document.head.appendChild(st) })();
@@ -1573,7 +1574,8 @@ document.addEventListener("click",async e=>{
     mnAuto[k]=false; $("mn-"+k).hidden=true; grow(k); syncSend(k); ta.focus(); return }
   if(a==="mention-all"){ const ta=$("txt-"+v), p=atPart(v); if(p) ta.value=ta.value.slice(0,p.from)+"@All\n"+ta.value.slice(p.to); else ta.value+=(ta.value&&!/\s$/.test(ta.value)?" ":"")+"@All\n"; mnAuto[v]=false; $("mn-"+v).hidden=true; grow(v); syncSend(v); ta.focus(); return }
   if(a==="mention-to"){ show("talk"); const ta=$("txt-main"); mentions.main.add(v); ta.value+=(ta.value&&!/\s$/.test(ta.value)?" ":"")+"@"+nameOf(v)+" "; grow("main"); syncSend("main"); ta.focus(); return }
-  if(a==="poll-make"){ const qq=$("plq-"+v).value.trim(), oo=$("plo-"+v).value.split(/[、,]/).map(s=>s.trim()).filter(Boolean).slice(0,8); if(!qq||oo.length<2){toast("質問と、選択肢を2つ以上入れてください");return} if(await post(v,{kind:"poll",body:"",poll:{q:qq,opts:oo}})){ $("plq-"+v).value="";$("plo-"+v).value="";$("pl-"+v).hidden=true } return }
+  if(a==="poll-add"){ const pn=$("pl-"+v), n=pn.querySelectorAll(".plo").length; if(n>=8){ toast("選択肢は8つまでです"); return } const e=document.createElement("input"); e.type="text"; e.className="plo"; e.placeholder="選択肢"+(n+1); e.setAttribute("aria-label","投票の選択肢"+(n+1)); pn.insertBefore(e,b); e.focus(); return }   // v19b：選択肢は1つずつの欄（くみこ 12/17「入れるところがありません」）
+  if(a==="poll-make"){ const pn=$("pl-"+v), qq=$("plq-"+v).value.trim(), oo=[...pn.querySelectorAll(".plo")].map(e=>e.value.trim()).filter(Boolean).slice(0,8); if(!qq||oo.length<2){toast("質問と、選択肢を2つ以上入れてください");return} if(await post(v,{kind:"poll",body:"",poll:{q:qq,opts:oo}})){ $("plq-"+v).value=""; [...pn.querySelectorAll(".plo")].forEach((e,i)=>{ if(i<2) e.value=""; else e.remove() }); pn.hidden=true } return }
   if(a==="reply-x"){ clearReply(v); return }
   if(a==="stage-x"){ clearStage(v); return }
   if(a==="ln-x"){ $("ln-"+v).checked=false; $("lnb-"+v).hidden=true; return }
