@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js https://static.line-scdn.net/liff/edge/ https://www.youtube.com/iframe_api https://www.youtube.com/s/ 'sha256-NouwY0dOoOtRLWKqATlvcpI5UlwCwlXRdby8fuDtVec='; style-src 'unsafe-inline'; img-src https://inrvprlyobghviklulcv.supabase.co blob: data:; media-src https://inrvprlyobghviklulcv.supabase.co blob:; connect-src https://inrvprlyobghviklulcv.supabase.co wss://inrvprlyobghviklulcv.supabase.co https://api.line.me https://liffsdk.line-scdn.net https://uts-front.line-apps.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js https://static.line-scdn.net/liff/edge/ https://www.youtube.com/iframe_api https://www.youtube.com/s/ 'sha256-wgxBys8KbaEPRGuVk//ONzgatiSRR0qpBRVST0VXy60='; style-src 'unsafe-inline'; img-src https://inrvprlyobghviklulcv.supabase.co blob: data:; media-src https://inrvprlyobghviklulcv.supabase.co blob:; connect-src https://inrvprlyobghviklulcv.supabase.co wss://inrvprlyobghviklulcv.supabase.co https://api.line.me https://liffsdk.line-scdn.net https://uts-front.line-apps.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
 <title>チャレンジ トークルーム</title><style>
 html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 /* レイアウト：スマホ1列（最大460px）。Meroneのトンマナ＝ブルー×パープル×ピンクのレインボーグラデ、白い面、ネイビーの見出し、游ゴシック。明るい1テーマで固定 */
@@ -1287,7 +1287,7 @@ function renderLive(){ const box=$("livebox"); if(!box) return;
   if(next&&arcTap) under+='<span class="note">次回は '+name(next)+'　'+esc(lvLabel(next.st,true))+'（あと '+esc(lvUntil(next.st))+'）</span>';
   setHTML(box.querySelector(".lv-under"),under); lvSync() }
 // 運営：ライブ会場の設定（管理者・共同管理者）。入力中の値は LV.draft に持ち、同期で画面が作り直されても消えない
-function lvRows(){ return LV.draft||lvSessions().map(s=>({start:s.start,len:Math.round(s.len/60000),mode:s.mode==="rerun"?"rerun":"live",title:s.title||"",yt:s.yt||"",rec:s.rec||"",zoom:s.zoom||"",task:s.task||""})) }
+function lvRows(){ return LV.draft||lvSessions().map(s=>({start:s.start,len:Math.round(s.len/60000),mode:s.mode==="rerun"?"rerun":"live",title:s.title||"",yt:s.yt||"",rec:s.rec||"",zoom:s.zoom||"",task:s.task||"",ann:s.ann||""})) }
 function lvAdminHTML(){ const rows=lvRows();
   const f=(s,i)=>'<div class="lv-ses" data-i="'+i+'"><div class="set">'+
     '<label for="lv-start-'+i+'">日時</label><input type="datetime-local" id="lv-start-'+i+'" value="'+esc(s.start)+'">'+
@@ -1298,11 +1298,12 @@ function lvAdminHTML(){ const rows=lvRows();
     '<label for="lv-rec-'+i+'">終わったあとの録画</label><input type="text" id="lv-rec-'+i+'" value="'+esc(s.rec)+'" placeholder="空なら上の動画をそのまま">'+
     '<label for="lv-zoom-'+i+'">ZoomのURL</label><input type="text" id="lv-zoom-'+i+'" value="'+esc(s.zoom)+'" placeholder="入れると「Zoomで参加する」が出ます">'+
     '<label for="lv-task-'+i+'">課題</label><textarea id="lv-task-'+i+'" rows="3" maxlength="600" placeholder="入れておくと、回が終わったとき課題置き場が自動でできます（〆切は翌日18:00）">'+esc(s.task||"")+'</textarea>'+
+    '<label for="lv-ann-'+i+'">課題置き場ができたときのお知らせ</label><textarea id="lv-ann-'+i+'" rows="4" maxlength="1000" placeholder="入れておくと、課題置き場ができたとき、この文が管理者の名前でトークに出ます（空なら出しません）">'+esc(s.ann||"")+'</textarea>'+
     '</div><div class="r"><button type="button" class="lk" data-act="lv-del" data-v="'+i+'">この回を消す</button></div></div>';
   return '<div class="box" id="lv-admin"><h2>ライブ会場</h2><p class="note">トークの画面の上に、ライブや録画を映します。Zoom は「YouTube でライブ配信」にして、その動画のURLを貼ってください（貼ると数秒で全員の画面に出ます）。日時は日本時間です。</p>'+
     (rows.map(f).join("")||'<p class="note">まだ回がありません。</p>')+
     '<div class="r"><button type="button" class="btn sub" data-act="lv-add">回を追加</button><button type="button" class="btn" data-act="lv-save">ライブ会場を保存</button></div></div>' }
-function lvRead(){ return [...document.querySelectorAll("#lv-admin .lv-ses")].map(el=>{ const i=el.dataset.i, g=k=>{ const e=$("lv-"+k+"-"+i); return e?e.value:"" }; return {start:g("start"),len:parseInt(g("len"),10)||60,mode:g("mode")==="rerun"?"rerun":"live",title:g("title").trim(),yt:g("yt").trim(),rec:g("rec").trim(),zoom:g("zoom").trim(),task:g("task").trim()} }) }
+function lvRead(){ return [...document.querySelectorAll("#lv-admin .lv-ses")].map(el=>{ const i=el.dataset.i, g=k=>{ const e=$("lv-"+k+"-"+i); return e?e.value:"" }; return {start:g("start"),len:parseInt(g("len"),10)||60,mode:g("mode")==="rerun"?"rerun":"live",title:g("title").trim(),yt:g("yt").trim(),rec:g("rec").trim(),zoom:g("zoom").trim(),task:g("task").trim(),ann:g("ann").trim()} }) }
 function ytId(v){ v=(v||"").trim(); if(!v) return ""; if(YT_RE.test(v)) return v;
   try{ const u=new URL(v), h=u.hostname.replace(/^(www|m)\./,""); if(h==="youtu.be"){ const p=u.pathname.slice(1).split("/")[0]; return YT_RE.test(p)?p:null }
     if(h==="youtube.com"||h==="youtube-nocookie.com"){ const q=u.searchParams.get("v"); if(q&&YT_RE.test(q)) return q; const m=u.pathname.match(/\/(live|embed|shorts|v)\/([A-Za-z0-9_-]{11})/); if(m) return m[2] } }catch(e){}
@@ -1754,9 +1755,9 @@ document.addEventListener("click",async e=>{
   if(a==="lv-retry"){ const vv=LV.vid, mm=LV.mode; ytKill(); ytMake(vv,mm); renderLive(); return }
   if(a==="lv-rec"){ LV.recId=v; LV.fold=false; renderLive(); return }
   if(a==="lv-rec-x"){ LV.recId=null; renderLive(); return }
-  if(a==="lv-add"){ const rows=lvRead(); const d=new Date(Date.now()+9*3600000); rows.push({start:d.toISOString().slice(0,10)+"T21:00",len:60,mode:"live",title:(rows.length+1)+"日目",yt:"",rec:"",zoom:"",task:""}); LV.draft=rows; renderStaff(); return }
+  if(a==="lv-add"){ const rows=lvRead(); const d=new Date(Date.now()+9*3600000); rows.push({start:d.toISOString().slice(0,10)+"T21:00",len:60,mode:"live",title:(rows.length+1)+"日目",yt:"",rec:"",zoom:"",task:"",ann:""}); LV.draft=rows; renderStaff(); return }
   if(a==="lv-del"){ const rows=lvRead(); rows.splice(+v,1); LV.draft=rows; renderStaff(); return }
-  if(a==="lv-save"){ const rows=lvRead(), out=[]; for(const r of rows){ const y=ytId(r.yt), rc=ytId(r.rec); if(y===null||rc===null){ toast("YouTube のURLを確かめてください"); return } if(!LV_RE.test(r.start)){ toast("日時を入れてください"); return } if(r.mode==="rerun"&&!y){ toast("録画を流すには、動画のURLが要ります"); return } out.push({start:r.start,len:r.len,mode:r.mode,title:r.title,yt:y,rec:rc,zoom:r.zoom,task:r.task||""}) }
+  if(a==="lv-save"){ const rows=lvRead(), out=[]; for(const r of rows){ const y=ytId(r.yt), rc=ytId(r.rec); if(y===null||rc===null){ toast("YouTube のURLを確かめてください"); return } if(!LV_RE.test(r.start)){ toast("日時を入れてください"); return } if(r.mode==="rerun"&&!y){ toast("録画を流すには、動画のURLが要ります"); return } out.push({start:r.start,len:r.len,mode:r.mode,title:r.title,yt:y,rec:rc,zoom:r.zoom,task:r.task||"",ann:r.ann||""}) }
     document.querySelectorAll("#staff [data-dirty]").forEach(x=>delete x.dataset.dirty); const r=await act("ct_live_set",{p_live:{sessions:out}},"ライブ会場を保存しました"); if(r){ LV.draft=null; renderStaff(); renderLive() } return }
   if(a==="leave"){ if(!leaveArmed){ leaveArmed=true; b.textContent="もう一度押すと退会します（入り直せません）"; setTimeout(()=>{leaveArmed=false; const x=$("leave-btn"); if(x) x.textContent="このルームを退会する"},5000); return } const r=await act("ct_leave",{}); if(r){ stopLoop(); gate("退会しました。") } return }
   if(a==="kick"){ if(kickArmed!==v){ kickArmed=v; b.textContent="もう一度押すと退会させます"; setTimeout(()=>{ if(kickArmed===v){kickArmed=null; $("members")._h=null; renderMembers()} },5000); return } kickArmed=null; await act("ct_kick",{p_member:v},"退会させました"); return }
