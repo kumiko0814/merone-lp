@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js https://static.line-scdn.net/liff/edge/ https://www.youtube.com/iframe_api https://www.youtube.com/s/ 'sha256-LM90bY2KFdvuYEhr0A5yiyAFUl+RDU3LFntntGWFKYQ='; style-src 'unsafe-inline'; img-src https://inrvprlyobghviklulcv.supabase.co blob: data:; media-src https://inrvprlyobghviklulcv.supabase.co blob:; connect-src https://inrvprlyobghviklulcv.supabase.co wss://inrvprlyobghviklulcv.supabase.co https://api.line.me https://liffsdk.line-scdn.net https://uts-front.line-apps.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js https://static.line-scdn.net/liff/edge/ https://www.youtube.com/iframe_api https://www.youtube.com/s/ 'sha256-EGrvNbYMoLGRd0JbClHsf39X2sQuu66Rp9yZgEZhxVA='; style-src 'unsafe-inline'; img-src https://inrvprlyobghviklulcv.supabase.co blob: data:; media-src https://inrvprlyobghviklulcv.supabase.co blob:; connect-src https://inrvprlyobghviklulcv.supabase.co wss://inrvprlyobghviklulcv.supabase.co https://api.line.me https://liffsdk.line-scdn.net https://uts-front.line-apps.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
 <title>チャレンジ トークルーム</title><style>
 html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 /* レイアウト：スマホ1列（最大460px）。Meroneのトンマナ＝ブルー×パープル×ピンクのレインボーグラデ、白い面、ネイビーの見出し、游ゴシック。明るい1テーマで固定 */
@@ -1047,6 +1047,18 @@ function lvPick(){ const now=Date.now(); let cur=null,next=null; const recs=[]; 
 '.lv-zoom{border:1.5px solid rgba(255,255,255,.7);border-radius:99px;padding:5px 12px;font-weight:700;color:#fff;text-decoration:none;font-size:12.5px}'+
 '.lv-rec{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;padding:6px 10px;font-size:12.5px;text-align:left;font-weight:600}'+
 '.app.kb .lv-vid{aspect-ratio:auto;height:112px}.app.kb .lv-under{display:none}'+
+// v19（12/17）ライブ中＝映像の枠が出ている間だけ、上を小さくしてコメントの場所を広げる。映像が消えたら元どおり
+'.app.live-on .room{min-height:0;height:calc(46px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}'+
+'.app.live-on .santa,.app.live-on .script,.app.live-on .identity,.app.live-on .garland{display:none}'+
+'.app.live-on .heading{margin:0 auto;padding:0 52px;max-width:none;align-items:center}'+
+'.app.live-on #room-name{font-size:15px;line-height:1.2;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}'+
+'.app.live-on #room-name span{display:inline}.app.live-on #room-name em{font-size:1.15em}'+
+'.app.live-on .room-tools{right:8px;flex-direction:row;gap:2px}.app.live-on .room-tools .ico{width:34px;height:34px}'+
+'.app.live-on .tabs button{height:36px;flex-direction:row;gap:4px;font-size:12px}.app.live-on .tabs svg.xicon{display:none}'+
+'.app.live-on .topbox{padding:3px 13px 4px;gap:0;max-height:none}.app.live-on .topbox .chips{display:none}.app.live-on .annbar .ann{min-height:26px;font-size:12px}'+
+'.app.live-on .lv-bar{min-height:28px;padding:3px max(10px,env(safe-area-inset-right,0px)) 3px max(12px,env(safe-area-inset-left,0px));font-size:12px}'+
+'.app.live-on .lv-vid{max-height:min(30vh,210px)}'+
+'.app.live-on .lv-under{padding:4px max(10px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));font-size:11.5px;gap:6px}'+
 '.lv-ses{border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:6px}';
 document.head.appendChild(st) })();
 // v16・v17 の見た目（style.css は merge の制約で変えられないので、ライブ会場と同じく JS から入れる。色はライブの帯・拡大表示と同じ系統）
@@ -1139,6 +1151,7 @@ function renderLive(){ const box=$("livebox"); if(!box) return;
   let vid=null, mode=null, rec=null;
   if(LV.recId){ rec=recs.find(r=>r.vid===LV.recId)||null; if(!rec) LV.recId=null; else { vid=rec.vid; mode="rec" } }
   if(!vid&&cur&&cur.yt&&now>=cur.st-10*60000&&now<cur.st+cur.len+(cur.mode==="rerun"?0:15*60000)){ vid=cur.yt; mode=cur.mode==="rerun"?"rerun":"live" }
+  $("app").classList.toggle("live-on",!!vid);   // v19：映像の枠が出ている間だけ上を小さく
   if(!cur&&!next&&!recs.length){ box.hidden=true; if(LV.vid) ytKill(); return }
   box.hidden=false;
   if(vid) ytMake(vid,mode); else if(LV.vid) ytKill();
@@ -1165,7 +1178,7 @@ function renderLive(){ const box=$("livebox"); if(!box) return;
   if(mode==="rerun"&&LV.tap&&!LV.err&&!LV.ended) under+='<span class="note" style="color:#fff;font-weight:700">▶ 映像をタップすると、音が出ます</span>';
   if(cur&&cur.zoom&&now<cur.st+cur.len&&!rec) under+='<a class="lv-zoom" href="'+esc(cur.zoom)+'" target="_blank" rel="noopener">Zoomで参加する</a>';
   if(rec) under+='<button type="button" class="lv-fold" data-act="lv-rec-x">録画を閉じる</button>';
-  if(cur&&now>=cur.st&&now<cur.st+cur.len&&!rec&&!isStaffR(me.role)) under+='<span class="note">合言葉は「順位」の画面に入れると、ライブ参加のポイントが入ります</span>';
+  if(cur&&now>=cur.st&&now<cur.st+cur.len&&!rec&&!isStaffR(me.role)) under+='<span class="note">合言葉は「順位」の画面に入れると、参加ポイントが入ります</span>';
   if(!rec&&(!cur||now>=cur.st+cur.len)) under+=recs.filter(r=>!cur||r.st===cur.st).map(r=>'<button type="button" class="lv-rec" data-act="lv-rec" data-v="'+esc(r.vid)+'">▶ 録画を見る　'+name(r)+'　'+esc(lvLabel(r.st,true))+'</button>').join("");
   setHTML(box.querySelector(".lv-under"),under); lvSync() }
 // 運営：ライブ会場の設定（管理者・共同管理者）。入力中の値は LV.draft に持ち、同期で画面が作り直されても消えない
