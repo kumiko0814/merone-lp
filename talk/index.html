@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js https://static.line-scdn.net/liff/edge/ https://www.youtube.com/iframe_api https://www.youtube.com/s/ 'sha256-EGrvNbYMoLGRd0JbClHsf39X2sQuu66Rp9yZgEZhxVA='; style-src 'unsafe-inline'; img-src https://inrvprlyobghviklulcv.supabase.co blob: data:; media-src https://inrvprlyobghviklulcv.supabase.co blob:; connect-src https://inrvprlyobghviklulcv.supabase.co wss://inrvprlyobghviklulcv.supabase.co https://api.line.me https://liffsdk.line-scdn.net https://uts-front.line-apps.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js https://static.line-scdn.net/liff/edge/ https://www.youtube.com/iframe_api https://www.youtube.com/s/ 'sha256-3hU8EFJx5IRidmhoqHAfIEGWLxy0kZ3CZqiuavVuro4='; style-src 'unsafe-inline'; img-src https://inrvprlyobghviklulcv.supabase.co blob: data:; media-src https://inrvprlyobghviklulcv.supabase.co blob:; connect-src https://inrvprlyobghviklulcv.supabase.co wss://inrvprlyobghviklulcv.supabase.co https://api.line.me https://liffsdk.line-scdn.net https://uts-front.line-apps.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
 <title>チャレンジ トークルーム</title><style>
 html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 /* レイアウト：スマホ1列（最大460px）。Meroneのトンマナ＝ブルー×パープル×ピンクのレインボーグラデ、白い面、ネイビーの見出し、游ゴシック。明るい1テーマで固定 */
@@ -806,7 +806,7 @@ const introLen=m=>{ let b=m.body||""; TPL_INTRO.forEach(l=>{ b=b.split(l).join("
 const INTRO_TIERS=[[160,2],[90,1.5],[40,1],[0,0.5]];   // 文字数 → 自己紹介の点の倍率（160字〜 2倍・90字〜 1.5倍・40字〜 1倍・それ未満は半分）
 const introMul=m=>INTRO_TIERS.find(t=>introLen(m)>=t[0])[1];
 const introPts=P=>Math.round(P.intro*INTRO_TIERS[INTRO_TIERS.length-1][1])+"〜"+Math.round(P.intro*INTRO_TIERS[0][1]);
-const ERR={"ct:auth":"入室の情報が見つかりません。チャレンジ用LINEのメニューから開き直してください。","ct:left":"退会されたため、このルームには入れません。","ct:closed":"このルームは閉じました。","ct:key":"入室用のリンクが正しくありません。チャレンジ用LINEのメニューから開き直してください。","ct:uid":"LINEから開いたことを確認できませんでした。チャレンジ用LINEのメニューから開き直してください。","ct:name":"LINE名を読み取れませんでした。チャレンジ用LINEのメニューから開き直してください。","ct:room":"ルームが見つかりません。","ct:full":"満員のため入室できません。","ct:perm":"この操作はできません。","ct:empty":"内容を入れてください。","ct:lastadmin":"管理者は1人以上必要です。","ct:poll":"投票の内容を確かめてください。","ct:media":"このファイルは送れません。","ct:slow":"少し時間をおいてから、もう一度お試しください。","ct:busy":"いま入室が集中しています。1分ほどおいて、開き直してください。","ct:emoji":"このスタンプは使えません。","ct:staffkey":"運営の方は、専用のリンクから入り直してください。","ct:line":"LINEでの本人確認ができませんでした。チャレンジ用LINEのメニューから開き直してください。","ct:lineoff":"LINEログインの準備ができていません。運営にお知らせください。","ct:uselogin":"このルームはLINEログインで入室します。チャレンジ用LINEのメニューから開き直してください。","ct:notifyurl":"LINE通知の送り先は、プロラインのフォームのURLを入れてください。","ct:settings":"設定の内容を確かめてください。","ct:thread":"もとのメッセージが取り消されたため、送れませんでした。","ct:liveword":"合言葉は「順位」の画面に入れてくださいね☺️ トークに送った合言葉は、自動で消えます","ct:albumfull":"アルバムの上限に達しました（部屋に100個・1つのアルバムに300枚まで）。","ct:album":"このアルバムは消されました。"};
+const ERR={"ct:auth":"入室の情報が見つかりません。チャレンジ用LINEのメニューから開き直してください。","ct:left":"退会されたため、このルームには入れません。","ct:closed":"このルームは閉じました。","ct:key":"入室用のリンクが正しくありません。チャレンジ用LINEのメニューから開き直してください。","ct:uid":"LINEから開いたことを確認できませんでした。チャレンジ用LINEのメニューから開き直してください。","ct:name":"LINE名を読み取れませんでした。チャレンジ用LINEのメニューから開き直してください。","ct:room":"ルームが見つかりません。","ct:full":"満員のため入室できません。","ct:perm":"この操作はできません。","ct:empty":"内容を入れてください。","ct:lastadmin":"管理者は1人以上必要です。","ct:poll":"投票の内容を確かめてください。","ct:media":"このファイルは送れません。","ct:slow":"少し時間をおいてから、もう一度お試しください。","ct:busy":"いま入室が集中しています。1分ほどおいて、開き直してください。","ct:emoji":"このスタンプは使えません。","ct:staffkey":"運営の方は、専用のリンクから入り直してください。","ct:line":"LINEでの本人確認ができませんでした。チャレンジ用LINEのメニューから開き直してください。","ct:lineoff":"LINEログインの準備ができていません。運営にお知らせください。","ct:uselogin":"このルームはLINEログインで入室します。チャレンジ用LINEのメニューから開き直してください。","ct:notifyurl":"LINE通知の送り先は、プロラインのフォームのURLを入れてください。","ct:settings":"設定の内容を確かめてください。","ct:thread":"もとのメッセージが取り消されたため、送れませんでした。","ct:liveword":"合言葉は「順位」の画面に入れてくださいね☺️ トークに送った合言葉は、自動で消えます","ct:albumfull":"アルバムの上限に達しました（部屋に100個・1つのアルバムに300枚まで）。","ct:album":"このアルバムは消されました。","ct:noteclosed":"このノートのコメントは締め切られています。","ct:threadclosed":"この課題置き場は締め切りました。"};
 const S={token:null,me:null,room:null,members:new Map(),threads:[],notes:new Map(),msgs:new Map(),albums:new Map(),live:[],pen:[],notify:[],bugs:[],words:[],since:null};
 let sb=null, tab="talk", curThread=null, q="", syncing=false, chan=null, annOpen=false, menuFor=null, lpAt=0, ver=0, memVer=0, maxH=0, kbWas=false, skipPop=0;
 const stage={main:null,thread:null}, reply={main:null,thread:null}, mentions={main:new Set(),thread:new Set()}, noteStage=[], noteReply={}, noteOpen=new Set();   // noteOpen＝コメントを開いているノート（v15b・12/17 くみこ「コメントがバーッと下に流れてノートが見にくい」→「コメントを見る」で開く）／noteStage＝ノートに付ける写真（4枚まで・12/16）／noteReply＝ノートのコメントの返信先（ノートID→{id,name}・12/16）
@@ -992,22 +992,25 @@ function introIds(){
 }
 const isIntro=m=>introIds().has(m.id);
 let _rk=null, _rkV=-1;
+const jstDay=at=>{ try{ return new Date(at).toLocaleDateString("sv-SE",{timeZone:"Asia/Tokyo"}) }catch(e){ return "" } };
 function ranking(){
   if(_rkV===ver) return _rk;
-  const P=pts(), task=new Set(S.threads.filter(t=>t.kind==="task").map(t=>t.id)), by=new Map();
-  const g=id=>{ let x=by.get(id); if(!x){ x={intro:0,sub:new Set(),com:0,hello:new Set(),nt:0,vt:0,live:0}; by.set(id,x) } return x };
+  const P=pts(), task=new Set(S.threads.filter(t=>t.kind==="task").map(t=>t.id)), by=new Map(), today=jstDay(Date.now());
+  // v18（12/17 くみこ）：「今日」のぶん（今日の書き込み・ライブ参加・減点。スタンプと投票は日付がないので入れない）と、順位は 課題の提出回数 → ライブ参加回数 → 合計
+  const g=id=>{ let x=by.get(id); if(!x){ x={intro:0,introDay:null,sub:new Set(),com:0,hello:new Set(),hf:new Map(),nt:0,vt:0,live:0,td:{sub:new Set(),com:0,live:0,minus:0}}; by.set(id,x) } return x };
   // 他の方の自己紹介へのご挨拶（その自己紹介から始めたスレッドの書き込み・引用の返信）も「仲間へのコメント」。同じ人へは何度書いても1回（12/16 くみこ「ご挨拶をしに行くほどポイントが高く」）
   const introBy=new Map(); allMsgs().forEach(m=>{ if(alive(m)&&isIntro(m)) introBy.set(m.id,m.by) });
   const helloTh=new Map(); S.threads.forEach(t=>{ if(t.kind==="msg"&&t.root!=null&&introBy.has(Number(t.root))) helloTh.set(t.id,introBy.get(Number(t.root))) });
-  allMsgs().forEach(m=>{ if(!alive(m)||m.live_key) return; const x=g(m.by); if(isIntro(m)) x.intro=Math.max(x.intro,introMul(m));   // 何度か書いたら、いちばん丁寧なもので数える。ライブ中の書き込み（live_key）は数えない（v16）
-    if(task.has(m.ch)){ if(!m.reply_to) x.sub.add(m.ch); else if((S.msgs.get(m.reply_to)||{}).by!==m.by) x.com++ }
-    const to=helloTh.get(m.ch)||(m.ch==="main"&&m.reply_to?introBy.get(m.reply_to):null); if(to&&to!==m.by) x.hello.add(to);
+  allMsgs().forEach(m=>{ if(!alive(m)||m.live_key) return; const x=g(m.by), d=jstDay(m.at); if(isIntro(m)){ const mul=introMul(m); if(mul>x.intro){ x.intro=mul; x.introDay=d } }   // 何度か書いたら、いちばん丁寧なもので数える。ライブ中の書き込み（live_key）は数えない（v16）
+    if(task.has(m.ch)){ if(!m.reply_to){ x.sub.add(m.ch); if(d===today) x.td.sub.add(m.ch) } else if((S.msgs.get(m.reply_to)||{}).by!==m.by){ x.com++; if(d===today) x.td.com++ } }
+    const to=helloTh.get(m.ch)||(m.ch==="main"&&m.reply_to?introBy.get(m.reply_to):null); if(to&&to!==m.by){ x.hello.add(to); if(!x.hf.has(to)) x.hf.set(to,d) }
     if(m.kind==="poll"&&isStaffR(roleOf(m.by))) new Set(m.votes.map(v=>v.m)).forEach(id=>{ g(id).vt++ }) });
   S.notes.forEach(n=>{ if(isStaffR(roleOf(n.by))) new Set(n.reacts).forEach(id=>{ g(id).nt++ }) });
-  S.live.forEach(l=>{ g(l.m).live++ });
-  const mi=new Map(); S.pen.forEach(p=>mi.set(p.m,(mi.get(p.m)||0)+(+p.pt||0)));   // 減点（管理者・共同管理者が投稿ごとに付ける）。0より下にはしない
-  const pt=id=>{ const x=g(id), o={intro:x.intro?Math.round(P.intro*x.intro):0,sub:x.sub.size*P.sub,com:(x.com+x.hello.size)*P.com,hello:x.hello.size,nt:x.nt*P.note,vt:x.vt*P.vote,live:x.live*P.live,minus:mi.get(id)||0}; o.total=Math.max(0,o.intro+o.sub+o.com+o.nt+o.vt+o.live-o.minus); return o };
-  _rk=active().filter(m=>!isStaffR(m.role)).map(m=>({id:m.id,n:m.name,p:pt(m.id)})).sort((a,b)=>b.p.total-a.p.total); _rkV=ver; return _rk;
+  S.live.forEach(l=>{ const x=g(l.m); x.live++; if(l.d===today) x.td.live++ });
+  const mi=new Map(); S.pen.forEach(p=>{ mi.set(p.m,(mi.get(p.m)||0)+(+p.pt||0)); if(p.at&&jstDay(p.at)===today) g(p.m).td.minus+=(+p.pt||0) });   // 減点（管理者・共同管理者が投稿ごとに付ける）。0より下にはしない
+  const pt=id=>{ const x=g(id), o={intro:x.intro?Math.round(P.intro*x.intro):0,sub:x.sub.size*P.sub,com:(x.com+x.hello.size)*P.com,hello:x.hello.size,nt:x.nt*P.note,vt:x.vt*P.vote,live:x.live*P.live,minus:mi.get(id)||0,nsub:x.sub.size,nlive:x.live}; o.total=Math.max(0,o.intro+o.sub+o.com+o.nt+o.vt+o.live-o.minus);
+    let hl=0; x.hf.forEach(d=>{ if(d===today) hl++ }); o.today=Math.max(0,(x.introDay===today?o.intro:0)+x.td.sub.size*P.sub+(x.td.com+hl)*P.com+x.td.live*P.live-x.td.minus); return o };
+  _rk=active().filter(m=>!isStaffR(m.role)).map(m=>({id:m.id,n:m.name,p:pt(m.id)})).sort((a,b)=>b.p.nsub-a.p.nsub||b.p.nlive-a.p.nlive||b.p.total-a.p.total); _rkV=ver; return _rk;
 }
 
 // ---------- ライブ会場（v13・12/17 くみこ「Zoomと連動して、チャット上で専用ページを見てもらいながら、Zoomや録画を見てもらう」）----------
@@ -1024,7 +1027,8 @@ function lvLabel(ms,withDate){ const d=new Date(ms+9*3600000), w="日月火水�
 function lvHMS(sec){ sec=Math.max(0,Math.floor(sec)); const h=Math.floor(sec/3600), m=Math.floor(sec%3600/60), s=sec%60; return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(s).padStart(2,"0") }
 function lvUntil(ms){ const sec=Math.max(0,Math.ceil((ms-Date.now())/1000)); if(sec>=86400) return Math.floor(sec/86400)+"日"+Math.floor(sec%86400/3600)+"時間"; if(sec>=3600) return Math.floor(sec/3600)+"時間"+Math.floor(sec%3600/60)+"分"; return lvHMS(sec) }
 function lvSessions(){ const l=(S.room&&S.room.settings&&S.room.settings.live)||{}; if(!Array.isArray(l.sessions)) return []; return l.sessions.filter(s=>s&&LV_RE.test(s.start||"")).map(s=>Object.assign({},s,{st:lvJST(s.start),len:Math.max(10,Math.min(300,+s.len||60))*60000})).sort((a,b)=>a.st-b.st) }
-function lvPick(){ const now=Date.now(); let cur=null,next=null; const recs=[]; lvSessions().forEach(s=>{ const end=s.st+s.len; if(s.st-30*60000<=now&&now<end+15*60000) cur=s; else if(s.st>now&&!next) next=s; if(end<=now&&(s.rec||s.yt)) recs.push(Object.assign({vid:s.rec||s.yt},s)) }); return {cur,next,recs,now} }
+function lvRecEnd(s){ return Date.parse(s.start.slice(0,10)+"T18:00:00+09:00")+86400000 }   // v19：録画（アーカイブ）を見られるのは、回の翌日18:00まで
+function lvPick(){ const now=Date.now(); let cur=null,next=null; const recs=[]; lvSessions().forEach(s=>{ const end=s.st+s.len; if(s.st-30*60000<=now&&now<end+15*60000) cur=s; else if(s.st>now&&!next) next=s; if(end<=now&&(s.rec||s.yt)&&now<lvRecEnd(s)) recs.push(Object.assign({vid:s.rec||s.yt},s)) }); return {cur,next,recs,now} }
 (function(){ const st=document.createElement("style"); st.textContent=
 '#livebox{flex:none;background:#4a2238;color:#fff;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(0,0,0,.08)}'+
 '#livebox[hidden]{display:none}'+
@@ -1179,10 +1183,10 @@ function renderLive(){ const box=$("livebox"); if(!box) return;
   if(cur&&cur.zoom&&now<cur.st+cur.len&&!rec) under+='<a class="lv-zoom" href="'+esc(cur.zoom)+'" target="_blank" rel="noopener">Zoomで参加する</a>';
   if(rec) under+='<button type="button" class="lv-fold" data-act="lv-rec-x">録画を閉じる</button>';
   if(cur&&now>=cur.st&&now<cur.st+cur.len&&!rec&&!isStaffR(me.role)) under+='<span class="note">合言葉は「順位」の画面に入れると、参加ポイントが入ります</span>';
-  if(!rec&&(!cur||now>=cur.st+cur.len)) under+=recs.filter(r=>!cur||r.st===cur.st).map(r=>'<button type="button" class="lv-rec" data-act="lv-rec" data-v="'+esc(r.vid)+'">▶ 録画を見る　'+name(r)+'　'+esc(lvLabel(r.st,true))+'</button>').join("");
+  if(!rec&&(!cur||now>=cur.st+cur.len)) under+=recs.filter(r=>!cur||r.st===cur.st).map(r=>'<button type="button" class="lv-rec" data-act="lv-rec" data-v="'+esc(r.vid)+'">▶ 録画を見る　'+name(r)+'　'+esc(lvLabel(r.st,true))+'　※'+esc(lvLabel(lvRecEnd(r),true))+' まで</button>').join("");
   setHTML(box.querySelector(".lv-under"),under); lvSync() }
 // 運営：ライブ会場の設定（管理者・共同管理者）。入力中の値は LV.draft に持ち、同期で画面が作り直されても消えない
-function lvRows(){ return LV.draft||lvSessions().map(s=>({start:s.start,len:Math.round(s.len/60000),mode:s.mode==="rerun"?"rerun":"live",title:s.title||"",yt:s.yt||"",rec:s.rec||"",zoom:s.zoom||""})) }
+function lvRows(){ return LV.draft||lvSessions().map(s=>({start:s.start,len:Math.round(s.len/60000),mode:s.mode==="rerun"?"rerun":"live",title:s.title||"",yt:s.yt||"",rec:s.rec||"",zoom:s.zoom||"",task:s.task||""})) }
 function lvAdminHTML(){ const rows=lvRows();
   const f=(s,i)=>'<div class="lv-ses" data-i="'+i+'"><div class="set">'+
     '<label for="lv-start-'+i+'">日時</label><input type="datetime-local" id="lv-start-'+i+'" value="'+esc(s.start)+'">'+
@@ -1192,11 +1196,12 @@ function lvAdminHTML(){ const rows=lvRows();
     '<label for="lv-yt-'+i+'">動画のURL</label><input type="text" id="lv-yt-'+i+'" value="'+esc(s.yt)+'" placeholder="YouTube のURL（配信を始めてからでも）">'+
     '<label for="lv-rec-'+i+'">終わったあとの録画</label><input type="text" id="lv-rec-'+i+'" value="'+esc(s.rec)+'" placeholder="空なら上の動画をそのまま">'+
     '<label for="lv-zoom-'+i+'">ZoomのURL</label><input type="text" id="lv-zoom-'+i+'" value="'+esc(s.zoom)+'" placeholder="入れると「Zoomで参加する」が出ます">'+
+    '<label for="lv-task-'+i+'">課題</label><textarea id="lv-task-'+i+'" rows="3" maxlength="600" placeholder="入れておくと、回が終わったとき課題置き場が自動でできます（〆切は翌日18:00）">'+esc(s.task||"")+'</textarea>'+
     '</div><div class="r"><button type="button" class="lk" data-act="lv-del" data-v="'+i+'">この回を消す</button></div></div>';
   return '<div class="box" id="lv-admin"><h2>ライブ会場</h2><p class="note">トークの画面の上に、ライブや録画を映します。Zoom は「YouTube でライブ配信」にして、その動画のURLを貼ってください（貼ると数秒で全員の画面に出ます）。日時は日本時間です。</p>'+
     (rows.map(f).join("")||'<p class="note">まだ回がありません。</p>')+
     '<div class="r"><button type="button" class="btn sub" data-act="lv-add">回を追加</button><button type="button" class="btn" data-act="lv-save">ライブ会場を保存</button></div></div>' }
-function lvRead(){ return [...document.querySelectorAll("#lv-admin .lv-ses")].map(el=>{ const i=el.dataset.i, g=k=>{ const e=$("lv-"+k+"-"+i); return e?e.value:"" }; return {start:g("start"),len:parseInt(g("len"),10)||60,mode:g("mode")==="rerun"?"rerun":"live",title:g("title").trim(),yt:g("yt").trim(),rec:g("rec").trim(),zoom:g("zoom").trim()} }) }
+function lvRead(){ return [...document.querySelectorAll("#lv-admin .lv-ses")].map(el=>{ const i=el.dataset.i, g=k=>{ const e=$("lv-"+k+"-"+i); return e?e.value:"" }; return {start:g("start"),len:parseInt(g("len"),10)||60,mode:g("mode")==="rerun"?"rerun":"live",title:g("title").trim(),yt:g("yt").trim(),rec:g("rec").trim(),zoom:g("zoom").trim(),task:g("task").trim()} }) }
 function ytId(v){ v=(v||"").trim(); if(!v) return ""; if(YT_RE.test(v)) return v;
   try{ const u=new URL(v), h=u.hostname.replace(/^(www|m)\./,""); if(h==="youtu.be"){ const p=u.pathname.slice(1).split("/")[0]; return YT_RE.test(p)?p:null }
     if(h==="youtube.com"||h==="youtube-nocookie.com"){ const q=u.searchParams.get("v"); if(q&&YT_RE.test(q)) return q; const m=u.pathname.match(/\/(live|embed|shorts|v)\/([A-Za-z0-9_-]{11})/); if(m) return m[2] } }catch(e){}
@@ -1222,8 +1227,8 @@ function renderRank(){
   const rk=ranking(), i=rk.findIndex(x=>x.id===S.me.id), PR=prizes(), P=pts(), tasks=S.threads.filter(t=>t.kind==="task"), taskIds=tasks.map(t=>t.id), lastTask=tasks[tasks.length-1];
   let h='<div class="box"><h2>ベスト3のプレゼント</h2><p class="note">4日間のポイント上位3名さまにお贈りします。</p>'+PR.map((p,k)=>'<div class="prize"><div class="medal'+(k?" m"+(k+1):"")+'">'+(k+1)+'位</div><div><b>'+esc(p)+'</b><span>＋ スクール大幅割引</span></div></div>').join("")+'</div>';
   if(i>=0){
-    const my=rk[i].p, third=rk[Math.min(2,rk.length-1)].p.total, gap=i<3?0:third-my.total+1, pct=i<3?100:Math.max(6,Math.round(my.total/(third+1)*100));
-    h+='<div class="mine"><span>'+esc(S.me.name)+'さんのいま</span><span class="big">'+(my.total>0?(i+1)+'位　':'')+my.total+'pt</span><div class="bar"><i style="width:'+(my.total>0?pct:6)+'%"></i></div><span>'+(my.total===0?"自己紹介を書くと"+introPts(P)+"pt入ります。自己紹介をたくさん書いたり、他の方の自己紹介にご挨拶をしに行ったりなど、活動をたくさんすればするほどポイントが高くなります。":i<3?esc(PR[i])+"の順位です。この調子で進めましょう。":"3位まであと"+gap+"pt。その日の課題を出すと"+P.sub+"pt入ります。")+'</span></div>';
+    const my=rk[i].p, thirdP=rk[Math.min(2,rk.length-1)].p, third=thirdP.total, pct=i<3?100:Math.max(6,Math.round(my.total/(third+1)*100));
+    h+='<div class="mine"><span>'+esc(S.me.name)+'さんのいま</span><span class="big">'+(my.total>0?(i+1)+'位　':'')+my.total+'pt</span><span>今日 +'+my.today+'pt　課題の提出 '+my.nsub+'回・ライブ参加 '+my.nlive+'回</span><div class="bar"><i style="width:'+(my.total>0?pct:6)+'%"></i></div><span>'+(my.total===0?"自己紹介を書くと"+introPts(P)+"pt入ります。自己紹介をたくさん書いたり、他の方の自己紹介にご挨拶をしに行ったりなど、活動をたくさんすればするほどポイントが高くなります。":i<3?esc(PR[i])+"の順位です。この調子で進めましょう。":"順位は 課題の提出回数 → ライブ参加回数 → ポイント の順。3位の人は 課題"+thirdP.nsub+"回・ライブ"+thirdP.nlive+"回です。今日の課題を出すと"+P.sub+"pt入ります。")+'</span></div>';
     const mine=allMsgs().filter(m=>m.by===S.me.id&&alive(m)), staffNotes=[...S.notes.values()].filter(n=>isStaffR(roleOf(n.by))), staffPolls=allMsgs().filter(m=>m.kind==="poll"&&alive(m)&&isStaffR(roleOf(m.by)));
     const today=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Tokyo"}), liveToday=S.live.some(l=>l.m===S.me.id&&l.d===today);
     const todo=[
@@ -1238,22 +1243,22 @@ function renderRank(){
       '<div class="todo"><span class="ck'+(liveToday?" on":"")+'">'+(liveToday?"✓":"")+'</span><span>ライブに参加して、合言葉を入れる　<b>+'+P.live+'</b></span>'+(liveToday?'<span class="note">今日はすみ</span>':'<span class="note">毎晩21:00</span>')+'</div>'+
       (liveToday?'':'<div class="grow"><input type="text" id="word" placeholder="今日の合言葉" aria-label="今日の合言葉"><button class="btn sub" data-act="word-send">送る</button></div>')+'</div>';
   }
-  h+='<div class="box"><h2>いまの順位</h2>'+(rk.map((x,k)=>'<div class="rk'+(k<3&&x.p.total>0?" top":"")+(x.id===S.me.id?" self":"")+'"><span class="no">'+(k+1)+'</span><span><b>'+esc(x.n)+'</b>'+(k<3&&x.p.total>0?'<span class="tag y">'+esc(PR[k])+'</span>':'')+'</span><b>'+x.p.total+'pt</b></div>').join("")||'<p class="note">まだ参加者がいません。</p>')+
-    '<p class="note">配点：自己紹介'+introPts(P)+'（たくさん書くほど高く）・課題の提出'+P.sub+'・仲間へのコメント・ご挨拶'+P.com+'・ノートのスタンプ'+P.note+'・投票'+P.vote+'・ライブ参加'+P.live+'</p></div>';
+  h+='<div class="box"><h2>いまの順位</h2>'+(rk.map((x,k)=>'<div class="rk'+(k<3&&x.p.total>0?" top":"")+(x.id===S.me.id?" self":"")+'"><span class="no">'+(k+1)+'</span><span><b>'+esc(x.n)+'</b>'+(k<3&&x.p.total>0?'<span class="tag y">'+esc(PR[k])+'</span>':'')+'<small style="display:block;font-size:11px;opacity:.75">課題'+x.p.nsub+'回・ライブ'+x.p.nlive+'回</small></span><b>'+x.p.total+'pt<small style="display:block;font-size:11px;font-weight:600;opacity:.8;text-align:right">今日 +'+x.p.today+'</small></b></div>').join("")||'<p class="note">まだ参加者がいません。</p>')+
+    '<p class="note">順位は 課題の提出回数 → ライブ参加回数 → ポイント の順です。「今日」は今日の書き込みとライブ参加のぶん（スタンプ・投票はのぞく）。<br>配点：自己紹介'+introPts(P)+'（たくさん書くほど高く）・課題の提出'+P.sub+'・仲間へのコメント・ご挨拶'+P.com+'・ノートのスタンプ'+P.note+'・投票'+P.vote+'・ライブ参加'+P.live+'</p></div>';
   setHTML($("rank"),h);
 }
 function renderThreads(){
   $("thread-list").hidden=!!curThread; $("thread-view").hidden=!curThread;
   if(!curThread){
     const mt=[...thrMap().entries()].filter(x=>x[1].n>0&&S.msgs.get(x[0])&&alive(S.msgs.get(x[0]))).sort((a,b)=>b[1].last-a[1].last);
-    setHTML($("thread-list"),'<div class="box">'+((S.threads.filter(t=>t.root==null).map(t=>{const c=allMsgs().filter(m=>m.ch===t.id&&alive(m)).length;return '<div class="rowl"><span><b>'+esc(t.name)+'</b>'+(t.kind==="task"?'<span class="tag y">課題</span>':'')+'<br><span class="note">'+esc(t.due||"")+'　'+c+'件</span></span><button class="btn sub" data-act="thread-open" data-v="'+esc(t.id)+'">開く</button></div>'}).join("")+mt.map(x=>{const rm=S.msgs.get(x[0]);return '<div class="rowl"><span><b>'+esc(excerpt(rm))+'</b><br><span class="note">'+esc(nameOf(rm.by))+'　'+x[1].n+'件</span></span><button class="btn sub" data-act="thread-open" data-v="'+esc(x[1].t.id)+'">開く</button></div>'}).join(""))||'<p class="note">まだスレッドがありません。</p>')+'</div>'+
+    setHTML($("thread-list"),'<div class="box">'+((S.threads.filter(t=>t.root==null).map(t=>{const c=allMsgs().filter(m=>m.ch===t.id&&alive(m)).length;return '<div class="rowl"><span><b>'+esc(t.name)+'</b>'+(t.kind==="task"?'<span class="tag y">課題</span>':'')+(thClosed(t)?'<span class="tag">締め切りました</span>':'')+'<br><span class="note">'+esc(t.due||"")+'　'+c+'件</span></span><button class="btn sub" data-act="thread-open" data-v="'+esc(t.id)+'">開く</button></div>'}).join("")+mt.map(x=>{const rm=S.msgs.get(x[0]);return '<div class="rowl"><span><b>'+esc(excerpt(rm))+'</b><br><span class="note">'+esc(nameOf(rm.by))+'　'+x[1].n+'件</span></span><button class="btn sub" data-act="thread-open" data-v="'+esc(x[1].t.id)+'">開く</button></div>'}).join(""))||'<p class="note">まだスレッドがありません。</p>')+'</div>'+
      (meManage()?'<div class="box"><h3>スレッドを作る</h3><input type="text" id="th-name" placeholder="名前（例：2日目 課題提出置き場）" aria-label="スレッドの名前"><input type="text" id="th-due" placeholder="ひとこと（例：〆切 12/19（土）18:00）" aria-label="スレッドの説明"><label class="note"><input type="checkbox" id="th-task"> 課題の提出置き場にする（提出とコメントを数える）</label><div><button class="btn sub" data-act="thread-make">作る</button></div></div>':''));
   } else { let nw=curThread.startsWith(NEW);
     if(nw){ const x=thrMap().get(+curThread.slice(NEW.length)); if(x){ const e=entered.thread===curThread; curThread=x.t.id; if(e) entered.thread=curThread; nw=false } }
     const t=nw?null:S.threads.find(x=>x.id===curThread); if(!nw&&!t){curThread=null;entered.thread=null;return renderThreads()}
     syncComposer();
     if(nw||t.root!=null){ $("thread-title").textContent="スレッド"; $("thread-sub").textContent="" }
-    else { $("thread-title").textContent=t.name; $("thread-sub").textContent=(t.due||"")+(t.kind==="task"?"　写真をつけて送ると提出、仲間の提出にリプライするとコメントになります。":"") }
+    else { $("thread-title").textContent=t.name; $("thread-sub").textContent=(t.due||"")+(thClosed(t)?"　締め切りました（提出とコメントはここまで）":(t.kind==="task"?"　写真をつけて送ると提出、仲間の提出にリプライするとコメントになります。":"")) }
     if(entered.thread===curThread) renderFeed("thread") }
 }
 // ノートの写真（12/16）：ノートの中の写真の並びと、「ノートを書く」で付ける写真の小さな表示
@@ -1277,9 +1282,9 @@ function renderNotes(){
    const cs=Array.isArray(n.comments)?n.comments:[], open=noteOpen.has(n.id), cm=cs.length>0||canWrite();   // v15b：コメント・入力欄・スタンプがない人の一覧は「コメントを見る」を押してから出す
    return '<div class="box" id="note-'+esc(n.id)+'"><h2>'+esc(n.title)+'</h2><p class="note">'+esc(nameOf(n.by))+'　'+esc(tm(n.at))+'</p>'+(n.body?'<p style="white-space:pre-line;overflow-wrap:anywhere">'+fmt(n.body)+'</p>':'')+notePhotos(n)+'<div class="acts"><button class="'+(n.reacts.includes(S.me.id)?"on":"")+'" data-act="note-react" data-v="'+esc(n.id)+'">スタンプを押す　'+n.reacts.length+'</button>'+
    (cm?'<button class="'+(open?"on":"")+'" data-act="note-cm" data-v="'+esc(n.id)+'" aria-expanded="'+(open?"true":"false")+'">'+(open?'コメントを閉じる':'コメントを見る　'+cs.length)+'</button>':'')+
-   ((n.by===S.me.id||meManage())?'<button data-act="note-del" data-v="'+esc(n.id)+'">ノートを消す</button>':'')+'</div>'+
+   (meManage()?'<button data-act="note-close" data-v="'+esc(n.id)+'">'+(n.closed?'コメントを再開する':'コメントを締め切る')+'</button>':'')+((n.by===S.me.id||meManage())?'<button data-act="note-del" data-v="'+esc(n.id)+'">ノートを消す</button>':'')+'</div>'+
    (open?'<div class="ncw" id="ncw-'+esc(n.id)+'" style="margin-top:6px">'+noteComments(n)+
-   (canWrite()?noteReplyHTML(n)+'<div class="grow"><input type="text" id="nc-'+esc(n.id)+'" placeholder="コメントを書く" aria-label="ノートへのコメント"><button class="btn sub" data-act="note-comment" data-v="'+esc(n.id)+'">送る</button></div>':'')+
+   (n.closed?'<p class="note">コメントは締め切りました（これまでのコメントはそのまま残ります）</p>':'')+((canWrite()&&(!n.closed||meManage()))?noteReplyHTML(n)+'<div class="grow"><input type="text" id="nc-'+esc(n.id)+'" placeholder="コメントを書く" aria-label="ノートへのコメント"><button class="btn sub" data-act="note-comment" data-v="'+esc(n.id)+'">送る</button></div>':'')+
    (meStaff()?'<p class="note">まだスタンプがない人（'+non.length+'人）：'+(non.map(esc).join("、")||"なし")+'</p>':'')+'</div>':'')+'</div>'}).join("")||'<div class="box"><p class="note">まだノートがありません。</p></div>')+
    (canNote()?'<div class="box"><h3>ノートを書く</h3><input type="text" id="nt-title" placeholder="タイトル" aria-label="ノートのタイトル"><textarea id="nt-body" rows="3" placeholder="本文" aria-label="ノートの本文"></textarea>'+noteStageHTML()+'<label class="note"><input type="checkbox" id="nt-share" checked> トークにも「ノートをシェアしました」と流す</label><div><button class="btn sub" data-act="note-make">ノートを投稿</button></div></div>':''));
   Object.keys(keep).forEach(id=>{const e=$(id); if(e) e.value=keep[id]});
@@ -1334,8 +1339,11 @@ function renderStaff(){
   setHTML($("staff"),h);
   Object.keys(keep).forEach(id=>{const e=$(id); if(e){e.value=keep[id]; e.dataset.dirty="1"}});
 }
+// v19：締め切った課題置き場（時刻を過ぎたら、参加者は提出もコメントもできない。運営・講師・サポーターは添削を続けられる）
+const thClosed=t=>!!(t&&t.close&&Date.parse(t.close)<=Date.now());
+function thLock(){ const t=S.threads.find(x=>x.id===curThread); return thClosed(t)&&!isStaffR((S.me||{}).role) }
 function rootGone(){ const rid=rootId(); if(rid==null) return false; const rm=S.msgs.get(rid); return !(rm&&alive(rm)) }
-function syncComposer(){ const cw=canWrite(), rg=rootGone(); document.querySelectorAll(".composer").forEach(e=>e.hidden=!cw||(e.dataset.k==="thread"&&rg)) }
+function syncComposer(){ const cw=canWrite(), rg=rootGone(); document.querySelectorAll(".composer").forEach(e=>e.hidden=!cw||(e.dataset.k==="thread"&&(rg||thLock()))) }
 function renderHead(){
   $("room-name").textContent=S.room.name; document.title=S.room.name; $("mem-count").textContent="("+active().length+")";
   $("me-line").textContent=S.me.name+"さん"+(S.me.role?"（"+rlabel(S.me.role)+"）":"");
@@ -1437,7 +1445,7 @@ async function sync(wait){
     if(!S.me||S.me.role!==d.me.role||S.me.name!==d.me.name) memVer++;
     S.me=d.me; S.room=d.room; S.live=d.live||[]; S.pen=d.pen||[];
     (d.members||[]).forEach(m=>{const o=S.members.get(m.id); if(!o||JSON.stringify(o)!==JSON.stringify(m)){S.members.set(m.id,m);ch=true;memVer++}});
-    (d.threads||[]).forEach(t=>{ if(!S.threads.some(x=>x.id===t.id)){S.threads.push(t);ch=true} });
+    (d.threads||[]).forEach(t=>{ const x=S.threads.find(y=>y.id===t.id); if(!x){S.threads.push(t);ch=true} else if((x.close||null)!==(t.close||null)){ x.close=t.close; ch=true } });
     (d.notes||[]).forEach(n=>{ if(n.deleted){ if(S.notes.delete(n.id)) ch=true; return } const o=S.notes.get(n.id); if(!o||JSON.stringify(o)!==JSON.stringify(n)){S.notes.set(n.id,n);ch=true}});
     (d.albums||[]).forEach(a=>{ if(a.deleted){ if(S.albums.delete(a.id)) ch=true; return } const o=S.albums.get(a.id); if(!o||JSON.stringify(o)!==JSON.stringify(a)){S.albums.set(a.id,a);ch=true}});   // v17
     (d.messages||[]).forEach(m=>{ m.id=Number(m.id); if(m.reply_to!=null) m.reply_to=Number(m.reply_to); const o=S.msgs.get(m.id); if(!o||JSON.stringify(o)!==JSON.stringify(m)){S.msgs.set(m.id,m);ch=true}});
@@ -1588,6 +1596,7 @@ document.addEventListener("click",async e=>{
   if(a==="note-cm"){ if(noteOpen.has(v)) noteOpen.delete(v); else noteOpen.add(v); $("notes")._h=null; renderNotes(); return }   // v15b：ノートのコメントを開く・閉じる
   if(a==="note-react"){ await act("ct_note_react",{p_note:v}); return }
   if(a==="note-del"){ if(noteArmed!==v){ noteArmed=v; b.textContent="もう一度押すと消します"; setTimeout(()=>{ if(noteArmed===v){noteArmed=null; $("notes")._h=null; renderNotes()} },5000); return } noteArmed=null; await act("ct_note_delete",{p_note:v},"ノートを消しました"); return }
+  if(a==="note-close"){ const n=S.notes.get(v); if(!n||!meManage()) return; await act("ct_note_close",{p_note:v,p_on:!n.closed},n.closed?"コメントを再開しました":"コメントを締め切りました"); return }   // v18
   if(a==="note-comment"){ const inp=$("nc-"+v), t=inp.value.trim(); if(!t) return; inp.value=""; const rr=noteReply[v]; const r=await act("ct_note_comment",{p_note:v,p_body:t,p_reply_to:rr?rr.id:null}); if(r){ delete noteReply[v]; $("notes")._h=null; renderNotes() } else inp.value=t; return }
   if(a==="ncm-react"){ await act("ct_note_comment_react",{p_comment:+v}); return }
   if(a==="ncm-reply"){ const i=v.indexOf(":"), nid=v.slice(0,i), cid=+v.slice(i+1), n=S.notes.get(nid), c=n&&Array.isArray(n.comments)?n.comments.find(z=>z.id===cid):null; if(!c) return;
@@ -1619,9 +1628,9 @@ document.addEventListener("click",async e=>{
   if(a==="lv-retry"){ const vv=LV.vid, mm=LV.mode; ytKill(); ytMake(vv,mm); renderLive(); return }
   if(a==="lv-rec"){ LV.recId=v; LV.fold=false; renderLive(); return }
   if(a==="lv-rec-x"){ LV.recId=null; renderLive(); return }
-  if(a==="lv-add"){ const rows=lvRead(); const d=new Date(Date.now()+9*3600000); rows.push({start:d.toISOString().slice(0,10)+"T21:00",len:60,mode:"live",title:(rows.length+1)+"日目",yt:"",rec:"",zoom:""}); LV.draft=rows; renderStaff(); return }
+  if(a==="lv-add"){ const rows=lvRead(); const d=new Date(Date.now()+9*3600000); rows.push({start:d.toISOString().slice(0,10)+"T21:00",len:60,mode:"live",title:(rows.length+1)+"日目",yt:"",rec:"",zoom:"",task:""}); LV.draft=rows; renderStaff(); return }
   if(a==="lv-del"){ const rows=lvRead(); rows.splice(+v,1); LV.draft=rows; renderStaff(); return }
-  if(a==="lv-save"){ const rows=lvRead(), out=[]; for(const r of rows){ const y=ytId(r.yt), rc=ytId(r.rec); if(y===null||rc===null){ toast("YouTube のURLを確かめてください"); return } if(!LV_RE.test(r.start)){ toast("日時を入れてください"); return } if(r.mode==="rerun"&&!y){ toast("録画を流すには、動画のURLが要ります"); return } out.push({start:r.start,len:r.len,mode:r.mode,title:r.title,yt:y,rec:rc,zoom:r.zoom}) }
+  if(a==="lv-save"){ const rows=lvRead(), out=[]; for(const r of rows){ const y=ytId(r.yt), rc=ytId(r.rec); if(y===null||rc===null){ toast("YouTube のURLを確かめてください"); return } if(!LV_RE.test(r.start)){ toast("日時を入れてください"); return } if(r.mode==="rerun"&&!y){ toast("録画を流すには、動画のURLが要ります"); return } out.push({start:r.start,len:r.len,mode:r.mode,title:r.title,yt:y,rec:rc,zoom:r.zoom,task:r.task||""}) }
     document.querySelectorAll("#staff [data-dirty]").forEach(x=>delete x.dataset.dirty); const r=await act("ct_live_set",{p_live:{sessions:out}},"ライブ会場を保存しました"); if(r){ LV.draft=null; renderStaff(); renderLive() } return }
   if(a==="leave"){ if(!leaveArmed){ leaveArmed=true; b.textContent="もう一度押すと退会します（入り直せません）"; setTimeout(()=>{leaveArmed=false; const x=$("leave-btn"); if(x) x.textContent="このルームを退会する"},5000); return } const r=await act("ct_leave",{}); if(r){ stopLoop(); gate("退会しました。") } return }
   if(a==="kick"){ if(kickArmed!==v){ kickArmed=v; b.textContent="もう一度押すと退会させます"; setTimeout(()=>{ if(kickArmed===v){kickArmed=null; $("members")._h=null; renderMembers()} },5000); return } kickArmed=null; await act("ct_kick",{p_member:v},"退会させました"); return }
