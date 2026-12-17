@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js https://static.line-scdn.net/liff/edge/ 'sha256-KSUfwl5AOQ9y6kfTGc5D9Rhf3cQl2v58x+KXzkPWPqk='; style-src 'unsafe-inline'; img-src https://inrvprlyobghviklulcv.supabase.co blob: data:; media-src https://inrvprlyobghviklulcv.supabase.co blob:; connect-src https://inrvprlyobghviklulcv.supabase.co wss://inrvprlyobghviklulcv.supabase.co https://api.line.me https://liffsdk.line-scdn.net https://uts-front.line-apps.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js https://static.line-scdn.net/liff/edge/ 'sha256-0E5glhalGMMMrt/qvhOo0vB6hpDxuHycIl8mgMkhNSU='; style-src 'unsafe-inline'; img-src https://inrvprlyobghviklulcv.supabase.co blob: data:; media-src https://inrvprlyobghviklulcv.supabase.co blob:; connect-src https://inrvprlyobghviklulcv.supabase.co wss://inrvprlyobghviklulcv.supabase.co https://api.line.me https://liffsdk.line-scdn.net https://uts-front.line-apps.com; base-uri 'none'; form-action 'none'">
 <title>チャレンジ トークルーム</title><style>
 html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 /* レイアウト：スマホ1列（最大460px）。Meroneのトンマナ＝ブルー×パープル×ピンクのレインボーグラデ、白い面、ネイビーの見出し、游ゴシック。明るい1テーマで固定 */
@@ -797,7 +797,7 @@ const INTRO_TIERS=[[160,2],[90,1.5],[40,1],[0,0.5]];   // 文字数 → 自己�
 const introMul=m=>INTRO_TIERS.find(t=>introLen(m)>=t[0])[1];
 const introPts=P=>Math.round(P.intro*INTRO_TIERS[INTRO_TIERS.length-1][1])+"〜"+Math.round(P.intro*INTRO_TIERS[0][1]);
 const ERR={"ct:auth":"入室の情報が見つかりません。チャレンジ用LINEのメニューから開き直してください。","ct:left":"退会されたため、このルームには入れません。","ct:closed":"このルームは閉じました。","ct:key":"入室用のリンクが正しくありません。チャレンジ用LINEのメニューから開き直してください。","ct:uid":"LINEから開いたことを確認できませんでした。チャレンジ用LINEのメニューから開き直してください。","ct:name":"LINE名を読み取れませんでした。チャレンジ用LINEのメニューから開き直してください。","ct:room":"ルームが見つかりません。","ct:full":"満員のため入室できません。","ct:perm":"この操作はできません。","ct:empty":"内容を入れてください。","ct:lastadmin":"管理者は1人以上必要です。","ct:poll":"投票の内容を確かめてください。","ct:media":"このファイルは送れません。","ct:slow":"少し時間をおいてから、もう一度お試しください。","ct:busy":"いま入室が集中しています。1分ほどおいて、開き直してください。","ct:emoji":"このスタンプは使えません。","ct:staffkey":"運営の方は、専用のリンクから入り直してください。","ct:line":"LINEでの本人確認ができませんでした。チャレンジ用LINEのメニューから開き直してください。","ct:lineoff":"LINEログインの準備ができていません。運営にお知らせください。","ct:uselogin":"このルームはLINEログインで入室します。チャレンジ用LINEのメニューから開き直してください。","ct:notifyurl":"LINE通知の送り先は、プロラインのフォームのURLを入れてください。","ct:settings":"設定の内容を確かめてください。","ct:thread":"もとのメッセージが取り消されたため、送れませんでした。"};
-const S={token:null,me:null,room:null,members:new Map(),threads:[],notes:new Map(),msgs:new Map(),live:[],notify:[],bugs:[],words:[],since:null};
+const S={token:null,me:null,room:null,members:new Map(),threads:[],notes:new Map(),msgs:new Map(),live:[],pen:[],notify:[],bugs:[],words:[],since:null};
 let sb=null, tab="talk", curThread=null, q="", syncing=false, chan=null, annOpen=false, menuFor=null, lpAt=0, ver=0, memVer=0, maxH=0, kbWas=false, skipPop=0;
 const stage={main:null,thread:null}, reply={main:null,thread:null}, mentions={main:new Set(),thread:new Set()}, noteStage=[], noteReply={};   // noteStage＝ノートに付ける写真（4枚まで・12/16）／noteReply＝ノートのコメントの返信先（ノートID→{id,name}・12/16）
 const stick={main:true,thread:true}, pos={main:0,thread:0}, unreadFrom={main:null,thread:null}, seen={main:0,thread:0}, entered={main:false,thread:null}, mnAuto={main:false,thread:false}, dirty=new Set(), comp={main:false,thread:false}, touching={main:false,thread:false}, wheelAt={main:0,thread:0}, hstk=[];
@@ -991,7 +991,8 @@ function ranking(){
     if(m.kind==="poll"&&isStaffR(roleOf(m.by))) new Set(m.votes.map(v=>v.m)).forEach(id=>{ g(id).vt++ }) });
   S.notes.forEach(n=>{ if(isStaffR(roleOf(n.by))) new Set(n.reacts).forEach(id=>{ g(id).nt++ }) });
   S.live.forEach(l=>{ g(l.m).live++ });
-  const pt=id=>{ const x=g(id), o={intro:x.intro?Math.round(P.intro*x.intro):0,sub:x.sub.size*P.sub,com:(x.com+x.hello.size)*P.com,hello:x.hello.size,nt:x.nt*P.note,vt:x.vt*P.vote,live:x.live*P.live}; o.total=o.intro+o.sub+o.com+o.nt+o.vt+o.live; return o };
+  const mi=new Map(); S.pen.forEach(p=>mi.set(p.m,(mi.get(p.m)||0)+(+p.pt||0)));   // 減点（管理者・共同管理者が投稿ごとに付ける）。0より下にはしない
+  const pt=id=>{ const x=g(id), o={intro:x.intro?Math.round(P.intro*x.intro):0,sub:x.sub.size*P.sub,com:(x.com+x.hello.size)*P.com,hello:x.hello.size,nt:x.nt*P.note,vt:x.vt*P.vote,live:x.live*P.live,minus:mi.get(id)||0}; o.total=Math.max(0,o.intro+o.sub+o.com+o.nt+o.vt+o.live-o.minus); return o };
   _rk=active().filter(m=>!isStaffR(m.role)).map(m=>({id:m.id,n:m.name,p:pt(m.id)})).sort((a,b)=>b.p.total-a.p.total); _rkV=ver; return _rk;
 }
 
@@ -1168,7 +1169,8 @@ function openMenu(m,anchor){
   if(m.body&&m.kind!=="stamp") items+=it("copy",IC.copy,"コピー");
   if(canWrite()&&isStaffR(r)&&!mine&&/^[^\n]*自己紹介/.test(m.body||"")&&/\n・/.test(m.body||"")) items+=it("use-tpl",IC.pen,"この形で書く");
   if(mine) items+=it("undo",IC.undo,"送信取消");
-  if(meManage()){ items+=it("pin",IC.mega,m.pinned?"アナウンス解除":"アナウンス"); if(!mine) items+=it("del",IC.trash,"削除") }
+  if(meManage()){ items+=it("pin",IC.mega,m.pinned?"アナウンス解除":"アナウンス"); if(!mine) items+=it("del",IC.trash,"削除");
+    if(m.by&&!isStaffR(r)){ const pn=S.pen.some(p=>p.msg===m.id); items+=it("pen",pn?IC.undo:IC.x,pn?"減点を取り消す":"減点する（−5点）") } }
   if(!top&&!items) return;
   closeMenu(); const mn=$("menu"), box=$("menu-box"); box.innerHTML=top+(items?'<div class="menu-it">'+items+'</div>':''); mn.hidden=false;
   const br=anchor.getBoundingClientRect(), w=box.offsetWidth, h=box.offsetHeight, vw=window.innerWidth, vh=window.visualViewport?window.visualViewport.height:window.innerHeight;
@@ -1216,9 +1218,9 @@ async function sync(wait){
   try{
     const since=S.since?new Date(Date.parse(S.since)-5000).toISOString():null;
     const d=await rpc("ct_sync",{p_token:S.token,p_since:since});
-    let ch=!S.me||S.me.role!==d.me.role||JSON.stringify(S.room)!==JSON.stringify(d.room)||JSON.stringify(S.live)!==JSON.stringify(d.live);
+    let ch=!S.me||S.me.role!==d.me.role||JSON.stringify(S.room)!==JSON.stringify(d.room)||JSON.stringify(S.live)!==JSON.stringify(d.live)||JSON.stringify(S.pen)!==JSON.stringify(d.pen||[]);
     if(!S.me||S.me.role!==d.me.role||S.me.name!==d.me.name) memVer++;
-    S.me=d.me; S.room=d.room; S.live=d.live||[];
+    S.me=d.me; S.room=d.room; S.live=d.live||[]; S.pen=d.pen||[];
     (d.members||[]).forEach(m=>{const o=S.members.get(m.id); if(!o||JSON.stringify(o)!==JSON.stringify(m)){S.members.set(m.id,m);ch=true;memVer++}});
     (d.threads||[]).forEach(t=>{ if(!S.threads.some(x=>x.id===t.id)){S.threads.push(t);ch=true} });
     (d.notes||[]).forEach(n=>{ if(n.deleted){ if(S.notes.delete(n.id)) ch=true; return } const o=S.notes.get(n.id); if(!o||JSON.stringify(o)!==JSON.stringify(n)){S.notes.set(n.id,n);ch=true}});
@@ -1390,6 +1392,7 @@ document.addEventListener("click",async e=>{
   if(a==="undo"){ await act("ct_undo",{p_msg:m.id}); return }
   if(a==="pin"){ await act("ct_pin",{p_msg:m.id,p_on:!m.pinned},m.pinned?"アナウンスをはずしました":"アナウンスにしました"); return }
   if(a==="del"){ await act("ct_delete",{p_msg:m.id},"削除しました"); return }
+  if(a==="pen"){ const on=!S.pen.some(p=>p.msg===m.id); await act("ct_penalty",{p_msg:m.id,p_on:on},on?"5点減点しました":"減点を取り消しました"); return }
   if(a==="vote"){ await act("ct_vote",{p_msg:m.id,p_opt:+idv[1]}); return }
 });
 
