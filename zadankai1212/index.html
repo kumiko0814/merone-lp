@@ -133,7 +133,16 @@ footer{text-align:center; font-size:11.5px; color:var(--muted); padding:26px 16p
 .tk1 span{background:var(--navy2); color:#fff; border-radius:999px; padding:0 12px; font-size:11.5px; letter-spacing:.04em;}
 .tk2{font-size:15.5px; font-weight:800; color:var(--navy2); line-height:1.7; margin-top:2px;}
 .tk2 b{color:var(--pink2); font-size:18px;}
+/* 見終わった方へ（動画の最後・90%で出る） */
+.done{display:none; margin-top:18px; background:#fff; border:2px solid var(--pink,#cf8f9c); border-radius:18px; padding:18px 18px 16px; text-align:center; box-shadow:0 10px 26px rgba(176,111,125,.14);}
+.done.show{display:block;}
+.done .dchip{display:inline-block; background:var(--pinkbg,#fbeef1); color:var(--pink2,#b06f7d); border-radius:999px; padding:3px 14px; font-size:12px; font-weight:800; letter-spacing:.04em;}
+.done .dlead{font-size:14.5px; font-weight:800; color:var(--navy2,#1d3149); line-height:1.8; margin-top:10px;}
+.done .dlead small{display:block; font-size:12px; font-weight:600; color:var(--muted,#7f8c9a); margin-top:4px;}
+.done .dbtn{display:block; margin:14px auto 0; max-width:360px; background:linear-gradient(135deg,#b06f7d,#cf8f9c); color:#fff; border-radius:999px; padding:14px 16px; font-size:16px; font-weight:800; text-decoration:none; box-shadow:0 10px 24px rgba(176,111,125,.28);}
+.done .dsub{display:inline-block; margin-top:12px; font-size:13px; font-weight:700; color:var(--navy,#26405f); text-decoration:underline;}
 </style>
+
 </head>
 <body>
 <header class="site"><div class="lg">BUCKET LIST × Re:che</div></header>
@@ -160,6 +169,12 @@ footer{text-align:center; font-size:11.5px; color:var(--muted); padding:26px 16p
     <p class="seclead">約1時間8分。お時間がない方は、下の3か所からどうぞ</p>
     <div class="vd" id="vbox"></div>
     <p class="vnote" id="vnote">音が出ます。イヤホンがあると聞き取りやすいです。</p>
+    <div class="done" id="done">
+      <div class="dchip">最後までご覧いただき、ありがとうございます</div>
+      <p class="dlead">見終わったことを、ひとことLINEで教えてください☺️<small>ボタンを押すとLINEが開き、文字が入っています。そのまま送るだけです（5秒）</small></p>
+      <a class="dbtn" href="https://line.me/R/oaMessage/%40puz1675a/?%E8%A6%8B%E7%B5%82%E3%82%8F%E3%82%8A%E3%81%BE%E3%81%97%E3%81%9F%E2%9C%85">「見終わりました✅」を送る</a>
+      <a class="dsub" href="#next">入会・個別カウンセリングのご案内へ</a>
+    </div>
     <div class="picks" id="picks">
       <h3>まず見てほしい3か所</h3>
       <p>時間を押すと、その場面から再生されます</p>
@@ -237,6 +252,42 @@ var END=new Date("2026-12-22T23:59:00+09:00").getTime();
 var END_LABEL="再放送は 12月22日（火）23:59 まで";
 document.getElementById("endLabel").textContent=END_LABEL;
 
+/* ▼視聴の記録（見ている人は何もしない）：プロラインの転送リンクが付ける ?uid= の人だけ、節目ごとにボットへ送る */
+var RR=(function(){
+  var API="https://merone-ai-boss-bot-production.up.railway.app/rerun/api/watch", PAGE="zadankai1212", ACCT="bucket", UKEY="rr_uid_"+PAGE, DKEY="rr_done_"+PAGE;
+  var qq=new URLSearchParams(location.search), uid=(qq.get("uid")||"").trim();
+  if(/^[A-Za-z0-9]{4,12}$/.test(uid)){ try{ localStorage.setItem(UKEY,uid); }catch(e){} } else { try{ uid=localStorage.getItem(UKEY)||""; }catch(e){ uid=""; } }
+  if(!/^[A-Za-z0-9]{4,12}$/.test(uid)) uid="";
+  var sent={}, maxPos=0, played=0, dur=0, lastHeart=0, doneShown=false;
+  function send(ev){
+    if(!uid) return;
+    var body=JSON.stringify({p:PAGE,a:ACCT,u:uid,e:ev,pos:Math.round(maxPos),dur:Math.round(dur),played:Math.round(played)});
+    try{
+      if(ev==="pos" && navigator.sendBeacon){ navigator.sendBeacon(API, new Blob([body],{type:"text/plain"})); return; }
+      fetch(API,{method:"POST",mode:"cors",keepalive:true,headers:{"Content-Type":"text/plain"},body:body}).catch(function(){});
+    }catch(e){}
+  }
+  function wasDone(){ try{ return localStorage.getItem(DKEY)==="1"; }catch(e){ return false; } }
+  function markDone(){ try{ localStorage.setItem(DKEY,"1"); }catch(e){} }
+  document.addEventListener("visibilitychange",function(){ if(document.hidden && maxPos>0) send("pos"); });
+  window.addEventListener("pagehide",function(){ if(maxPos>0) send("pos"); });
+  return {
+    uid:function(){ return uid; },
+    open:function(d){ if(d>0) dur=d; if(!sent.open){ sent.open=1; lastHeart=Date.now(); send("open"); } },
+    tick:function(pos,isPlaying,d){
+      if(d>0) dur=d; if(isPlaying) played+=1; if(pos>maxPos) maxPos=pos;
+      var pct=dur>0?maxPos/dur*100:0;
+      [[25,"q25"],[50,"q50"],[75,"q75"],[90,"q90"]].forEach(function(m){ if(pct>=m[0] && !sent[m[1]]){ sent[m[1]]=1; send(m[1]); } });
+      var n=Date.now(); if(sent.open && n-lastHeart>300000){ lastHeart=n; send("pos"); }
+      return pct;
+    },
+    end:function(){ if(!sent.end){ sent.end=1; send("end"); } },
+    done:function(){ if(doneShown) return; doneShown=true; markDone(); var d=document.getElementById("done"); if(d) d.classList.add("show"); },
+    wasDone:wasDone
+  };
+})();
+
+
 /* 迷いごと別のまとめ：[見出し, 再生開始の時間, [要点…]] */
 var DIGEST=[
   ["始めて1か月半で、どのくらいの成果が出た？","7:16",[
@@ -311,12 +362,33 @@ var PARTS=[
 (function(){
   function sec(t){ var p=t.split(":").map(Number); var s=p.length===3 ? p[0]*3600+p[1]*60+p[2] : p[0]*60+p[1]; return Math.max(0, s-OFFSET); }
   var vbox=document.getElementById("vbox"), live=true;
+  /* 動画は YouTube の IFrame API で出す（どこまで見たかを読むため）。操作ボタンは YouTube のまま */
+  var player=null, pready=false, pendingStart=0, apiAsked=false;
+  function create(){
+    if(player || !document.getElementById("yt")) return;
+    player=new YT.Player("yt",{videoId:VIDEO, width:"100%", height:"100%",
+      playerVars:{rel:0, playsinline:1, start:pendingStart||0, autoplay:pendingStart?1:0},
+      events:{
+        onReady:function(){ pready=true; try{ RR.open(player.getDuration()); }catch(e){} },
+        onStateChange:function(ev){ if(ev.data===0){ try{ RR.end(); }catch(e){} RR.done(); } }
+      }});
+  }
   function mount(start){
     if(!live) return;
     if(!VIDEO){ vbox.innerHTML='<div class="soon">動画はただいま準備中です。<br>もうしばらくお待ちください。</div>'; return; }
-    vbox.innerHTML='<iframe src="https://www.youtube.com/embed/'+VIDEO+'?rel=0'+(start?('&start='+start+'&autoplay=1'):'')+'" title="12/12 座談会の動画" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+    if(player && pready){ try{ if(start!=null){ player.seekTo(start,true); player.playVideo(); } }catch(e){} return; }
+    pendingStart=start||0;
+    if(!document.getElementById("yt")){ vbox.innerHTML='<div id="yt"></div>'; }
+    if(window.YT && YT.Player){ create(); }
+    else if(!apiAsked){ apiAsked=true; window.onYouTubeIframeAPIReady=create; var tag=document.createElement("script"); tag.src="https://www.youtube.com/iframe_api"; document.head.appendChild(tag); }
   }
   function go(t){ mount(sec(t)); vbox.scrollIntoView({behavior:"smooth",block:"center"}); }
+  /* 1秒ごとに、どこまで見たかを記録に送る（節目だけ）。90%か最後まで行ったら「見終わった方へ」を出す */
+  setInterval(function(){
+    if(!player || !pready || !live) return;
+    try{ var st=player.getPlayerState(), pos=player.getCurrentTime()||0, d=player.getDuration()||0; var pct=RR.tick(pos, st===1, d); if(pct>=90) RR.done(); }catch(e){}
+  },1000);
+  if(RR.wasDone()){ RR.done(); }
   function tbtn(cls,t,label,sub){
     var b=document.createElement("button"); b.type="button"; if(cls) b.className=cls;
     var s=document.createElement("span"); s.className="t"; s.textContent=t; b.appendChild(s);
@@ -356,7 +428,7 @@ var PARTS=[
     if(left<=0){
       cd.textContent="再放送の公開は終了しました"; live=false;
       vbox.style.display="none"; vbox.innerHTML=""; cw.style.display="none";
-      ["vnote","chint","picks"].forEach(function(i){ document.getElementById(i).style.display="none"; });
+      ["vnote","chint","picks","done"].forEach(function(i){ document.getElementById(i).style.display="none"; });
       document.querySelectorAll(".js-jump").forEach(function(e){ e.style.display="none"; });
       document.getElementById("exp").style.display="block"; return;
     }
@@ -366,5 +438,6 @@ var PARTS=[
   if(live) mount(0);
 })();
 </script>
+
 </body>
 </html>

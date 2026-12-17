@@ -49,6 +49,41 @@ var DIGEST=[
     "家の不要品やヤフオクの出品も相談できますか／さいごに"]]
 ];
 
+/* ▼視聴の記録（見ている人は何もしない）：プロラインの転送リンクが付ける ?uid= の人だけ、節目ごとにボットへ送る */
+var RR=(function(){
+  var API="https://merone-ai-boss-bot-production.up.railway.app/rerun/api/watch", PAGE="bucket-1121-rerun", ACCT="bucket", UKEY="rr_uid_"+PAGE, DKEY="rr_done_"+PAGE;
+  var qq=new URLSearchParams(location.search), uid=(qq.get("uid")||"").trim();
+  if(/^[A-Za-z0-9]{4,12}$/.test(uid)){ try{ localStorage.setItem(UKEY,uid); }catch(e){} } else { try{ uid=localStorage.getItem(UKEY)||""; }catch(e){ uid=""; } }
+  if(!/^[A-Za-z0-9]{4,12}$/.test(uid)) uid="";
+  var sent={}, maxPos=0, played=0, dur=0, lastHeart=0, doneShown=false;
+  function send(ev){
+    if(!uid) return;
+    var body=JSON.stringify({p:PAGE,a:ACCT,u:uid,e:ev,pos:Math.round(maxPos),dur:Math.round(dur),played:Math.round(played)});
+    try{
+      if(ev==="pos" && navigator.sendBeacon){ navigator.sendBeacon(API, new Blob([body],{type:"text/plain"})); return; }
+      fetch(API,{method:"POST",mode:"cors",keepalive:true,headers:{"Content-Type":"text/plain"},body:body}).catch(function(){});
+    }catch(e){}
+  }
+  function wasDone(){ try{ return localStorage.getItem(DKEY)==="1"; }catch(e){ return false; } }
+  function markDone(){ try{ localStorage.setItem(DKEY,"1"); }catch(e){} }
+  document.addEventListener("visibilitychange",function(){ if(document.hidden && maxPos>0) send("pos"); });
+  window.addEventListener("pagehide",function(){ if(maxPos>0) send("pos"); });
+  return {
+    uid:function(){ return uid; },
+    open:function(d){ if(d>0) dur=d; if(!sent.open){ sent.open=1; lastHeart=Date.now(); send("open"); } },
+    tick:function(pos,isPlaying,d){
+      if(d>0) dur=d; if(isPlaying) played+=1; if(pos>maxPos) maxPos=pos;
+      var pct=dur>0?maxPos/dur*100:0;
+      [[25,"q25"],[50,"q50"],[75,"q75"],[90,"q90"]].forEach(function(m){ if(pct>=m[0] && !sent[m[1]]){ sent[m[1]]=1; send(m[1]); } });
+      var n=Date.now(); if(sent.open && n-lastHeart>300000){ lastHeart=n; send("pos"); }
+      return pct;
+    },
+    end:function(){ if(!sent.end){ sent.end=1; send("end"); } },
+    done:function(){ if(doneShown) return; doneShown=true; markDone(); var d=document.getElementById("done"); if(d) d.classList.add("show"); },
+    wasDone:wasDone
+  };
+})();
+
 (function(){
   var q=new URLSearchParams(location.search);
   var NOW0=q.get("now")?new Date(q.get("now").length<=16?q.get("now")+":00+09:00":q.get("now")).getTime():null, T0=Date.now();
@@ -98,6 +133,7 @@ var DIGEST=[
   function elapsed(){ return (now()-ses.t)/1000; }
 
   function finish(){
+    if(entered){ try{ RR.end(); }catch(x){} try{ RR.done(); }catch(x){} }
     ended=true; bar.style.display="none"; gate.style.display="none"; document.getElementById("cover").style.display="none";
     document.getElementById("vbox").style.display="none"; document.getElementById("exp").style.display="block";
     cd.textContent="この回は終了しました";
@@ -148,6 +184,7 @@ var DIGEST=[
         btn.disabled=!ready;
       }
       el.textContent=hms(e)+" / "+hms(T);
+      if(entered){ try{ var st0=(player&&ready)?player.getPlayerState():-1; var pc=RR.tick(e, st0===1, T); if(pc>=90) RR.done(); }catch(x){} }
       if(entered && player && ready && at){
         try{
           if(at.i!==cur){ load(at.i,at.pos); }
@@ -173,7 +210,7 @@ var DIGEST=[
     }
     if(elapsed()<0) return;
     var at=locate(elapsed()); if(!at) return;
-    entered=true; gate.style.display="none"; bar.style.display="flex"; document.getElementById("vbox").classList.remove("gated");
+    entered=true; try{ RR.open(total()); }catch(x){} gate.style.display="none"; bar.style.display="flex"; document.getElementById("vbox").classList.remove("gated");
     pt.textContent=PARTS[at.i].name;
     if(at.i!==cur){ load(at.i,at.pos); } else { try{ player.unMute(); player.seekTo(at.pos,true); player.playVideo(); }catch(x){} }
   }
@@ -200,5 +237,6 @@ var DIGEST=[
     var ul=document.createElement("ul"); d[2].forEach(function(x){ var li=document.createElement("li"); li.textContent=x; ul.appendChild(li); }); c.appendChild(ul);
     dg.appendChild(c);
   });
+  try{ if(RR.wasDone()) RR.done(); }catch(x){}
   tick();
 })();
