@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js https://static.line-scdn.net/liff/edge/ https://www.youtube.com/iframe_api https://www.youtube.com/s/ 'sha256-nYGaxcp7YVCBX2GJNJndZfH6Ur3ZaDJtsnv+qVKLe1A='; style-src 'unsafe-inline'; img-src https://inrvprlyobghviklulcv.supabase.co blob: data:; media-src https://inrvprlyobghviklulcv.supabase.co blob:; connect-src https://inrvprlyobghviklulcv.supabase.co wss://inrvprlyobghviklulcv.supabase.co https://api.line.me https://liffsdk.line-scdn.net https://uts-front.line-apps.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js https://static.line-scdn.net/liff/edge/ https://www.youtube.com/iframe_api https://www.youtube.com/s/ 'sha256-LM90bY2KFdvuYEhr0A5yiyAFUl+RDU3LFntntGWFKYQ='; style-src 'unsafe-inline'; img-src https://inrvprlyobghviklulcv.supabase.co blob: data:; media-src https://inrvprlyobghviklulcv.supabase.co blob:; connect-src https://inrvprlyobghviklulcv.supabase.co wss://inrvprlyobghviklulcv.supabase.co https://api.line.me https://liffsdk.line-scdn.net https://uts-front.line-apps.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
 <title>チャレンジ トークルーム</title><style>
 html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 /* レイアウト：スマホ1列（最大460px）。Meroneのトンマナ＝ブルー×パープル×ピンクのレインボーグラデ、白い面、ネイビーの見出し、游ゴシック。明るい1テーマで固定 */
@@ -393,6 +393,7 @@ th,td{border-bottom:1px solid var(--line);padding:5px 7px;text-align:right;white
     <div id="livebox" hidden></div>
     <div class="scroll" id="sc-main"><div class="feed" id="feed-main"></div></div>
     <div class="newwrap"><button type="button" class="newbtn" id="new-main" data-act="to-bottom" data-v="main" hidden></button></div>
+    <div class="foldnote" id="foldnote" hidden>ライブ中の書き込みは、終わったあと「ノート」にまとまります📝</div>
     <div id="comp-main"></div>
   </section>
   <section class="pane" id="p-threads" hidden>
@@ -404,7 +405,15 @@ th,td{border-bottom:1px solid var(--line);padding:5px 7px;text-align:right;white
       <div id="comp-thread"></div>
     </div>
   </section>
-  <section class="pane" id="p-notes" hidden><div class="scroll pad" id="notes"></div></section>
+  <section class="pane" id="p-notes" hidden>
+    <div class="seg" id="seg" role="tablist" aria-label="ノートとアルバム"><button type="button" role="tab" data-act="seg" data-v="notes" aria-selected="true">ノート</button><button type="button" role="tab" data-act="seg" data-v="albums" aria-selected="false">アルバム</button></div>
+    <div class="scroll pad" id="notes"></div>
+    <div class="scroll pad" id="albums" hidden></div>
+    <div class="pane" id="album-view" hidden>
+      <div class="th-hd"><button type="button" class="ic" data-act="album-back" aria-label="アルバム一覧にもどる"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><h2 id="album-title"></h2><p class="note" id="album-sub"></p></div></div>
+      <div class="scroll pad" id="album-body"></div>
+    </div>
+  </section>
   <section class="pane" id="p-rank" hidden><div class="scroll pad" id="rank"></div></section>
   <section class="pane" id="p-members" hidden><div class="scroll pad">
     <p class="note" id="me-line"></p>
@@ -797,8 +806,8 @@ const introLen=m=>{ let b=m.body||""; TPL_INTRO.forEach(l=>{ b=b.split(l).join("
 const INTRO_TIERS=[[160,2],[90,1.5],[40,1],[0,0.5]];   // 文字数 → 自己紹介の点の倍率（160字〜 2倍・90字〜 1.5倍・40字〜 1倍・それ未満は半分）
 const introMul=m=>INTRO_TIERS.find(t=>introLen(m)>=t[0])[1];
 const introPts=P=>Math.round(P.intro*INTRO_TIERS[INTRO_TIERS.length-1][1])+"〜"+Math.round(P.intro*INTRO_TIERS[0][1]);
-const ERR={"ct:auth":"入室の情報が見つかりません。チャレンジ用LINEのメニューから開き直してください。","ct:left":"退会されたため、このルームには入れません。","ct:closed":"このルームは閉じました。","ct:key":"入室用のリンクが正しくありません。チャレンジ用LINEのメニューから開き直してください。","ct:uid":"LINEから開いたことを確認できませんでした。チャレンジ用LINEのメニューから開き直してください。","ct:name":"LINE名を読み取れませんでした。チャレンジ用LINEのメニューから開き直してください。","ct:room":"ルームが見つかりません。","ct:full":"満員のため入室できません。","ct:perm":"この操作はできません。","ct:empty":"内容を入れてください。","ct:lastadmin":"管理者は1人以上必要です。","ct:poll":"投票の内容を確かめてください。","ct:media":"このファイルは送れません。","ct:slow":"少し時間をおいてから、もう一度お試しください。","ct:busy":"いま入室が集中しています。1分ほどおいて、開き直してください。","ct:emoji":"このスタンプは使えません。","ct:staffkey":"運営の方は、専用のリンクから入り直してください。","ct:line":"LINEでの本人確認ができませんでした。チャレンジ用LINEのメニューから開き直してください。","ct:lineoff":"LINEログインの準備ができていません。運営にお知らせください。","ct:uselogin":"このルームはLINEログインで入室します。チャレンジ用LINEのメニューから開き直してください。","ct:notifyurl":"LINE通知の送り先は、プロラインのフォームのURLを入れてください。","ct:settings":"設定の内容を確かめてください。","ct:thread":"もとのメッセージが取り消されたため、送れませんでした。","ct:liveword":"合言葉は「順位」の画面に入れてくださいね☺️ トークに送った合言葉は、自動で消えます"};
-const S={token:null,me:null,room:null,members:new Map(),threads:[],notes:new Map(),msgs:new Map(),live:[],pen:[],notify:[],bugs:[],words:[],since:null};
+const ERR={"ct:auth":"入室の情報が見つかりません。チャレンジ用LINEのメニューから開き直してください。","ct:left":"退会されたため、このルームには入れません。","ct:closed":"このルームは閉じました。","ct:key":"入室用のリンクが正しくありません。チャレンジ用LINEのメニューから開き直してください。","ct:uid":"LINEから開いたことを確認できませんでした。チャレンジ用LINEのメニューから開き直してください。","ct:name":"LINE名を読み取れませんでした。チャレンジ用LINEのメニューから開き直してください。","ct:room":"ルームが見つかりません。","ct:full":"満員のため入室できません。","ct:perm":"この操作はできません。","ct:empty":"内容を入れてください。","ct:lastadmin":"管理者は1人以上必要です。","ct:poll":"投票の内容を確かめてください。","ct:media":"このファイルは送れません。","ct:slow":"少し時間をおいてから、もう一度お試しください。","ct:busy":"いま入室が集中しています。1分ほどおいて、開き直してください。","ct:emoji":"このスタンプは使えません。","ct:staffkey":"運営の方は、専用のリンクから入り直してください。","ct:line":"LINEでの本人確認ができませんでした。チャレンジ用LINEのメニューから開き直してください。","ct:lineoff":"LINEログインの準備ができていません。運営にお知らせください。","ct:uselogin":"このルームはLINEログインで入室します。チャレンジ用LINEのメニューから開き直してください。","ct:notifyurl":"LINE通知の送り先は、プロラインのフォームのURLを入れてください。","ct:settings":"設定の内容を確かめてください。","ct:thread":"もとのメッセージが取り消されたため、送れませんでした。","ct:liveword":"合言葉は「順位」の画面に入れてくださいね☺️ トークに送った合言葉は、自動で消えます","ct:albumfull":"アルバムの上限に達しました（部屋に100個・1つのアルバムに300枚まで）。","ct:album":"このアルバムは消されました。"};
+const S={token:null,me:null,room:null,members:new Map(),threads:[],notes:new Map(),msgs:new Map(),albums:new Map(),live:[],pen:[],notify:[],bugs:[],words:[],since:null};
 let sb=null, tab="talk", curThread=null, q="", syncing=false, chan=null, annOpen=false, menuFor=null, lpAt=0, ver=0, memVer=0, maxH=0, kbWas=false, skipPop=0;
 const stage={main:null,thread:null}, reply={main:null,thread:null}, mentions={main:new Set(),thread:new Set()}, noteStage=[], noteReply={}, noteOpen=new Set();   // noteOpen＝コメントを開いているノート（v15b・12/17 くみこ「コメントがバーッと下に流れてノートが見にくい」→「コメントを見る」で開く）／noteStage＝ノートに付ける写真（4枚まで・12/16）／noteReply＝ノートのコメントの返信先（ノートID→{id,name}・12/16）
 const stick={main:true,thread:true}, pos={main:0,thread:0}, unreadFrom={main:null,thread:null}, seen={main:0,thread:0}, entered={main:false,thread:null}, mnAuto={main:false,thread:false}, dirty=new Set(), comp={main:false,thread:false}, touching={main:false,thread:false}, wheelAt={main:0,thread:0}, hstk=[];
@@ -891,11 +900,14 @@ function feedItems(k){
   const ch=chOf(k), out=[], cw=canWrite(); let prev=null, day="";
   if(k==="thread"&&!q){ const rid=rootId(); if(rid!=null){ const rm=S.msgs.get(rid), ok=rm&&alive(rm); let n=0; S.msgs.forEach(m=>{ if(m.ch===ch&&alive(m)) n++ }); if(ok){ day=dayKey(rm.at); out.push(["d"+day,'<div class="day" data-key="d'+day+'"><span>'+esc(dayLabel(rm.at))+'</span></div>']) }
     out.push(["root",ok?msgHTML0(rm,false,0,true):'<div class="sys" data-key="root">もとのメッセージは取り消されました</div>']); out.push(["rootsep",'<div class="sys" data-key="rootsep">'+(n?"返信 "+n+"件":"まだ返信がありません")+'</div>']) } }
+  let pendUnread=false;   // v16：未読の区切りの先頭がノートにまとまって消えたら、次に見えるメッセージの前に出す
   allMsgs().forEach(m=>{
     if(m.ch!==ch) return;
+    const isU=!q&&unreadFrom[k]===m.id;
+    if(m.folded){ if(isU) pendUnread=true; return }   // v16：ライブ中の書き込みは、終わったあとノートにまとまってトークから消える
     if(q&&!(m.kind!=="sys"&&alive(m)&&((m.body||"")+nameOf(m.by)).includes(q))) return;
     const dk=dayKey(m.at); if(dk!==day){ day=dk; out.push(["d"+dk,'<div class="day" data-key="d'+dk+'"><span>'+esc(dayLabel(m.at))+'</span></div>']); prev=null }
-    if(!q&&unreadFrom[k]===m.id){ out.push(["unread",'<div class="unread" data-key="unread">ここから未読メッセージ</div>']); prev=null }
+    if(isU||pendUnread){ pendUnread=false; out.push(["unread",'<div class="unread" data-key="unread">ここから未読メッセージ</div>']); prev=null }
     const flat=m.kind==="sys"||m.deleted||m.undone;
     out.push(["m"+m.id,msgHTML(m,!flat&&!!prev&&prev.by===m.by&&Date.parse(m.at)-Date.parse(prev.at)<180000,cw)]); prev=flat?null:m;
   });
@@ -924,7 +936,7 @@ function renderFeed(k){
 }
 function chMax(k){ const ch=chOf(k); let mx=0; S.msgs.forEach(m=>{ if(m.ch===ch&&m.id>mx) mx=m.id }); return mx }
 function markSeen(k){ if(k==="thread"&&!curThread) return; const mx=chMax(k); if(mx>seen[k]){ seen[k]=mx; LS.set("ct_read_"+ROOM+"_"+chOf(k),String(mx)) } updateNew(k) }
-function updateNew(k){ const b=$("new-"+k), ch=chOf(k); if(stick[k]){ b.hidden=true; return } let n=0; S.msgs.forEach(m=>{ if(m.ch===ch&&m.id>seen[k]&&m.by!==S.me.id&&alive(m)) n++ });
+function updateNew(k){ const b=$("new-"+k), ch=chOf(k); if(stick[k]){ b.hidden=true; return } let n=0; S.msgs.forEach(m=>{ if(m.ch===ch&&m.id>seen[k]&&m.by!==S.me.id&&alive(m)&&!m.folded) n++ });
   b.innerHTML=IC.down+(n?'<span>新着メッセージ '+n+'件</span>':''); b.setAttribute("aria-label",n?"新着メッセージへ":"いちばん下へ"); b.hidden=false }
 const userBusy=k=>touching[k]||Date.now()-wheelAt[k]<300;
 function auto(k){ const sc=$("sc-"+k); if(stick[k]&&sc.offsetParent!==null&&!userBusy(k)) sc.scrollTop=sc.scrollHeight }
@@ -933,7 +945,7 @@ function onScroll(k){ if(lp){ clearTimeout(lp.t); lp=null } const sc=$("sc-"+k),
 // トーク（またはスレッド）を開いたとき：前に読んだ所の続きから。未読がなければ一番下
 function enterChannel(k){
   if(k==="thread"&&entered.thread!==curThread){ clearReply("thread"); clearStage("thread"); mentions.thread.clear() }
-  const ch=chOf(k), last=+(LS.get("ct_read_"+ROOM+"_"+ch)||0), f=last?allMsgs().find(m=>m.ch===ch&&m.id>last&&m.by!==S.me.id&&alive(m)):null;
+  const ch=chOf(k), last=+(LS.get("ct_read_"+ROOM+"_"+ch)||0), f=last?allMsgs().find(m=>m.ch===ch&&m.id>last&&m.by!==S.me.id&&alive(m)&&!m.folded):null;
   unreadFrom[k]=f?f.id:null; seen[k]=last; entered[k]=k==="main"?true:curThread; stick[k]=!f; $("feed-"+k)._h=null; renderFeed(k);
   const sc=$("sc-"+k), d=f?$("feed-"+k).querySelector(".unread"):null;
   if(d){ sc.scrollTop=Math.max(0,d.offsetTop-8); stick[k]=sc.scrollHeight-sc.scrollTop-sc.clientHeight<60; if(stick[k]) markSeen(k); else updateNew(k) } else toBottom(k);
@@ -973,7 +985,7 @@ let _in=null, _inV=-1;
 function introIds(){
   if(_inV===ver) return _in;
   const first=new Map(), s=new Set();
-  allMsgs().forEach(m=>{ if(!alive(m)||m.ch!=="main"||m.kind!=="text"||isStaffR(roleOf(m.by))) return;
+  allMsgs().forEach(m=>{ if(!alive(m)||m.live_key||m.ch!=="main"||m.kind!=="text"||isStaffR(roleOf(m.by))) return;   // v16：ライブ中の書き込みは数えない（DB の ct__rank と同じ）
     if(!m.reply_to&&!first.has(m.by)) first.set(m.by,m.id);
     if(m.intro||first.get(m.by)===m.id||INTRO_RE.test(m.body||"")) s.add(m.id) });
   _in=s; _inV=ver; return s;
@@ -987,7 +999,7 @@ function ranking(){
   // 他の方の自己紹介へのご挨拶（その自己紹介から始めたスレッドの書き込み・引用の返信）も「仲間へのコメント」。同じ人へは何度書いても1回（12/16 くみこ「ご挨拶をしに行くほどポイントが高く」）
   const introBy=new Map(); allMsgs().forEach(m=>{ if(alive(m)&&isIntro(m)) introBy.set(m.id,m.by) });
   const helloTh=new Map(); S.threads.forEach(t=>{ if(t.kind==="msg"&&t.root!=null&&introBy.has(Number(t.root))) helloTh.set(t.id,introBy.get(Number(t.root))) });
-  allMsgs().forEach(m=>{ if(!alive(m)) return; const x=g(m.by); if(isIntro(m)) x.intro=Math.max(x.intro,introMul(m));   // 何度か書いたら、いちばん丁寧なもので数える
+  allMsgs().forEach(m=>{ if(!alive(m)||m.live_key) return; const x=g(m.by); if(isIntro(m)) x.intro=Math.max(x.intro,introMul(m));   // 何度か書いたら、いちばん丁寧なもので数える。ライブ中の書き込み（live_key）は数えない（v16）
     if(task.has(m.ch)){ if(!m.reply_to) x.sub.add(m.ch); else if((S.msgs.get(m.reply_to)||{}).by!==m.by) x.com++ }
     const to=helloTh.get(m.ch)||(m.ch==="main"&&m.reply_to?introBy.get(m.reply_to):null); if(to&&to!==m.by) x.hello.add(to);
     if(m.kind==="poll"&&isStaffR(roleOf(m.by))) new Set(m.votes.map(v=>v.m)).forEach(id=>{ g(id).vt++ }) });
@@ -1000,11 +1012,12 @@ function ranking(){
 
 // ---------- ライブ会場（v13・12/17 くみこ「Zoomと連動して、チャット上で専用ページを見てもらいながら、Zoomや録画を見てもらう」）----------
 // 部屋の設定 settings.live.sessions = [{start:"YYYY-MM-DDTHH:MM"（日本時間）, len:分, mode:"live"|"rerun", title, yt, rec, zoom}]
+// 12/17 くみこ：録画を時間どおりに流すときも、参加者には「LIVE」と出す（帯の文字だけ。音を出すボタン・早送りできない作りは同じ）
 //   live  = Zoom を YouTube にライブ配信し、その動画（yt）をトークの画面の上に映す。yt は配信を始めてから貼ってもよい（同期のたびに全員の画面へ）
 //   rerun = 録画（yt）を開始時刻から時間どおりに流す（早送り・巻き戻しなし。途中から開いた人はその時点から）
 //   rec   = 終わったあとに見られる録画（空なら yt をそのまま）／zoom = 任意。開場〜終了のあいだ「Zoomで参加する」が出る
 // 開場は開始の30分前。終了は開始＋長さ。その15分後まで「終了」の表示。それ以外のときは次回の案内と録画の一覧だけ
-const LV={yt:null,vid:null,mode:null,ready:false,ended:false,err:false,sound:false,fold:false,recId:null,apiReq:false,cbs:[],timer:null,lastPlay:0,draft:null};
+const LV={yt:null,vid:null,mode:null,ready:false,ended:false,err:false,sound:false,fold:false,recId:null,apiReq:false,cbs:[],timer:null,lastPlay:0,draft:null,tap:false,stuckAt:0,played:false};   // tap＝音を出したあと再生が止まったままのとき、映像そのものを押してもらう（iPhone の保険・12/17）
 const LV_RE=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/, YT_RE=/^[A-Za-z0-9_-]{11}$/;
 const lvJST=s=>Date.parse(s+":00+09:00");
 function lvLabel(ms,withDate){ const d=new Date(ms+9*3600000), w="日月火水木金土"[d.getUTCDay()], t=String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0"); return withDate?(d.getUTCMonth()+1)+"/"+d.getUTCDate()+"（"+w+"）"+t:t }
@@ -1036,6 +1049,60 @@ function lvPick(){ const now=Date.now(); let cur=null,next=null; const recs=[]; 
 '.app.kb .lv-vid{aspect-ratio:auto;height:112px}.app.kb .lv-under{display:none}'+
 '.lv-ses{border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:6px}';
 document.head.appendChild(st) })();
+// v16・v17 の見た目（style.css は merge の制約で変えられないので、ライブ会場と同じく JS から入れる。色はライブの帯・拡大表示と同じ系統）
+(function(){ const st=document.createElement("style"); st.textContent=
+'.foldnote{flex:none;background:#4a2238;color:#f3d8e3;font-size:11.5px;text-align:center;padding:4px 10px;line-height:1.4}.foldnote[hidden]{display:none}'+
+'.seg{display:flex;gap:6px;padding:8px 12px 0;flex:none}.seg[hidden]{display:none}'+
+'.seg button{flex:1;font-size:12.5px;font-weight:700;border:1.5px solid var(--line);background:var(--card);color:var(--muted);border-radius:99px;padding:5px 0}'+
+'.seg button[aria-selected=true]{background:var(--rainbow-135);color:var(--navy);border-color:transparent}'+
+'.alb-new{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.alb-new .grow{width:100%;box-sizing:border-box}.alb-new .grow[hidden]{display:none}'+
+'.alb-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}'+
+'.alb{border:0;padding:0;background:var(--card);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-s);text-align:left;display:flex;flex-direction:column;min-width:0;font:inherit;color:inherit}'+
+'.alb-cov{aspect-ratio:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;background:var(--tint2);overflow:hidden}'+
+'.alb-cov.one{grid-template-columns:1fr;grid-template-rows:1fr}.alb-cov.two{grid-template-rows:1fr}'+
+'.alb-cov.none{display:grid;place-items:center;font-size:34px;color:var(--muted)}'+
+'.alb-cov img{width:100%;height:100%;object-fit:cover;display:block;min-height:0}'+
+'.alb-t{padding:8px 10px 9px;display:flex;flex-direction:column;gap:1px;min-width:0}'+
+'.alb-t b{color:var(--navy);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.alb-t .note{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'+
+'.alb-acts{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.alb-acts label{cursor:pointer}'+
+'.alb-ph{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.alb-ph .cell{position:relative;aspect-ratio:1;min-width:0}'+
+'.alb-ph img{width:100%;height:100%;object-fit:cover;display:block;border-radius:6px;background:var(--tint2);cursor:pointer}'+
+'.alb-x{position:absolute;top:4px;right:4px;width:24px;height:24px;border:0;border-radius:50%;background:rgba(15,15,25,.55);color:#fff;font-size:15px;line-height:1;padding:0;display:grid;place-items:center}.alb-x.on{background:#e4304f}';
+document.head.appendChild(st) })();
+
+// ---------- アルバム（v17・12/17 くみこ「参加者もアルバムが作れる機能を追加してほしい」）----------
+// ノートの画面の中の「ノート｜アルバム」の切り替え（クリスマスのページはタブの絵が決まっているので、タブは増やさない）
+// 本物のオープンチャットと同じ：だれでもアルバムを作れて、だれのアルバムにも写真を足せる。自分の写真は自分で消せる。管理者・共同管理者はどの写真・アルバムも消せる
+let seg="notes", curAlbum=null, albArmed=null, albBusy=false, alOpen=false; const albPh={};   // albPh＝開いたアルバムの写真（アルバムID→{up,list}）
+function segTo(v){ seg=v==="albums"?"albums":"notes"; if(seg!=="albums") curAlbum=null;
+  document.querySelectorAll("#seg button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===seg?"true":"false"));
+  const sg=$("seg"), nt=$("notes"), al=$("albums"), av=$("album-view"); if(!sg||!al||!av) return;   // 旧レイアウト（xmas 以外の部屋）には無い
+  sg.hidden=!!curAlbum; if(nt) nt.hidden=seg!=="notes"; al.hidden=seg!=="albums"||!!curAlbum; av.hidden=!curAlbum }
+const albums=()=>[...S.albums.values()].sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));
+function albCover(a){ const u=(Array.isArray(a.cover)?a.cover:[]).map(safeUrl).filter(Boolean).slice(0,4);
+  if(!u.length) return '<div class="alb-cov none" aria-hidden="true">📷</div>';
+  return '<div class="alb-cov'+(u.length===1?" one":u.length===2?" two":"")+'">'+u.map(x=>'<img src="'+x+'" alt="" loading="lazy">').join("")+'</div>' }
+function renderAlbums(){ if(!$("albums")) return;
+  const list=albums(), keep=$("al-title")?$("al-title").value:"";
+  setHTML($("albums"),(canWrite()?'<div class="alb-new"><button type="button" class="btn sub" data-act="album-new">＋ アルバムを作る</button><div class="grow" id="al-form"'+(alOpen?'':' hidden')+'><input type="text" id="al-title" maxlength="40" placeholder="アルバム名" aria-label="アルバム名"><button type="button" class="btn sub" data-act="album-make">作る</button></div></div>':'')+
+    (list.length?'<div class="alb-grid">'+list.map(a=>'<button type="button" class="alb" data-act="album-open" data-v="'+esc(a.id)+'">'+albCover(a)+'<div class="alb-t"><b>'+esc(a.title)+'</b><span class="note">'+(+a.count||0)+'枚　'+esc(nameOf(a.by))+'</span></div></button>').join("")+'</div>':'<div class="box"><p class="note">まだアルバムがありません。'+(canWrite()?'「アルバムを作る」から、だれでも作れます。':'')+'</p></div>'));
+  const i=$("al-title"); if(i&&keep&&!i.value) i.value=keep;
+}
+function renderAlbum(){ if(!$("album-view")||!$("album-body")) return; const a=curAlbum?S.albums.get(curAlbum):null;
+  if(!a){ if(curAlbum){ curAlbum=null; segTo("albums"); hdrop("album"); toast(ERR["ct:album"]) } return }
+  $("album-title").textContent=a.title; $("album-sub").textContent=(+a.count||0)+"枚　"+nameOf(a.by)+"　"+tm(a.at);
+  const c=albPh[a.id]; if((!c||c.up!==a.up)&&!(c&&c.loading)) loadAlbum(a.id,a.up);
+  const ph=c&&c.list?c.list:[], cw=canWrite();
+  setHTML($("album-body"),(cw?'<div class="alb-acts"><label class="btn sub'+(albBusy?" busy":"")+'">写真を追加<input type="file" id="al-file" accept="image/jpeg,image/png,image/gif,image/webp" multiple hidden></label>'+((a.by===S.me.id||meManage())?'<button type="button" class="lk" data-act="album-del" data-v="'+esc(a.id)+'">'+(albArmed===a.id?"もう一度押すとアルバムを消します":"アルバムを消す")+'</button>':'')+'</div>':'')+
+    (ph.length?'<div class="alb-ph">'+ph.map(p=>{ const u=safeUrl(p.url); if(!u) return ""; const can=cw&&(p.by===S.me.id||meManage());
+      return '<div class="cell"><img src="'+u+'" alt="アルバムの写真" loading="lazy" data-act="album-view" data-v="'+p.id+'">'+(can?'<button type="button" class="alb-x'+(albArmed==="p"+p.id?" on":"")+'" data-act="album-pdel" data-v="'+p.id+'" aria-label="この写真を消す">×</button>':'')+'</div>' }).join("")+'</div>'
+    :'<p class="note" style="text-align:center;margin-top:24px">'+(c&&c.list?"まだ写真がありません。":"読み込んでいます…")+'</p>')) }
+async function loadAlbum(id,up){ albPh[id]=Object.assign(albPh[id]||{},{loading:true});
+  try{ const r=await rpc("ct_album_photos",{p_token:S.token,p_album:id}); albPh[id]={up:up,list:r.photos||[]}; if(r.deleted){ S.albums.delete(id); ver++ } }
+  catch(e){ albPh[id]={up:up,list:(albPh[id]&&albPh[id].list)||[],err:true}; toast(msgOf(e)) }
+  if(curAlbum===id) renderAlbum() }
+function openAlbum(id){ if(!S.albums.has(id)) return; curAlbum=id; segTo("albums"); if(tab!=="notes") show("notes"); renderAlbum(); if(!hstk.includes("album")) hpush("album") }
+function albumBack(pop){ curAlbum=null; albArmed=null; segTo("albums"); renderAlbums(); if(!pop) hdrop("album") }
 function ytLoad(cb){ if(window.YT&&window.YT.Player){ cb(); return } LV.cbs.push(cb); if(LV.apiReq) return; LV.apiReq=true;
   const fire=()=>{ LV.cbs.splice(0).forEach(f=>{ try{ f() }catch(e){} }) };
   if(window.CT_TEST){   // テストの代役（本物の YouTube は読まない）
@@ -1043,7 +1110,7 @@ function ytLoad(cb){ if(window.YT&&window.YT.Player){ cb(); return } LV.cbs.push
     setTimeout(fire,20); return }
   window.onYouTubeIframeAPIReady=fire;
   const s=document.createElement("script"); s.src="https://www.youtube.com/iframe_api"; s.onerror=()=>{ LV.err=true; LV.apiReq=false; renderLive() }; document.head.appendChild(s) }
-function ytKill(){ if(LV.yt){ try{ LV.yt.destroy() }catch(e){} } LV.yt=null; LV.vid=null; LV.mode=null; LV.ready=false; LV.ended=false; LV.err=false; LV.sound=false; const old=$("lv-yt"); if(old) old.remove() }
+function ytKill(){ if(LV.yt){ try{ LV.yt.destroy() }catch(e){} } LV.yt=null; LV.vid=null; LV.mode=null; LV.ready=false; LV.ended=false; LV.err=false; LV.sound=false; LV.tap=false; LV.stuckAt=0; LV.played=false; const old=$("lv-yt"); if(old) old.remove() }
 function ytMake(vid,mode){ if(LV.vid===vid&&LV.mode===mode) return; ytKill(); LV.vid=vid; LV.mode=mode;
   const box=document.querySelector("#livebox .lv-vid"); if(!box) return; const el=document.createElement("div"); el.id="lv-yt"; box.prepend(el);
   ytLoad(()=>{ if(LV.vid!==vid||LV.mode!==mode||LV.yt) return; const rr=mode==="rerun";
@@ -1053,13 +1120,22 @@ function ytMake(vid,mode){ if(LV.vid===vid&&LV.mode===mode) return; ytKill(); LV
     catch(e){ LV.err=true; renderLive() } }) }
 // 1秒ごと：録画の時間どおり再生は本来の位置に合わせる（4秒以上ずれたら戻す）。ライブ配信は始まったら再生を頼む（押して止めた人はそのまま）
 function lvSync(){ if(!LV.yt||!LV.ready||LV.err||LV.recId) return; const {cur,now}=lvPick(); if(!cur||cur.yt!==LV.vid) return; let st=-1; try{ st=LV.yt.getPlayerState() }catch(e){ return }
-  if(LV.mode==="rerun"){ const e=(now-cur.st)/1000; if(e<0||e>=cur.len/1000){ if(st===1) LV.yt.pauseVideo(); return } let ct=0; try{ ct=LV.yt.getCurrentTime()||0 }catch(x){} if(Math.abs(ct-e)>4) LV.yt.seekTo(e,true); if(st!==1&&st!==3) LV.yt.playVideo() }
+  if(LV.mode==="rerun"){ const e=(now-cur.st)/1000; if(e<0||e>=cur.len/1000){ if(st===1) LV.yt.pauseVideo(); return }
+    if(LV.ended) return;   // 動画が長さより少し早く終わったら、そのまま「終了」の表示へ（頭から流し直さない）
+    let ct=0; try{ ct=LV.yt.getCurrentTime()||0 }catch(x){} if(Math.abs(ct-e)>4) LV.yt.seekTo(e,true);
+    if(st===1||st===3){ LV.stuckAt=0; if(st===1&&(LV.tap||!LV.played)){ LV.tap=false; LV.played=true; renderLive() } return }
+    // 音を出したのに再生が始まらない端末（iPhone など）：2.5秒待って、映像そのものを押してもらう形に切り替える
+    if(LV.tap) return;
+    if(LV.sound){ if(!LV.stuckAt) LV.stuckAt=now; else if(now-LV.stuckAt>2500){ LV.tap=true; LV.stuckAt=0; return } }
+    LV.yt.playVideo() }
   else if(now>=cur.st-60000&&!LV.ended&&(st===-1||st===5)&&now-LV.lastPlay>8000){ LV.lastPlay=now; LV.yt.playVideo() } }
 function lvSound(){ if(!LV.yt||!LV.ready) return; LV.sound=true; try{ LV.yt.unMute(); LV.yt.setVolume(100); LV.yt.playVideo() }catch(e){} lvSync(); renderLive() }
 function renderLive(){ const box=$("livebox"); if(!box) return;
   if(!box.firstChild) box.innerHTML='<div class="lv-bar"></div><div class="lv-body"><div class="lv-vid"><div class="lv-empty" hidden></div></div><div class="lv-under"></div></div>';
   if(!LV.timer) LV.timer=setInterval(()=>{ if(!document.hidden&&!$("app").hidden) renderLive() },1000);
   const {cur,next,recs,now}=lvPick(); const me=S.me||{}; const name=s=>esc(s.title||"ライブ");
+  // v16：ライブ中（開始〜終了）は入力欄の上に「終わったあとノートにまとまる」の1行
+  const fn=$("foldnote"); if(fn) fn.hidden=!(cur&&now>=cur.st&&now<cur.st+cur.len&&canWrite());
   let vid=null, mode=null, rec=null;
   if(LV.recId){ rec=recs.find(r=>r.vid===LV.recId)||null; if(!rec) LV.recId=null; else { vid=rec.vid; mode="rec" } }
   if(!vid&&cur&&cur.yt&&now>=cur.st-10*60000&&now<cur.st+cur.len+(cur.mode==="rerun"?0:15*60000)){ vid=cur.yt; mode=cur.mode==="rerun"?"rerun":"live" }
@@ -1069,21 +1145,24 @@ function renderLive(){ const box=$("livebox"); if(!box) return;
   let badge="",title="",time="",canFold=false,body=true;
   if(cur){ canFold=true;
     if(now<cur.st){ badge='<span class="lv-badge soon">まもなく</span>'; title=name(cur)+"　"+lvLabel(cur.st)+" 開始"; time="あと "+lvUntil(cur.st) }
-    else if(now<cur.st+cur.len){ badge='<span class="lv-badge on">'+(cur.mode==="rerun"?"再放送中":"LIVE")+'</span>'; title=name(cur); time=lvHMS((now-cur.st)/1000) }
+    else if(now<cur.st+cur.len&&!(mode==="rerun"&&LV.ended)){ badge='<span class="lv-badge on">LIVE</span>'; title=name(cur); time=lvHMS((now-cur.st)/1000) }
     else { badge='<span class="lv-badge">終了</span>'; title=name(cur)+"　ありがとうございました" } }
   else if(rec){ badge='<span class="lv-badge rec">録画</span>'; title=name(rec)+"　"+lvLabel(rec.st,true) }
   else { badge='<span class="lv-badge'+(next?'':' rec')+'">'+(next?"次回":"録画")+'</span>'; title=next?name(next)+"　"+lvLabel(next.st,true):"録画を見る"; time=next?"あと "+lvUntil(next.st):""; body=recs.length>0; canFold=body }
   setHTML(box.querySelector(".lv-bar"), badge+'<b class="lv-title">'+title+'</b><span class="lv-time">'+esc(time)+'</span>'+(canFold?'<button type="button" class="lv-fold" data-act="lv-fold">'+(LV.fold?"ひらく":"たたむ")+'</button>':''));
   box.querySelector(".lv-body").hidden=!body||(canFold&&LV.fold);
   let empty="";
-  if(!vid){ if(cur&&now<cur.st+cur.len) empty=cur.mode==="rerun"?'<p>'+esc(lvLabel(cur.st))+' に始まります</p>':'<p>配信の準備中です</p><p class="note">始まると、ここに自動で映ります</p>';
+  if(!vid){ if(cur&&now<cur.st+cur.len) empty='<p>配信の準備中です</p><p class="note">始まると、ここに自動で映ります</p>';
     else if(cur) empty='<p>この回は終了しました</p><p class="note">'+(recs.some(r=>r.st===cur.st)?'録画は下のボタンから見られます':'録画は、用意ができたらここに出ます')+'</p>' }
   else if(LV.err) empty='<p>動画を読み込めませんでした</p><button type="button" class="btn sub" data-act="lv-retry">読み込み直す</button>';
-  else if(mode==="rerun"&&now<cur.st) empty='<p>'+esc(lvLabel(cur.st))+' に自動で始まります</p><p class="note">このまま開いてお待ちください</p>';
+  else if(mode==="rerun"&&now<cur.st) empty='<p>配信の準備中です</p><p class="note">始まると、ここに自動で映ります</p>';
+  else if(mode==="rerun"&&LV.ended) empty='<p>この回は終了しました</p><p class="note">ありがとうございました</p>';
+  else if(mode==="rerun"&&!LV.played&&!LV.tap) empty='<p>読み込んでいます…</p>';   // 映り始めるまで、動画の表紙や再生ボタンを見せない
   const vbox=box.querySelector(".lv-vid"), em=vbox.querySelector(".lv-empty"); vbox.hidden=!vid&&!empty; setHTML(em,empty); em.hidden=!empty;
-  let cov=vbox.querySelector(".lv-cover"); if(mode==="rerun"&&vid){ if(!cov){ cov=document.createElement("div"); cov.className="lv-cover"; cov.dataset.act="lv-sound"; vbox.insertBefore(cov,em) } } else if(cov) cov.remove();
+  let cov=vbox.querySelector(".lv-cover"); if(mode==="rerun"&&vid&&!LV.tap){ if(!cov){ cov=document.createElement("div"); cov.className="lv-cover"; cov.dataset.act="lv-sound"; vbox.insertBefore(cov,em) } } else if(cov) cov.remove();
   let under="";
   if(vid&&!LV.err&&mode!=="rec"&&LV.ready&&now>=cur.st&&!LV.sound) under+='<button type="button" class="lv-sound" data-act="lv-sound">🔇 タップで音を出す</button>';
+  if(mode==="rerun"&&LV.tap&&!LV.err&&!LV.ended) under+='<span class="note" style="color:#fff;font-weight:700">▶ 映像をタップすると、音が出ます</span>';
   if(cur&&cur.zoom&&now<cur.st+cur.len&&!rec) under+='<a class="lv-zoom" href="'+esc(cur.zoom)+'" target="_blank" rel="noopener">Zoomで参加する</a>';
   if(rec) under+='<button type="button" class="lv-fold" data-act="lv-rec-x">録画を閉じる</button>';
   if(cur&&now>=cur.st&&now<cur.st+cur.len&&!rec&&!isStaffR(me.role)) under+='<span class="note">合言葉は「順位」の画面に入れると、ライブ参加のポイントが入ります</span>';
@@ -1113,7 +1192,7 @@ document.addEventListener("input",e=>{ if(e.target.closest&&e.target.closest("#l
 document.addEventListener("change",e=>{ if(e.target.closest&&e.target.closest("#lv-admin")) LV.draft=lvRead() });
 
 function renderTop(){
-  const pins=allMsgs().filter(m=>m.pinned&&alive(m)).reverse(), rk=ranking(), i=rk.findIndex(x=>x.id===S.me.id), PR=prizes();
+  const pins=allMsgs().filter(m=>m.pinned&&alive(m)&&!m.folded).reverse(), rk=ranking(), i=rk.findIndex(x=>x.id===S.me.id), PR=prizes();
   let h='';
   if(pins.length){ const list=annOpen?pins:pins.slice(0,1);
     h+='<div class="annbar">'+IC.mega+'<div class="annlist">'+list.map(p=>{const t=p.body||excerpt(p);return '<button type="button" class="ann'+(annOpen?" open":"")+'" data-act="jump" data-v="'+p.id+'">'+esc(annOpen?t:t.replace(/\n/g," "))+'</button>'}).join("")+'</div>'+
@@ -1256,7 +1335,7 @@ function renderHead(){
 // 文字を打っている最中の画面は、ほかの人の投稿が届いても作り直さない（打ちかけが消えたり、キーボードが閉じたりしないように）
 const typing=id=>{ const a=document.activeElement, el=$(id); return !!(a&&el&&el.contains(a)&&(a.tagName==="TEXTAREA"||(a.tagName==="INPUT"&&!/checkbox|radio|file/.test(a.type)))) };
 function render(force){ renderHead(); renderTop(); renderLive(); renderFeed("main");
-  [["thread-list",renderThreads],["notes",renderNotes],["rank",renderRank],["members",renderMembers],["staff",renderStaff]].forEach(x=>{ if(!force&&typing(x[0])) dirty.add(x[0]); else { dirty.delete(x[0]); x[1]() } }) }
+  [["thread-list",renderThreads],["notes",renderNotes],["albums",renderAlbums],["album-body",renderAlbum],["rank",renderRank],["members",renderMembers],["staff",renderStaff]].forEach(x=>{ if(!force&&typing(x[0])) dirty.add(x[0]); else { dirty.delete(x[0]); x[1]() } }) }
 document.addEventListener("focusout",()=>setTimeout(()=>{ if(dirty.size&&S.me) render() },80));
 function savePos(){ ["main","thread"].forEach(k=>{ const sc=$("sc-"+k); if(sc.offsetParent!==null) pos[k]=sc.scrollTop }) }
 function restore(){ if($("app").hidden) return; ["main","thread"].forEach(k=>{ const sc=$("sc-"+k); if(sc.offsetParent===null) return;
@@ -1268,6 +1347,8 @@ function openThread(id,from){ if(curThread!==id||tab!=="threads"){ thrFrom=from|
 function setReply(k,m){ reply[k]=m; $("rep-n-"+k).textContent=nameOf(m.by); $("rep-t-"+k).textContent=excerpt(m); $("rep-"+k).hidden=false; hidePanels(k); const ta=$("txt-"+k); try{ ta.focus({preventScroll:true}) }catch(e){ ta.focus() } }
 function goMsg(m){
   if(q){ q=""; $("search").value=""; $("searchbar").hidden=true; renderFeed("main"); if(curThread&&entered.thread===curThread) renderFeed("thread") }
+  if(m.folded){ const n=[...S.notes.values()].find(x=>x.live_key&&x.live_key===m.live_key);   // v16：ノートにまとまった書き込みは、そのノートを開く
+    if(n){ segTo("notes"); show("notes"); const el=$("note-"+n.id); if(el&&el.scrollIntoView) el.scrollIntoView({block:"start"}) } toast("ライブ中の書き込みは「ノート」にまとまっています",3000); return }
   if(m.ch==="main") show("talk"); else openThread(m.ch);
   const el=$("m"+m.id); if(el&&el.scrollIntoView){ el.scrollIntoView({block:"center"}); el.classList.add("hit"); setTimeout(()=>el.classList.remove("hit"),1600) }
 }
@@ -1275,7 +1356,7 @@ function goMsg(m){
 // LINEログインをはさむとアドレスから消えるので、端末に10分だけ控える（12/15 くみこ「飛んだらそこに飛ぶように」）
 function jumpPending(){ let j=null; try{ j=JSON.parse(LS.get("ct_jump_"+ROOM)||"null") }catch(e){} if(!j) return; LS.del("ct_jump_"+ROOM);
   if(Date.now()-j.at>600000) return;
-  if(j.note){ if(S.notes.has(j.note)){ noteOpen.add(j.note); $("notes")._h=null; renderNotes(); show("notes"); const el=$("note-"+j.note); if(el&&el.scrollIntoView) el.scrollIntoView({block:"start"}) } return }
+  if(j.note){ if(S.notes.has(j.note)){ noteOpen.add(j.note); $("notes")._h=null; renderNotes(); segTo("notes"); show("notes"); const el=$("note-"+j.note); if(el&&el.scrollIntoView) el.scrollIntoView({block:"start"}) } return }
   if(j.tab){ if(["rank","notes","threads","members"].includes(j.tab)) show(j.tab); return }
   const m=S.msgs.get(+j.m); if(!m||(m.ch!=="main"&&!S.threads.find(t=>t.id===m.ch))) return;
   goMsg(m); const k=m.ch==="main"?"main":"thread", sc=$("sc-"+k); stick[k]=sc.scrollHeight-sc.scrollTop-sc.clientHeight<60; if(!stick[k]) updateNew(k) }
@@ -1286,7 +1367,7 @@ function openMenu(m,anchor){
   const it=(act,ic,label)=>'<button type="button" role="menuitem" data-act="'+act+'" data-v="'+m.id+'">'+ic+'<span>'+label+'</span></button>';
   let top='', items='';
   if(canWrite()){ top='<div class="menu-re">'+REACTS.map(k=>'<button type="button" class="'+(my.has(k)?"on":"")+'" data-act="react" data-v="'+m.id+':'+k+'" aria-label="リアクション '+k+'">'+k+'</button>').join("")+'</div>'; items+=it("reply",IC.reply,"リプライ") }
-  if(m.ch==="main"&&(canWrite()||thrN(m))) items+=it("thread-msg",IC.thread,"スレッド");
+  if(m.ch==="main"&&!m.live_key&&(canWrite()||thrN(m))) items+=it("thread-msg",IC.thread,"スレッド");   // v16：ライブ中の書き込みからはスレッドを始められない
   if(m.body&&m.kind!=="stamp") items+=it("copy",IC.copy,"コピー");
   if(canWrite()&&isStaffR(r)&&!mine&&/^[^\n]*自己紹介/.test(m.body||"")&&/\n・/.test(m.body||"")) items+=it("use-tpl",IC.pen,"この形で書く");
   if(mine) items+=it("undo",IC.undo,"送信取消");
@@ -1317,7 +1398,7 @@ function hpush(kind){ try{ history.pushState({ct:1},"",location.href); hstk.push
 function hdrop(kind){ const i=hstk.lastIndexOf(kind); if(i<0) return; hstk.splice(i,1); skipPop++; try{ history.back() }catch(e){ skipPop-- } }
 function closeViewer(pop){ const v=$("viewer"); if(v.hidden) return; v.hidden=true; $("viewer-img").removeAttribute("src"); if(!pop) hdrop("viewer") }
 function threadBack(pop){ savePos(); curThread=null; entered.thread=null; renderThreads(); if(!pop) hdrop("thread"); if(thrFrom==="talk"){ thrFrom=null; if(tab==="threads") show("talk") } }
-window.addEventListener("popstate",()=>{ if(skipPop>0){ skipPop--; return } const top=hstk.pop(); if(top==="viewer") closeViewer(true); else if(top==="thread"&&curThread) { if(tab==="threads") threadBack(true) } });
+window.addEventListener("popstate",()=>{ if(skipPop>0){ skipPop--; return } const top=hstk.pop(); if(top==="viewer") closeViewer(true); else if(top==="thread"&&curThread) { if(tab==="threads") threadBack(true) } else if(top==="album"&&curAlbum) { if(tab==="notes") albumBack(true); else curAlbum=null } });
 window.addEventListener("orientationchange",()=>{ maxH=0 });
 function wire(){
   ["main","thread"].forEach(k=>{ const sc=$("sc-"+k); sc.addEventListener("scroll",()=>onScroll(k),{passive:true});
@@ -1345,6 +1426,7 @@ async function sync(wait){
     (d.members||[]).forEach(m=>{const o=S.members.get(m.id); if(!o||JSON.stringify(o)!==JSON.stringify(m)){S.members.set(m.id,m);ch=true;memVer++}});
     (d.threads||[]).forEach(t=>{ if(!S.threads.some(x=>x.id===t.id)){S.threads.push(t);ch=true} });
     (d.notes||[]).forEach(n=>{ if(n.deleted){ if(S.notes.delete(n.id)) ch=true; return } const o=S.notes.get(n.id); if(!o||JSON.stringify(o)!==JSON.stringify(n)){S.notes.set(n.id,n);ch=true}});
+    (d.albums||[]).forEach(a=>{ if(a.deleted){ if(S.albums.delete(a.id)) ch=true; return } const o=S.albums.get(a.id); if(!o||JSON.stringify(o)!==JSON.stringify(a)){S.albums.set(a.id,a);ch=true}});   // v17
     (d.messages||[]).forEach(m=>{ m.id=Number(m.id); if(m.reply_to!=null) m.reply_to=Number(m.reply_to); const o=S.msgs.get(m.id); if(!o||JSON.stringify(o)!==JSON.stringify(m)){S.msgs.set(m.id,m);ch=true}});
     if(d.notify){ if(JSON.stringify(S.notify)!==JSON.stringify(d.notify)||JSON.stringify(S.bugs)!==JSON.stringify(d.bugs)||JSON.stringify(S.words)!==JSON.stringify(d.words)) ch=true; S.notify=d.notify; S.bugs=d.bugs||[]; S.words=d.words||[] }
     S.since=d.now; if(ch) ver++; return ch;
@@ -1423,6 +1505,14 @@ document.addEventListener("change",async e=>{
   const t=e.target;
   if(t.classList.contains("role-sel")){ t.disabled=true; const r=await act("ct_set_role",{p_member:t.dataset.id,p_role:t.value},"役割を変えました"); if(!r){ $("members")._h=null; render(true) } return }
   if(t.id&&/^ln-/.test(t.id)){ $("lnb-"+t.id.slice(3)).hidden=!t.checked; return }
+  if(t.id==="al-file"){ const fs=[...(t.files||[])].filter(f=>/^image\/(jpeg|png|gif|webp)$/.test(f.type)); if(fs.length<(t.files||[]).length) toast("写真は JPEG・PNG・GIF・WebP を選んでください",5000); t.value=""; if(!fs.length||!curAlbum||albBusy) return;   // アルバムに写真を足す（v17）
+    const al=S.albums.get(curAlbum), have=al?(+al.count||0):0; let files=fs; if(have+files.length>300){ files=files.slice(0,Math.max(0,300-have)); toast("1つのアルバムに入る写真は300枚までです",5000); if(!files.length) return }
+    albBusy=true; renderAlbum(); const id=curAlbum, urls=[];
+    try{ for(let i=0;i<files.length;i++){ toast("アップロードしています… "+(i+1)+"/"+files.length,60000); urls.push(await upload({kind:"img",file:files[i]})) }
+      for(let i=0;i<urls.length;i+=20){ await rpc("ct_album_add",{p_token:S.token,p_album:id,p_urls:urls.slice(i,i+20)}) }
+      toast(urls.length+"枚を追加しました",2500) }
+    catch(e){ toast(/upload|timeout|size|mime|payload/i.test(e.message)&&!codeOf(e)?"写真を送れませんでした。大きさと種類を確かめてください。":msgOf(e),5000) }
+    albBusy=false; delete albPh[id]; await refresh(true); ping(); renderAlbum(); return }
   if(t.id==="nt-file"){ const fs=[...(t.files||[])]; t.value=""; let over=false;   // ノートに付ける写真（4枚まで）
     for(const f of fs){ if(noteStage.length>=4){ over=true; break } if(!/^image\/(jpeg|png|gif|webp)$/.test(f.type)){ toast("写真は JPEG・PNG・GIF・WebP を選んでください",5000); continue } let url=""; try{ url=URL.createObjectURL(f) }catch(e){} noteStage.push({kind:"img",file:f,url}) }
     if(over) toast("写真は4枚までです",4000); $("notes")._h=null; renderNotes(); return }
@@ -1469,7 +1559,19 @@ document.addEventListener("click",async e=>{
   if(a==="thread-open"){ openThread(v); return }
   if(a==="thread-back"){ threadBack(); return }
   if(a==="thread-make"){ const n=$("th-name").value.trim(); if(!n){toast("名前を入れてください");return} await act("ct_thread_create",{p_name:n,p_kind:$("th-task").checked?"task":"chat",p_due:$("th-due").value.trim()},"スレッドを作りました"); return }
-  if(a==="note-go"){ show("notes"); const el=$("note-"+v); if(el&&el.scrollIntoView) el.scrollIntoView({block:"start"}); return }
+  if(a==="note-go"){ segTo("notes"); show("notes"); const el=$("note-"+v); if(el&&el.scrollIntoView) el.scrollIntoView({block:"start"}); return }
+  // アルバム（v17）
+  if(a==="seg"){ segTo(v); if(seg==="albums") renderAlbums(); return }
+  if(a==="album-new"){ alOpen=!alOpen; const f=$("al-form"); if(f){ f.hidden=!alOpen; if(alOpen){ const i=$("al-title"); if(i) i.focus() } } return }
+  if(a==="album-make"){ const i=$("al-title"), t=((i&&i.value)||"").trim(); if(!t){ toast("アルバム名を入れてください"); return } if(b.disabled) return; b.disabled=true;
+    const r=await act("ct_album_create",{p_title:t},"アルバムを作りました"); b.disabled=false; if(r){ alOpen=false; if(i) i.value=""; if($("albums")) $("albums")._h=null; renderAlbums(); if(r.id&&S.albums.has(r.id)) openAlbum(r.id) } return }
+  if(a==="album-open"){ openAlbum(v); return }
+  if(a==="album-back"){ albumBack(); return }
+  if(a==="album-view"){ const c=albPh[curAlbum], p=c&&c.list?c.list.find(x=>String(x.id)===v):null; if(p&&safeUrl(p.url)){ $("viewer-img").src=p.url; $("viewer").hidden=false; hpush("viewer") } return }
+  if(a==="album-pdel"){ const key="p"+v; if(albArmed!==key){ albArmed=key; toast("もう一度押すと、この写真を消します",4000); renderAlbum(); setTimeout(()=>{ if(albArmed===key){ albArmed=null; renderAlbum() } },5000); return }
+    albArmed=null; const r=await act("ct_album_photo_del",{p_photo:+v},"写真を消しました"); if(r&&curAlbum){ delete albPh[curAlbum]; renderAlbum() } return }
+  if(a==="album-del"){ if(albArmed!==v){ albArmed=v; renderAlbum(); setTimeout(()=>{ if(albArmed===v){ albArmed=null; renderAlbum() } },5000); return }
+    albArmed=null; const r=await act("ct_album_del",{p_album:v},"アルバムを消しました"); if(r){ curAlbum=null; segTo("albums"); hdrop("album"); if($("albums")) $("albums")._h=null; renderAlbums() } return }
   if(a==="note-cm"){ if(noteOpen.has(v)) noteOpen.delete(v); else noteOpen.add(v); $("notes")._h=null; renderNotes(); return }   // v15b：ノートのコメントを開く・閉じる
   if(a==="note-react"){ await act("ct_note_react",{p_note:v}); return }
   if(a==="note-del"){ if(noteArmed!==v){ noteArmed=v; b.textContent="もう一度押すと消します"; setTimeout(()=>{ if(noteArmed===v){noteArmed=null; $("notes")._h=null; renderNotes()} },5000); return } noteArmed=null; await act("ct_note_delete",{p_note:v},"ノートを消しました"); return }
@@ -1517,7 +1619,7 @@ document.addEventListener("click",async e=>{
   if(a==="jump"){ goMsg(m); return }
   if(a==="view"){ if(m.media&&safeUrl(m.media.url)){ const ae=document.activeElement; if(ae&&ae.blur&&/^txt-/.test(ae.id||"")) ae.blur(); $("viewer-img").src=m.media.url; $("viewer").hidden=false; hpush("viewer") } return }
   if(a==="reply"){ setReply(kOf(m),m); return }
-  if(a==="thread-msg"){ const x=thrMap().get(m.id); if(!x&&!canWrite()) return; openThread(x?x.t.id:NEW+m.id,tab==="talk"?"talk":null); return }
+  if(a==="thread-msg"){ const x=thrMap().get(m.id); if(!x&&(!canWrite()||m.live_key)) return; openThread(x?x.t.id:NEW+m.id,tab==="talk"?"talk":null); return }
   if(a==="copy"){ copyText(m.body||""); return }
   if(a==="react"){ await act("ct_react",{p_msg:m.id,p_emoji:v.slice(v.indexOf(":")+1)}); return }
   if(a==="use-tpl"){ const k=kOf(m), ta=$("txt-"+k); ta.value=m.body.split("\n").map((l,i)=>i?l+"：":l).join("\n"); grow(k); syncSend(k); ta.focus(); return }
