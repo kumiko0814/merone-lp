@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js https://static.line-scdn.net/liff/edge/ https://www.youtube.com/iframe_api https://www.youtube.com/s/ 'sha256-RJ+4dk1aFz+tdfF0tNJWnCWKdp1tiCIFJPSKlGFHqvo='; style-src 'unsafe-inline'; img-src https://inrvprlyobghviklulcv.supabase.co blob: data:; media-src https://inrvprlyobghviklulcv.supabase.co blob:; connect-src https://inrvprlyobghviklulcv.supabase.co wss://inrvprlyobghviklulcv.supabase.co https://api.line.me https://liffsdk.line-scdn.net https://uts-front.line-apps.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js https://static.line-scdn.net/liff/edge/ https://www.youtube.com/iframe_api https://www.youtube.com/s/ 'sha256-R0BnBoxxiITwcflKg4uuRXccZym5WZxDk5wsoNc3b0U='; style-src 'unsafe-inline'; img-src https://inrvprlyobghviklulcv.supabase.co blob: data:; media-src https://inrvprlyobghviklulcv.supabase.co blob:; connect-src https://inrvprlyobghviklulcv.supabase.co wss://inrvprlyobghviklulcv.supabase.co https://api.line.me https://liffsdk.line-scdn.net https://uts-front.line-apps.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
 <title>チャレンジ トークルーム</title><style>
 html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 /* レイアウト：スマホ1列（最大460px）。Meroneのトンマナ＝ブルー×パープル×ピンクのレインボーグラデ、白い面、ネイビーの見出し、游ゴシック。明るい1テーマで固定 */
@@ -904,7 +904,7 @@ function feedItems(k){
   allMsgs().forEach(m=>{
     if(m.ch!==ch) return;
     const isU=!q&&unreadFrom[k]===m.id;
-    if(m.folded){ if(isU) pendUnread=true; return }   // v16：ライブ中の書き込みは、終わったあとノートにまとまってトークから消える
+    if(m.folded||m.deleted){ if(isU) pendUnread=true; return }   // v20：運営が削除したメッセージは跡も出さない   // v16：ライブ中の書き込みは、終わったあとノートにまとまってトークから消える
     if(q&&!(m.kind!=="sys"&&alive(m)&&((m.body||"")+nameOf(m.by)).includes(q))) return;
     const dk=dayKey(m.at); if(dk!==day){ day=dk; out.push(["d"+dk,'<div class="day" data-key="d'+dk+'"><span>'+esc(dayLabel(m.at))+'</span></div>']); prev=null }
     if(isU||pendUnread){ pendUnread=false; out.push(["unread",'<div class="unread" data-key="unread">ここから未読メッセージ</div>']); prev=null }
@@ -1063,6 +1063,10 @@ function lvPick(){ const now=Date.now(); let cur=null,next=null; const recs=[]; 
 '.app.live-on .lv-bar{min-height:28px;padding:3px max(10px,env(safe-area-inset-right,0px)) 3px max(12px,env(safe-area-inset-left,0px));font-size:12px}'+
 '.app.live-on .lv-vid{max-height:min(30vh,210px)}'+
 '.sub-panel[id^="pl-"]{max-height:46vh}'+
+// v20（12/17 くみこ「やっぱりちょっとヘッダーが大きいので、もう少し小さく」）：スマホのふだんの画面。ライブ中（live-on）はさらに細い1行のまま
+'@media(max-width:575px){html.xmas{--h:74px}html.xmas .script{display:none}html.xmas #room-name{font-size:18px;line-height:1.15}html.xmas .identity{margin-top:3px}'+
+'html.xmas .app:not(.live-on) .tabs button{height:46px;gap:2px}html.xmas .app:not(.live-on) .tabs svg.xicon{width:18px;height:18px}html.xmas .room-tools .ico{width:34px;height:34px}}'+
+'.lv-title[data-act]{cursor:pointer;text-decoration:underline;text-underline-offset:3px}'+
 '.app.live-on .lv-under{padding:4px max(10px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));font-size:11.5px;gap:6px}'+
 '.lv-ses{border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:6px}';
 document.head.appendChild(st) })();
@@ -1161,17 +1165,19 @@ function renderLive(){ const box=$("livebox"); if(!box) return;
   box.hidden=false;
   if(vid) ytMake(vid,mode); else if(LV.vid) ytKill();
   let badge="",title="",time="",canFold=false,body=true;
-  if(cur){ canFold=true;
-    if(now<cur.st){ badge='<span class="lv-badge soon">まもなく</span>'; title=name(cur)+"　"+lvLabel(cur.st)+" 開始"; time="あと "+lvUntil(cur.st) }
-    else if(now<cur.st+cur.len&&!(mode==="rerun"&&LV.ended)){ badge='<span class="lv-badge on">LIVE</span>'; title=name(cur); time=lvHMS((now-cur.st)/1000) }
-    else { badge='<span class="lv-badge">終了</span>'; title=name(cur)+"　ありがとうございました" } }
-  else if(rec){ badge='<span class="lv-badge rec">録画</span>'; title=name(rec)+"　"+lvLabel(rec.st,true) }
-  else { badge='<span class="lv-badge'+(next?'':' rec')+'">'+(next?"次回":"録画")+'</span>'; title=next?name(next)+"　"+lvLabel(next.st,true):"録画を見る"; time=next?"あと "+lvUntil(next.st):""; body=recs.length>0; canFold=body }
-  setHTML(box.querySelector(".lv-bar"), badge+'<b class="lv-title">'+title+'</b><span class="lv-time">'+esc(time)+'</span>'+(canFold?'<button type="button" class="lv-fold" data-act="lv-fold">'+(LV.fold?"ひらく":"たたむ")+'</button>':''));
+  // v20（12/17 くみこ「閉じていたとしても『1日目のアーカイブはこちら』と分かるように」）：終わった回は、帯そのものにアーカイブの案内を出す（押すとそのまま見られる）
+  const arc=recs.length?recs[recs.length-1]:null; let arcTap=false;
+  if(rec){ canFold=true; badge='<span class="lv-badge rec">アーカイブ</span>'; title=name(rec)+"のアーカイブ" }
+  else if(cur&&now<cur.st){ canFold=true; badge='<span class="lv-badge soon">まもなく</span>'; title=name(cur)+"　"+lvLabel(cur.st)+" 開始"; time="あと "+lvUntil(cur.st) }
+  else if(cur&&now<cur.st+cur.len&&!(mode==="rerun"&&LV.ended)){ canFold=true; badge='<span class="lv-badge on">LIVE</span>'; title=name(cur); time=lvHMS((now-cur.st)/1000) }
+  else if(arc){ canFold=true; arcTap=true; badge='<span class="lv-badge rec">アーカイブ</span>'; title=name(arc)+"のアーカイブはこちら ▶" }
+  else if(cur){ canFold=true; badge='<span class="lv-badge">終了</span>'; title=name(cur)+"　ありがとうございました" }
+  else { badge='<span class="lv-badge">次回</span>'; title=name(next)+"　"+lvLabel(next.st,true); time="あと "+lvUntil(next.st); body=false }
+  setHTML(box.querySelector(".lv-bar"), badge+'<b class="lv-title"'+(arcTap?' data-act="lv-rec" data-v="'+esc(arc.vid)+'"':'')+'>'+title+'</b><span class="lv-time">'+esc(time)+'</span>'+(canFold?'<button type="button" class="lv-fold" data-act="lv-fold">'+(LV.fold?"ひらく":"たたむ")+'</button>':''));
   box.querySelector(".lv-body").hidden=!body||(canFold&&LV.fold);
   let empty="";
   if(!vid){ if(cur&&now<cur.st+cur.len) empty='<p>配信の準備中です</p><p class="note">始まると、ここに自動で映ります</p>';
-    else if(cur) empty='<p>この回は終了しました</p><p class="note">'+(recs.some(r=>r.st===cur.st)?'録画は下のボタンから見られます':'録画は、用意ができたらここに出ます')+'</p>' }
+    else if(cur&&!recs.some(r=>r.st===cur.st)) empty='<p>この回は終了しました</p><p class="note">アーカイブは、用意ができたらここに出ます</p>' }   // v20：アーカイブがあるときは、帯とボタンで案内する（大きな空の枠は出さない）
   else if(LV.err) empty='<p>動画を読み込めませんでした</p><button type="button" class="btn sub" data-act="lv-retry">読み込み直す</button>';
   else if(mode==="rerun"&&now<cur.st) empty='<p>配信の準備中です</p><p class="note">始まると、ここに自動で映ります</p>';
   else if(mode==="rerun"&&LV.ended) empty='<p>この回は終了しました</p><p class="note">ありがとうございました</p>';
@@ -1182,9 +1188,10 @@ function renderLive(){ const box=$("livebox"); if(!box) return;
   if(vid&&!LV.err&&mode!=="rec"&&LV.ready&&now>=cur.st&&!LV.sound) under+='<button type="button" class="lv-sound" data-act="lv-sound">🔇 タップで音を出す</button>';
   if(mode==="rerun"&&LV.tap&&!LV.err&&!LV.ended) under+='<span class="note" style="color:#fff;font-weight:700">▶ 映像をタップすると、音が出ます</span>';
   if(cur&&cur.zoom&&now<cur.st+cur.len&&!rec) under+='<a class="lv-zoom" href="'+esc(cur.zoom)+'" target="_blank" rel="noopener">Zoomで参加する</a>';
-  if(rec) under+='<button type="button" class="lv-fold" data-act="lv-rec-x">録画を閉じる</button>';
+  if(rec) under+='<button type="button" class="lv-fold" data-act="lv-rec-x">アーカイブを閉じる</button>';
   if(cur&&now>=cur.st&&now<cur.st+cur.len&&!rec&&!isStaffR(me.role)) under+='<span class="note">合言葉は「順位」の画面に入れると、参加ポイントが入ります</span>';
-  if(!rec&&(!cur||now>=cur.st+cur.len)) under+=recs.filter(r=>!cur||r.st===cur.st).map(r=>'<button type="button" class="lv-rec" data-act="lv-rec" data-v="'+esc(r.vid)+'">▶ 録画を見る　'+name(r)+'　'+esc(lvLabel(r.st,true))+'　※'+esc(lvLabel(lvRecEnd(r),true))+' まで</button>').join("");
+  if(!rec&&(!cur||now>=cur.st+cur.len)) under+=recs.filter(r=>!cur||r.st===cur.st).map(r=>'<button type="button" class="lv-rec" data-act="lv-rec" data-v="'+esc(r.vid)+'">▶ アーカイブを見る　'+name(r)+'　'+esc(lvLabel(r.st,true))+'　※'+esc(lvLabel(lvRecEnd(r),true))+' まで</button>').join("");
+  if(next&&arcTap) under+='<span class="note">次回は '+name(next)+'　'+esc(lvLabel(next.st,true))+'（あと '+esc(lvUntil(next.st))+'）</span>';
   setHTML(box.querySelector(".lv-under"),under); lvSync() }
 // 運営：ライブ会場の設定（管理者・共同管理者）。入力中の値は LV.draft に持ち、同期で画面が作り直されても消えない
 function lvRows(){ return LV.draft||lvSessions().map(s=>({start:s.start,len:Math.round(s.len/60000),mode:s.mode==="rerun"?"rerun":"live",title:s.title||"",yt:s.yt||"",rec:s.rec||"",zoom:s.zoom||"",task:s.task||""})) }
