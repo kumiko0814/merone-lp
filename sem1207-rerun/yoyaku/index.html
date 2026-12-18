@@ -150,6 +150,9 @@ var urlName=cleanName(query.get('n')), name=urlName;
 if(!name){try{name=cleanName(localStorage.getItem(NAMEKEY));}catch(e){}}
 var uid=/^[A-Za-z0-9_-]{1,64}$/.test(query.get('u')||'')?query.get('u'):'';
 var acct=/^[a-z0-9]{1,12}$/.test(query.get('a')||'')?query.get('a'):'';
+// 視聴ページで「どこまで見たか」を残すため、どのLINEのだれか（a= と u=）を同じサイトの端末に控える（視聴ページが読む）
+var WHO_OK=!!acct&&/^[A-Za-z0-9]{4,12}$/.test(uid);
+if(WHO_OK){try{localStorage.setItem('rr_who_sem1207',JSON.stringify({u:uid,a:acct}));}catch(e){}}
 function newId(){var a=new Uint8Array(8);try{crypto.getRandomValues(a);}catch(e){for(var i=0;i<8;i++)a[i]=Math.floor(Math.random()*256);}return Array.prototype.map.call(a,function(x){return ('0'+x.toString(16)).slice(-2);}).join('');}
 var rec=null; // {slot,id,first,sent}
 function load(){
@@ -182,6 +185,7 @@ function watchUrl(key){
   var u=new URL('../',location.href);u.search='';u.hash='';
   u.searchParams.set('start',key);
   if(name)u.searchParams.set('n',name);
+  if(WHO_OK){u.searchParams.set('a',acct);u.searchParams.set('u',uid);}
   if(query.get('now'))u.searchParams.set('now',query.get('now'));
   return u.href;
 }

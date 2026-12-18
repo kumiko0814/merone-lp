@@ -91,6 +91,38 @@ const skipRanges=[];
 let armed=false,soundOn=false;
 const byId=id=>document.getElementById(id);
 const query=new URLSearchParams(location.search);
+// ▼視聴の記録（見ている人は何もしない）：リンクの a=（どのLINEか）と u=（プロラインの友だちID）が分かる人だけ、節目ごとに記録先へ送る
+const RR=(()=>{
+  const API='https://merone-ai-boss-bot-production.up.railway.app/rerun/api/watch',PAGE='sem1207-rerun',WHO='rr_who_sem1207';
+  const okU=v=>/^[A-Za-z0-9]{4,12}$/.test(v||''),okA=v=>/^[a-z0-9]{1,12}$/.test(v||'');
+  const pick=k=>query.get(k)||query.get('amp;'+k)||'';
+  let u=pick('u')||pick('uid'),a=pick('a');
+  if(okU(u)&&okA(a)){try{localStorage.setItem(WHO,JSON.stringify({u,a}));}catch(e){}}
+  else{u='';a='';try{const o=JSON.parse(localStorage.getItem(WHO)||'null');if(o&&okU(o.u)&&okA(o.a)){u=o.u;a=o.a;}}catch(e){}}
+  const sent={};let maxPos=0,played=0,dur=0,lastHeart=0,lastTick=0;
+  function send(ev){
+    if(!u)return;
+    const body=JSON.stringify({p:PAGE,a,u,e:ev,pos:Math.round(maxPos),dur:Math.round(dur),played:Math.round(played)});
+    try{
+      if(ev==='pos'&&navigator.sendBeacon){navigator.sendBeacon(API,new Blob([body],{type:'text/plain'}));return;}
+      fetch(API,{method:'POST',mode:'cors',keepalive:true,headers:{'Content-Type':'text/plain'},body}).catch(()=>{});
+    }catch(e){}
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&maxPos>0)send('pos');});
+  window.addEventListener('pagehide',()=>{if(maxPos>0)send('pos');});
+  return {
+    open(){if(!sent.open){sent.open=1;lastHeart=Date.now();send('open');}},
+    tick(pos,isPlaying,d){
+      if(d>600)dur=d;
+      const n=Date.now();
+      if(isPlaying){if(lastTick&&n-lastTick<5000)played+=(n-lastTick)/1000;if(pos>maxPos)maxPos=pos;lastTick=n;}else lastTick=0;
+      const pct=dur>0?maxPos/dur*100:0;
+      [[25,'q25'],[50,'q50'],[75,'q75'],[90,'q90']].forEach(([x,ev])=>{if(pct>=x&&!sent[ev]){sent[ev]=1;send(ev);}});
+      if(maxPos>0&&n-lastHeart>300000){lastHeart=n;send('pos');}
+    },
+    end(){if(maxPos>0&&!sent.end){sent.end=1;send('end');}}
+  };
+})();
 function queryTime(value){
   if(!value)return NaN;
   return Date.parse(/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(value)?value+':00+09:00':value);
@@ -172,6 +204,7 @@ function clockBefore(e){
 }
 function end(){
   if(finished)return;
+  if(playing){try{RR.end();}catch(e){}}
   finished=true;playing=false;clearTimeout(bootTimeout);
   try{player?.stopVideo();}catch{}
   byId('gate').hidden=false;byId('enter').hidden=true;byId('retry').hidden=true;byId('playerBar').hidden=true;
@@ -221,6 +254,7 @@ function tick(){
   }
   if(ready){
     const pos=position(e),state=player.getPlayerState();
+    try{RR.tick(pos,state===1,player.getDuration());}catch(x){}
     if(Math.abs(player.getCurrentTime()-pos)>4)player.seekTo(pos,true);
     if(state!==1&&state!==3)player.playVideo();
   }
@@ -272,6 +306,7 @@ document.querySelectorAll('[data-word]').forEach(button=>button.addEventListener
   setText('copyFeedback',ok?'「'+word+'」をコピーしました。このページが届いたLINEに貼り付けて送ってね。':'このページが届いたLINEに「'+word+'」と入力して送ってね。');
 }));
 document.querySelectorAll('.pick[href^="#note"]').forEach(link => link.addEventListener('click', () => {document.querySelector(link.hash).open=true;}));
+try{RR.open();}catch(e){}
 tick();setInterval(tick,1000);
 
 </script></body></html>
