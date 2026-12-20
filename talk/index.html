@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js https://static.line-scdn.net/liff/edge/ https://www.youtube.com/iframe_api https://www.youtube.com/s/ 'sha256-JV2grKUAPXmVsbXfZQHGjS6FcgHhHeOPQPIk8i6yaxo='; style-src 'unsafe-inline'; img-src https://inrvprlyobghviklulcv.supabase.co blob: data:; media-src https://inrvprlyobghviklulcv.supabase.co blob:; connect-src https://inrvprlyobghviklulcv.supabase.co wss://inrvprlyobghviklulcv.supabase.co https://api.line.me https://liffsdk.line-scdn.net https://uts-front.line-apps.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js https://static.line-scdn.net/liff/edge/ https://www.youtube.com/iframe_api https://www.youtube.com/s/ 'sha256-JxlhAyANDGrYeOvaJvqqURRKn65Bi8YYJ/U7qaAeHHk='; style-src 'unsafe-inline'; img-src https://inrvprlyobghviklulcv.supabase.co blob: data:; media-src https://inrvprlyobghviklulcv.supabase.co blob:; connect-src https://inrvprlyobghviklulcv.supabase.co wss://inrvprlyobghviklulcv.supabase.co https://api.line.me https://liffsdk.line-scdn.net https://uts-front.line-apps.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
 <title>チャレンジ トークルーム</title><style>
 html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 /* レイアウト：スマホ1列（最大460px）。Meroneのトンマナ＝ブルー×パープル×ピンクのレインボーグラデ、白い面、ネイビーの見出し、游ゴシック。明るい1テーマで固定 */
@@ -1055,25 +1055,37 @@ function introIds(){
   _in=s; _inV=ver; return s;
 }
 const isIntro=m=>introIds().has(m.id);
+// 12/20 くみこ「意味もなくただ書き込んでるのとかはポイントとして数えたくない」「使い回しは1点とか低めにして」：settings.pt_strict（{reuse:点}）があるときだけ
+//  ・ご挨拶：同じ文（頭の「○○さん」・記号・絵文字・空白をのぞく）を3人以上に送ったものだけのご挨拶は reuse 点（ふつうは1点）。一人ひとりに書いたご挨拶はいままでどおり
+//  ・課題へのコメント：提出そのものに、ほかの人が書いた、15字以上のコメントだけ（自分の提出の下の返信・返信への返信・同じ人の同じ文の2回目からは数えない）
+//  ・自己紹介：最初の投稿というだけで、自己紹介の語も「よろしく・お願い」もないものは数えない
+const ptStrict=()=>{const v=((S.room&&S.room.settings)||{}).pt_strict;if(!v||typeof v!=="object")return null;const n=Number(v.reuse);return {reuse:Number.isFinite(n)?Math.max(0,Math.min(100,Math.round(n))):1}};
+const HK_NAME=/^[^\n、。！!]{0,14}(さん|ちゃん|様|さま)[、,。！!\s]*/u, HK_MARK=/[\s\u{1F000}-\u{1FFFF}\u2600-\u27BF\uFE0E\uFE0F\u200D♡♪✨☺^〜～ー！!。、,.…・*()（）]/gu, CK_MARK=/[\s\u{1F000}-\u{1FFFF}\u2600-\u27BF\uFE0E\uFE0F\u200D♡♪✨☺^〜～ー！!。、,.…・*()（）?？]/gu;
+const hkey=b=>(b||"").replace(HK_NAME,"").replace(HK_MARK,""), ckey=b=>(b||"").replace(CK_MARK,""), clen=b=>[...(b||"").replace(/\s/gu,"")].length;
+const introOK=m=>!!m.intro||INTRO_RE.test(m.body||"")||/よろしく|宜しく|お願い/.test(m.body||"");
+function comOK(m,seen){ const p=S.msgs.get(m.reply_to); if(!p||p.reply_to!=null||p.by===m.by||clen(m.body)<15) return false; const k=ckey(m.body); let s=seen.get(m.by); if(!s){ s=new Set(); seen.set(m.by,s) } if(s.has(k)) return false; s.add(k); return true }
 let _rk=null, _rkV=-1;
 const jstDay=at=>{ try{ return new Date(at).toLocaleDateString("sv-SE",{timeZone:"Asia/Tokyo"}) }catch(e){ return "" } };
 function ranking(){
   if(_rkV===ver) return _rk;
   const P=pts(), task=new Set(S.threads.filter(t=>t.kind==="task").map(t=>t.id)), by=new Map(), today=jstDay(Date.now());
   // v18（12/17 くみこ）：「今日」のぶん（今日の書き込み・ライブ参加・減点。スタンプと投票は日付がないので入れない）と、順位は 課題の提出回数 → ライブ参加回数 → 合計
-  const g=id=>{ let x=by.get(id); if(!x){ x={intro:0,introDay:null,sub:new Set(),com:0,hello:new Set(),hf:new Map(),nt:0,vt:0,live:0,td:{sub:new Set(),com:0,live:0,minus:0}}; by.set(id,x) } return x };
+  const g=id=>{ let x=by.get(id); if(!x){ x={intro:0,introDay:null,sub:new Set(),com:0,hello:new Set(),hf:new Map(),hk:new Map(),nt:0,vt:0,live:0,td:{sub:new Set(),com:0,live:0,minus:0}}; by.set(id,x) } return x };
   // 他の方の自己紹介へのご挨拶（その自己紹介から始めたスレッドの書き込み・引用の返信）も「仲間へのコメント」。同じ人へは何度書いても1回（12/16 くみこ「ご挨拶をしに行くほどポイントが高く」）
   const introBy=new Map(); allMsgs().forEach(m=>{ if(alive(m)&&isIntro(m)) introBy.set(m.id,m.by) });
   const helloTh=new Map(); S.threads.forEach(t=>{ if(t.kind==="msg"&&t.root!=null&&introBy.has(Number(t.root))) helloTh.set(t.id,introBy.get(Number(t.root))) });
-  allMsgs().forEach(m=>{ if(!alive(m)||m.live_key) return; const x=g(m.by), d=jstDay(m.at); if(isIntro(m)){ const mul=introMul(m); if(mul>x.intro){ x.intro=mul; x.introDay=d } }   // 何度か書いたら、いちばん丁寧なもので数える。ライブ中の書き込み（live_key）は数えない（v16）
-    if(task.has(m.ch)){ if(!m.reply_to){ x.sub.add(m.ch); if(d===today) x.td.sub.add(m.ch) } else if((S.msgs.get(m.reply_to)||{}).by!==m.by){ x.com++; if(d===today) x.td.com++ } }
-    const to=helloTh.get(m.ch)||(m.ch==="main"&&m.reply_to?introBy.get(m.reply_to):null); if(to&&to!==m.by){ x.hello.add(to); if(!x.hf.has(to)) x.hf.set(to,d) }
+  const SX=ptStrict(), cseen=new Map();
+  allMsgs().forEach(m=>{ if(!alive(m)||m.live_key) return; const x=g(m.by), d=jstDay(m.at); if(isIntro(m)&&(!SX||introOK(m))){ const mul=introMul(m); if(mul>x.intro){ x.intro=mul; x.introDay=d } }   // 何度か書いたら、いちばん丁寧なもので数える。ライブ中の書き込み（live_key）は数えない（v16）
+    if(task.has(m.ch)){ if(!m.reply_to){ x.sub.add(m.ch); if(d===today) x.td.sub.add(m.ch) } else if((S.msgs.get(m.reply_to)||{}).by!==m.by&&(!SX||comOK(m,cseen))){ x.com++; if(d===today) x.td.com++ } }
+    const to=helloTh.get(m.ch)||(m.ch==="main"&&m.reply_to?introBy.get(m.reply_to):null); if(to&&to!==m.by){ x.hello.add(to); if(!x.hf.has(to)) x.hf.set(to,d); if(SX){ let k=x.hk.get(to); if(!k){ k=new Set(); x.hk.set(to,k) } k.add(hkey(m.body)) } }
     if(m.kind==="poll"&&isStaffR(roleOf(m.by))) new Set(m.votes.map(v=>v.m)).forEach(id=>{ g(id).vt++ }) });
   S.notes.forEach(n=>{ if(isStaffR(roleOf(n.by))) new Set(n.reacts).forEach(id=>{ g(id).nt++ }) });
   S.live.forEach(l=>{ const x=g(l.m); x.live++; if(l.d===today) x.td.live++ });
   const mi=new Map(); S.pen.forEach(p=>{ mi.set(p.m,(mi.get(p.m)||0)+(+p.pt||0)); if(p.at&&jstDay(p.at)===today) g(p.m).td.minus+=(+p.pt||0) });   // 減点（管理者・共同管理者が投稿ごとに付ける）。0より下にはしない
-  const pt=id=>{ const x=g(id), o={intro:x.intro?Math.round(P.intro*x.intro):0,sub:x.sub.size*P.sub,com:(x.com+x.hello.size)*P.com,hello:x.hello.size,nt:x.nt*P.note,vt:x.vt*P.vote,live:x.live*P.live,minus:mi.get(id)||0,nsub:x.sub.size,nlive:x.live}; o.total=Math.max(0,o.intro+o.sub+o.com+o.nt+o.vt+o.live-o.minus);
-    let hl=0; x.hf.forEach(d=>{ if(d===today) hl++ }); o.today=Math.max(0,(x.introDay===today?o.intro:0)+x.td.sub.size*P.sub+(x.td.com+hl)*P.com+x.td.live*P.live-x.td.minus); return o };
+  const hw=x=>{ const w=new Map(); if(!SX){ x.hello.forEach(to=>w.set(to,P.com)); return w } const use=new Map(); x.hk.forEach(ks=>ks.forEach(k=>use.set(k,(use.get(k)||0)+1))); x.hk.forEach((ks,to)=>w.set(to,[...ks].every(k=>use.get(k)>=3)?SX.reuse:P.com)); return w };
+  const pt=id=>{ const x=g(id), w=hw(x); let hp=0, hl=0; w.forEach((v,to)=>{ hp+=v; if(x.hf.get(to)===today) hl+=v });
+    const o={intro:x.intro?Math.round(P.intro*x.intro):0,sub:x.sub.size*P.sub,com:x.com*P.com+hp,hello:x.hello.size,hellopt:hp,nt:x.nt*P.note,vt:x.vt*P.vote,live:x.live*P.live,minus:mi.get(id)||0,nsub:x.sub.size,nlive:x.live}; o.total=Math.max(0,o.intro+o.sub+o.com+o.nt+o.vt+o.live-o.minus);
+    o.today=Math.max(0,(x.introDay===today?o.intro:0)+x.td.sub.size*P.sub+x.td.com*P.com+hl+x.td.live*P.live-x.td.minus); return o };
   _rk=active().filter(m=>!isStaffR(m.role)).map(m=>({id:m.id,n:m.name,p:pt(m.id)})).sort((a,b)=>b.p.nsub-a.p.nsub||b.p.nlive-a.p.nlive||b.p.total-a.p.total); _rkV=ver; return _rk;
 }
 
@@ -1340,7 +1352,7 @@ function renderRank(){
     const today=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Tokyo"}), liveToday=S.live.some(l=>l.m===S.me.id&&l.d===today);
     const todo=[
       [my.intro>0,"自己紹介を書く（たくさん書くほど高く）",my.intro>0?"+"+my.intro:"+"+introPts(P),"talk"],
-      [false,"他の方の自己紹介にご挨拶をしに行く（1人につき）",my.hello>0?"+"+(my.hello*P.com)+"（"+my.hello+"人）":"+"+P.com,"talk"],   // 何人にでも行けるので「すみ」にはしない
+      [false,"他の方の自己紹介にご挨拶をしに行く（1人につき）",my.hello>0?"+"+my.hellopt+"（"+my.hello+"人）":"+"+P.com,"talk"],   // 何人にでも行けるので「すみ」にはしない
       [!!lastTask&&mine.some(m=>m.ch===lastTask.id&&!m.reply_to),"今日の課題を出す","+"+P.sub,lastTask?"th:"+lastTask.id:""],
       [mine.some(m=>taskIds.includes(m.ch)&&m.reply_to),"仲間の課題にコメントする","+"+P.com,lastTask?"th:"+lastTask.id:""],
       [staffNotes.length>0&&staffNotes.every(n=>n.reacts.includes(S.me.id)),"運営のノートにスタンプを押す","+"+P.note,"notes"],
