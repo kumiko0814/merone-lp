@@ -226,32 +226,22 @@ footer a{padding-block:6px;gap:5px}
 /* 大きく見る（12/21 追加）：Android・パソコンは動画の枠ごと画面いっぱい、iPhone は動画の全画面 */
 .big{display:flex;align-items:center;gap:4px;padding:6px 12px;border:0;border-radius:50px;min-height:40px;font-weight:800;color:#fff;background:linear-gradient(107deg,#df315a,#b60740 86%)}
 .resync+.big{margin-left:0}
+.pp{display:flex;align-items:center;padding:5px 13px;border-radius:50px;border:1px solid var(--line);color:var(--wine);min-height:40px;font-weight:700;background:#fff}
+.seek{flex:1 0 100%;width:100%;min-height:36px;margin:2px 0 0;accent-color:#c81c4f}
 .stage:fullscreen{width:100%;height:100%;max-width:none;aspect-ratio:auto;border-radius:0;box-shadow:none;background:#000}
 .stage:-webkit-full-screen{width:100%;height:100%;max-width:none;aspect-ratio:auto;border-radius:0;box-shadow:none;background:#000}
 .stage:fullscreen video{background:#000}
 .stage:-webkit-full-screen video{background:#000}
 .fsx{position:absolute;top:12px;right:12px;top:max(12px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));z-index:5;border:0;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;color:#fff;background:rgba(20,24,30,.62)}
 
-/* 個別カウンセリングの予約（12/21 追加・ボットのスイッチ COUNSEL が入っていて空き枠があるときだけ出る） */
+/* 個別相談の予約（12/21・プロラインの予約カレンダーへのボタン。スイッチ BOOK_ON が入っていて、その人のリンクに番号があるときだけ出る） */
 .book{max-width:760px;margin:26px auto 0;padding:26px 24px 24px;background:#ffffffee;border-radius:22px;border:1px solid #f2dcdf;box-shadow:0 12px 24px -18px #722e4430}
 .book .who{font-weight:600;font-size:13px;color:#a43b56}
 .book h3{margin:6px 0 4px;font-size:clamp(17px,1.6vw,21px);line-height:1.5;color:var(--ink);letter-spacing:.02em}
 .bk-lead{margin-top:8px;font-size:14px;line-height:1.85;color:var(--body)}
-.bk-days{display:flex;flex-direction:column;gap:14px;margin-top:16px}
-.bk-date{font-size:14px;font-weight:700;color:var(--ink)}
-.bk-times{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.bk-t{min-width:84px;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid #db9db0;background:#fff;color:var(--red);font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
-.bk-t[aria-pressed="true"]{background:linear-gradient(107deg,#df315a,#b60740 86%);color:#fff;border-color:transparent}
-.bk-form{display:flex;flex-direction:column;gap:12px;margin-top:18px;padding-top:16px;border-top:1px dashed #e7c9c6}
-.bk-pick{font-weight:700;color:var(--wine);font-size:15px}
-.bk-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--ink)}
-.bk-form input,.bk-form textarea{font:inherit;font-size:16px;font-weight:400;padding:10px 12px;border-radius:12px;border:1px solid #e3cfd3;background:#fff;color:var(--ink);width:100%;box-sizing:border-box}
-.bk-form textarea{resize:vertical;min-height:72px}
-.bk-err{font-size:13px;color:var(--red);line-height:1.7}
-.bk-done{margin-top:14px;padding:16px;border-radius:16px;background:var(--pink);line-height:1.85;font-size:14px;color:var(--ink)}
-.bk-done b{display:block;font-size:17px;color:var(--wine)}
-.bk-done a{color:var(--red);word-break:break-all}
-@media(max-width:700px){.book{padding:20px 21px 18px;margin-top:20px;border-radius:17px}.book h3{font-size:18px}.bk-t{min-width:76px}}
+.book .bk-go{margin-top:16px}
+.book .bk-go:after{content:"";width:7px;height:7px;border-top:1.5px solid;border-right:1.5px solid;transform:rotate(45deg)}
+@media(max-width:700px){.book{padding:20px 21px 18px;margin-top:20px;border-radius:17px}.book h3{font-size:18px}}
 </style>
 </head>
 <body>
@@ -305,12 +295,12 @@ footer a{padding-block:6px;gap:5px}
 <button class="tap" id="tap" type="button" hidden>▶ タップで再生する</button>
 <button class="fsx" id="fsx" type="button" hidden>× 小さく戻す</button>
 </div>
-<div class="bar" id="bar" hidden><span class="onair">再放送中</span><span class="el" id="el">0:00</span><button class="resync" id="resync" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>音が出ないとき</button><button class="big" id="big" type="button" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>大きく見る</button></div>
+<div class="bar" id="bar" hidden><span class="onair" id="onair">再放送中</span><span class="el" id="el">0:00</span><button class="pp" id="pp" type="button">一時停止</button><button class="resync" id="resync" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>音が出ないとき</button><button class="big" id="big" type="button" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>大きく見る</button><input class="seek" id="seek" type="range" min="0" max="5059" step="1" value="0" aria-label="見たい場面を選ぶ" hidden></div>
 </div>
 <div class="ended" id="ended" hidden><h3 id="endedTitle">再放送は終了しました</h3><p>入会・お支払いのご相談・迷っていることは、下のボタンからLINEにお送りいただけます。</p></div>
 
         <div id="note">
-          <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M12 11v5m0-9v.2" stroke-width="2.1"/></svg><p><strong>早送り・巻き戻しはできません。</strong>ページを閉じている間も再放送は進みます。開き直すと、その時点の場面からご覧いただけます。</p></div>
+          <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M12 11v5m0-9v.2" stroke-width="2.1"/></svg><p id="noteSeek"><strong>早送り・巻き戻しはできません。</strong>途中で止めることはできます。ページを閉じても、開き直すと続きからご覧いただけます。最後まで見終わると、2回目からは早送り・巻き戻しができます。</p></div>
           <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><p>再生すると音が出ます。音量をご確認ください。</p></div>
         </div>
         <noscript><p class="noscript">再放送をご覧いただくには、JavaScript を有効にしてください。</p></noscript>
@@ -347,18 +337,10 @@ footer a{padding-block:6px;gap:5px}
       <div class="offer"><p id="offerText">動画の中の「今夜24時まで」「明日まで」は、12/20 当日にご参加の方へのご案内です。<br>再放送をご覧の方は、<b>12月25日（金）23:59まで</b>に、LINEに「入会」「相談」「迷い」のどれかを送ってください。再放送をご覧の方へのご案内を、LINEでお伝えします。</p></div>
       <div class="ways"><article class="way main"><p class="who">Re:che に申し込む方</p><h3>入会する</h3><p>お支払い方法も、このあとLINEで一緒に決められます。</p><a class="btn btn-main" href="https://line.me/R/oaMessage/%40856sfsvy/?%E5%85%A5%E4%BC%9A">LINEに「入会」と送る</a></article><article class="way"><p class="who">お支払いについて相談したい方</p><h3>お支払いを相談する</h3><p>分割・お振込とカードの併用・頭金払いなど、ご希望をお聞かせください。月々のシミュレーションも一緒にできます。</p><a class="btn btn-line" href="https://line.me/R/oaMessage/%40856sfsvy/?%E7%9B%B8%E8%AB%87">LINEに「相談」と送る</a></article><article class="way"><p class="who">ご入会を迷っている方</p><h3>迷っていることを伝える</h3><p>迷うのは自然なことです。どんなことでも、LINEでお返事します。</p><a class="btn btn-line" href="https://line.me/R/oaMessage/%40856sfsvy/?%E8%BF%B7%E3%81%84">LINEに「迷い」と送る</a></article></div>
       <div class="book" id="book" hidden aria-labelledby="t-book">
-        <p class="who">迷い中の方は個別相談も可能</p>
-        <h3 id="t-book">個別相談の日時を選ぶ</h3>
+        <p class="who">迷い中の方は個別カウンセリングも可能</p>
+        <h3 id="t-book">個別カウンセリングの日時を選ぶ</h3>
         <p class="bk-lead">ご都合のよい日時を選んでください。担当のスタッフが、1時間ほどお話をうかがいます。</p>
-        <div class="bk-days" id="bkDays"></div>
-        <form class="bk-form" id="bkForm" hidden novalidate>
-          <p class="bk-pick" id="bkPick"></p>
-          <label>お名前（LINEのお名前）<input id="bkName" maxlength="30" autocomplete="name" enterkeyhint="next"></label>
-          <label>当日いちばん聞きたいこと（空いていても大丈夫です）<textarea id="bkQ" maxlength="200" rows="3"></textarea></label>
-          <button class="btn btn-main" id="bkGo" type="submit">この日時で予約する</button>
-          <p class="bk-err" id="bkErr" role="alert" hidden></p>
-        </form>
-        <div class="bk-done" id="bkDone" role="status" hidden></div>
+        <a class="btn btn-main bk-go" id="bkLink" href="#book" target="_blank" rel="noopener">個別カウンセリングの日時を選ぶ</a>
       </div>
       <p class="fallback">LINEが開かない場合は、このページが届いたLINEに<br class="small">「入会」「相談」「迷い」のどれかを送ってください。<br>順番にお返事します。</p>
     </div>
@@ -380,7 +362,7 @@ var FLOW=[[0, "スクール Re:che のご案内", ["添削してくれたサポ�
 function durLabel(sec){var m=Math.round(sec/300)*5;return m>=60?Math.floor(m/60)+"時間"+(m%60?m%60+"分":""):m+"分";}
 /* --------------------------------------------------------------------------- */
 
-if(new URLSearchParams(location.search).get("reset")==="1"){ try{ ["xmas1220_rerun_start_v1","rr_done_"+PAGE,"rr_uid_"+PAGE].forEach(function(k){ localStorage.removeItem(k); }); }catch(e){} }
+if(new URLSearchParams(location.search).get("reset")==="1"){ try{ ["xmas1220_rerun_start_v1","xmas1220_rerun_pos_v1","xmas1220_rerun_full_v1","rr_done_"+PAGE,"rr_uid_"+PAGE].forEach(function(k){ localStorage.removeItem(k); }); }catch(e){} }
 /* 視聴の記録（見ている人は何もしない）：リンクに ?uid= が付いている人だけ、節目ごとにボットへ送る */
 var RR=(function(){
   var API="https://merone-ai-boss-bot-production.up.railway.app/rerun/api/watch", UKEY="rr_uid_"+PAGE, DKEY="rr_done_"+PAGE;
@@ -426,16 +408,32 @@ var RR=(function(){
   /* 再放送の経過秒 → 動画の中の秒（飛ばす区間を足す） */
   function toVideo(e){ var v=e; skips.forEach(function(r){ if(v>=r[0]) v+=(r[1]-r[0]); }); return v; }
   function inSkip(t){ for(var i=0;i<skips.length;i++){ if(t>=skips[i][0] && t<skips[i][1]) return skips[i]; } return null; }
+  /* 動画の中の秒 → 再放送の経過秒（飛ばす区間を引く） */
+  function fromVideo(t){ var e=t; skips.forEach(function(r){ if(t>r[0]) e-=Math.min(t,r[1])-r[0]; }); return Math.max(0,e); }
 
-  var KEY="xmas1220_rerun_start_v1", until=new Date(PERSONAL_UNTIL).getTime();
+  var KEY="xmas1220_rerun_start_v1", PKEY="xmas1220_rerun_pos_v1", FKEY="xmas1220_rerun_full_v1", until=new Date(PERSONAL_UNTIL).getTime();
   var start=null; try{ start=Number(localStorage.getItem(KEY))||null; }catch(x){}
   if(start && start>until) start=null;
+  /* 12/21 途中で止められる形に変更：見た位置 pos（再放送の経過・秒）は、再生している間だけ進む。止めている間・ページを閉じている間は進まない。
+     1回目は早送り・巻き戻しができない（位置がずれたら見た位置へ戻す）。最後まで見た人（full）は、2回目から自由に動かせる（free） */
+  var pos=0, full=false, free=false, freeT=toVideo(0);
+  try{
+    full=localStorage.getItem(FKEY)==="1";
+    var sp=localStorage.getItem(PKEY);
+    if(sp!==null && sp!=="" && isFinite(Number(sp))) pos=Math.min(TOTAL,Math.max(0,Number(sp)));
+    else if(start && (Date.now()-start)/1000>=TOTAL && RR.wasDone()) full=true;   /* 前の作り（時刻どおりに進む形）で最後まで見た人 */
+  }catch(x){}
+  if(!start && !full) pos=0;
+  if(pos>=TOTAL-1) full=true;
 
   var $=function(id){ return document.getElementById(id); };
   var v=$("v"), gate=$("gate"), g1=$("g1"), g2=$("g2"), btn=$("enter"), tap=$("tap"), bar=$("bar"), el=$("el"), cd=$("cd"), startLabel=$("startLabel");
+  var seek=$("seek"), pp=$("pp"), onair=$("onair"), noteSeek=$("noteSeek");
   var ready=false, entered=false, finished=false, hls=null, broken=false, loadStarted=false, useNative=false, retryT=0, loadT0=Date.now();
-  function elapsed(){ return (now()-start)/1000; }
-  function target(){ return toVideo(Math.max(0,elapsed())); }
+  var wantPlay=false, lastWall=0, saveAt=0, internalUntil=0, dragging=false, lastPauseAt=0, prevWant=false, fsEndAt=0;
+  /* いま映すべき場面（動画の中の秒）：1回目は見た位置、2回目は本人が選んだ場面 */
+  function target(){ return free?freeT:toVideo(pos); }
+  function save(force){ if(NOW0||free||!start||!entered) return; var n=Date.now(); if(!force && n-saveAt<5000) return; saveAt=n; try{ localStorage.setItem(PKEY,String(Math.round(pos*10)/10)); }catch(x){} }
 
   /* 動画の読み込み：iPhone・iPad・Mac の Safari（LINE の中も）は直接。それ以外は hls.js（読めない・遅いときは直接） */
   var ua=navigator.userAgent||"";
@@ -447,7 +445,7 @@ var RR=(function(){
     hls.on(Hls.Events.MANIFEST_PARSED,function(){ ready=true; });
     hls.on(Hls.Events.ERROR,function(_,d){
       if(!d||!d.fatal) return;
-      if(d.type===Hls.ErrorTypes.MEDIA_ERROR){ try{ hls.recoverMediaError(); if(loadStarted){ hls.startLoad(target()); seekTo(target()); } }catch(x){} return; }
+      if(d.type===Hls.ErrorTypes.MEDIA_ERROR){ internalUntil=Date.now()+4000; try{ hls.recoverMediaError(); if(loadStarted){ hls.startLoad(target()); seekTo(target()); } }catch(x){} return; }
       /* 通信の失敗：3秒おいて、読み込み前なら最初から、再生中ならいまの場面から読み直す */
       clearTimeout(retryT);
       retryT=setTimeout(function(){ try{ if(!ready){ hls.loadSource(VIDEO); } else if(loadStarted){ hls.startLoad(target()); } }catch(x){} },3000);
@@ -465,8 +463,8 @@ var RR=(function(){
     document.head.appendChild(sc);
   }
   /* 直接の再生で通信が切れて止まったとき：3秒おいて、いまの場面から読み直す */
-  function reloadNative(){ if(!useNative||finished) return; try{ v.src=VIDEO; v.load(); }catch(x){} if(entered){ seekTo(target()); play(); } }
-  v.addEventListener("error",function(){ if(useNative && !finished){ clearTimeout(retryT); retryT=setTimeout(reloadNative,3000); } });
+  function reloadNative(){ if(!useNative||finished) return; internalUntil=Date.now()+4000; try{ v.src=VIDEO; v.load(); }catch(x){} if(entered){ seekTo(target()); if(wantPlay) play(); } }
+  v.addEventListener("error",function(){ if(useNative && !finished){ internalUntil=Date.now()+8000; clearTimeout(retryT); retryT=setTimeout(reloadNative,3000); } });
   /* ボタンを押したとき：止まっていたら、まず読み直す */
   function kick(){
     if(useNative && v.error){ clearTimeout(retryT); try{ v.src=VIDEO; v.load(); }catch(x){} }
@@ -483,77 +481,143 @@ var RR=(function(){
   /* 受付の期限を過ぎたら、過ぎた日時の案内は出さない */
   var afterShown=false, finTick=false;
   function afterUntil(){ if(afterShown||now()<=until) return; afterShown=true; $("offerText").innerHTML=OFFER_AFTER; $("factUntil").hidden=true; }
-  function seekTo(t){ try{ if(v.readyState>=1){ v.currentTime=t; } else { v.addEventListener("loadedmetadata",function(){ try{ v.currentTime=toVideo(Math.max(0,elapsed())); }catch(x){} },{once:true}); } }catch(x){} }
+  function seekTo(t){ try{ if(v.readyState>=1){ v.currentTime=t; } else { v.addEventListener("loadedmetadata",function(){ try{ v.currentTime=target(); }catch(x){} },{once:true}); } }catch(x){} }
   function play(){ var p; try{ p=v.play(); }catch(x){ tap.hidden=false; return; } if(p&&p.then){ p.then(function(){ tap.hidden=true; }).catch(function(){ tap.hidden=false; }); } }
   function showDone(){ var d=$("done"); if(d.hidden){ d.hidden=false; if(!NOW0) RR.markDone(); } $("fix").hidden=false; $("page").classList.add("has-fix"); }
 
-  function finish(){
-    if(entered){ try{ RR.end(); }catch(x){} showDone(); }
-    finished=true; try{ v.pause(); }catch(x){} try{ if(hls) hls.stopLoad(); }catch(x){}
+  /* 表示の切り替え：1回目（早送り・巻き戻し不可）と2回目（バーで自由に動かせる） */
+  function setMode(){
+    seek.hidden=!free; onair.textContent=free?"2回目の視聴":"再放送中";
+    noteSeek.innerHTML=(free||full)?"<strong>2回目は、早送り・巻き戻しができます。</strong>動画の下のバーを動かすと、見たい場面に移れます。途中で止めることもできます。":"<strong>早送り・巻き戻しはできません。</strong>途中で止めることはできます。ページを閉じても、開き直すと続きからご覧いただけます。最後まで見終わると、2回目からは早送り・巻き戻しができます。";
+  }
+  function syncPP(){ var p=v.paused; pp.textContent=p?"再生する":"一時停止"; pp.setAttribute("aria-label",p?"再生する":"一時停止する"); }
+  function exitFull(){
     try{ if(fsEl()&&exitFS){ var r=exitFS.call(document); if(r&&r.catch) r.catch(function(){}); } }catch(x){}
     try{ if(v.webkitDisplayingFullscreen&&v.webkitExitFullscreen) v.webkitExitFullscreen(); }catch(x){}
+  }
+
+  function finish(){
+    if(entered){ try{ RR.end(); }catch(x){} showDone(); }
+    finished=true; wantPlay=false; try{ v.pause(); }catch(x){} try{ if(hls) hls.stopLoad(); }catch(x){}
+    exitFull();
     $("vwrap").hidden=true; $("ended").hidden=false; $("note").hidden=true;
-    cd.textContent=""; startLabel.textContent=entered||start?"再放送は終了しました":"再放送の受付は終了しました";
+    cd.textContent=""; startLabel.textContent=entered||start||full?"再放送は終了しました":"再放送の受付は終了しました";
     $("endedTitle").textContent=startLabel.textContent;
     $("fix").hidden=false; $("page").classList.add("has-fix");
     if(!finTick){ finTick=true; setTimeout(tick,30000); }   /* 終わったあとも、締切を過ぎたら締切後の文に切り替える */
+  }
+  /* 1回目を最後まで見た：見終わった方への枠を出し、「もう一度見る」（2回目・自由に動かせる）の入口に戻す */
+  function complete(){
+    try{ RR.end(); }catch(x){} showDone();
+    full=true; pos=TOTAL;
+    if(!NOW0){ try{ localStorage.setItem(FKEY,"1"); localStorage.setItem(PKEY,String(TOTAL)); }catch(x){} }
+    if(now()>until){ finish(); return; }
+    entered=false; free=false; wantPlay=false;
+    try{ v.pause(); }catch(x){}
+    exitFull();
+    gate.hidden=false; bar.hidden=true; tap.hidden=true; setMode();
+  }
+  /* 位置の見張り。1回目：見た位置より先へ・前へ動いていたら戻す（進んでよいのは、実際に経った時間の分だけ）。2回目：飛ばす区間に入ったときだけ直す */
+  function guard(){
+    if(!entered||finished) return;
+    var n=Date.now(), ct; try{ ct=v.currentTime; }catch(x){ return; }
+    if(v.readyState<1){ lastWall=n; return; }
+    if(free){
+      var sk=inSkip(ct);
+      if(sk && !v.seeking){ try{ v.currentTime=sk[1]; }catch(x){} ct=sk[1]; }
+      if(!dragging && !v.seeking) freeT=Math.min(LEN,Math.max(toVideo(0),ct));
+      lastWall=n; return;
+    }
+    if(v.seeking){ lastWall=n; return; }
+    var exp=toVideo(pos), d=ct-exp, allowed=(lastWall?Math.max(0,(n-lastWall)/1000):0)+1.5;
+    lastWall=n;
+    if(d>=0 && d<=allowed){ if(d>0 && !inSkip(ct)) pos=Math.min(TOTAL,Math.max(pos,fromVideo(ct))); }
+    else if(d<0 && d>-0.75){ /* ごく小さなずれはそのまま */ }
+    else { try{ v.currentTime=exp; }catch(x){} }
   }
 
   function tick(){
     afterUntil();
     if(finished){ if(!afterShown) setTimeout(tick,30000); return; }
     var slow=!ready && !broken && Date.now()-loadT0>30000;
-    if(!start){
-      if(now()>until){ finish(); return; }
-      startLabel.textContent="ボタンを押すと始まります";
-      cd.textContent="";
-      if(broken){ g1.textContent="このブラウザでは再生できません"; g2.textContent="Safari か Chrome で開き直してください。"; btn.disabled=true; }
-      else if(slow){ g1.textContent="読み込みに時間がかかっています"; g2.textContent="電波のよいところで、このページを開き直してください。"; btn.textContent="再放送を始める"; btn.disabled=true; }
-      else { g1.textContent=ready?"いつでも始められます":"再放送を読み込んでいます"; g2.textContent="約"+durLabel(TOTAL)+"・始めると当日と同じ流れで進みます"; btn.textContent="再放送を始める"; btn.disabled=!ready; }
-      fitGate(); setTimeout(tick,1000); return;
-    }
-    var e=elapsed();
-    if(e>=TOTAL){ finish(); return; }
-    startLabel.textContent="視聴開始 "+jlabel(start);
-    cd.textContent="あと "+hms(TOTAL-e);
     if(!entered){
+      if(now()>until && (!start || full)){ finish(); return; }   /* 期限後：まだ始めていない人・見終わった人は終了。途中の人は続きを見られる */
       if(broken){ g1.textContent="このブラウザでは再生できません"; g2.textContent="Safari か Chrome で開き直してください。"; }
       else if(slow){ g1.textContent="読み込みに時間がかかっています"; g2.textContent="電波のよいところで、このページを開き直してください。"; }
-      else { g1.textContent="再放送中です（"+hms(e)+" 経過）"; g2.textContent="押すと、いまの場面から見られます"; }
-      btn.textContent="続きから見る"; btn.disabled=!ready||broken;
-      fitGate();
-    } else {
-      el.textContent=hms(e)+" / "+hms(TOTAL);
-      var tgt=toVideo(e);
-      try{
-        if(v.playbackRate!==1) v.playbackRate=1; if(v.defaultPlaybackRate!==1) v.defaultPlaybackRate=1;   /* 全画面で速度を変えられても1倍に戻す */
-        var sk=inSkip(v.currentTime);
-        if(!v.seeking && v.readyState>=1 && (sk || Math.abs(v.currentTime-tgt)>4)){ v.currentTime=tgt; }
-        if(v.paused && !v.ended && tap.hidden){ play(); }
-      }catch(x){}
-      var pc=RR.tick(e,!v.paused,TOTAL); if(pc>=90) showDone();
+      if(full){
+        startLabel.textContent="最後までご覧いただきました"; cd.textContent="";
+        if(!broken && !slow){ g1.textContent=ready?"もう一度ご覧いただけます":"再放送を読み込んでいます"; g2.textContent="2回目は、早送り・巻き戻しができます"; }
+        btn.textContent="もう一度見る";
+      } else if(!start){
+        startLabel.textContent="ボタンを押すと始まります"; cd.textContent="";
+        if(!broken && !slow){ g1.textContent=ready?"いつでも始められます":"再放送を読み込んでいます"; g2.textContent="約"+durLabel(TOTAL)+"・途中で止めることができます"; }
+        btn.textContent="再放送を始める";
+      } else {
+        startLabel.textContent="視聴開始 "+jlabel(start); cd.textContent="あと "+hms(TOTAL-pos);
+        if(!broken && !slow){ g1.textContent=pos>=1?"続きから見られます（"+hms(pos)+" まで視聴）":"いつでも始められます"; g2.textContent="押すと、前回の続きから始まります"; }
+        btn.textContent="続きから見る";
+      }
+      btn.disabled=!ready||broken||slow;
+      fitGate(); setTimeout(tick,1000); return;
     }
+    guard();
+    if(free){
+      var fe=fromVideo(freeT);
+      startLabel.textContent="2回目のご視聴です"; cd.textContent="";
+      el.textContent=hms(fe)+" / "+hms(TOTAL);
+      if(!dragging) seek.value=String(Math.round(fe));
+    } else {
+      if(pos>=TOTAL-1){ complete(); setTimeout(tick,1000); return; }
+      startLabel.textContent="視聴開始 "+jlabel(start);
+      cd.textContent="あと "+hms(TOTAL-pos);
+      el.textContent=hms(pos)+" / "+hms(TOTAL);
+      try{ if(v.playbackRate!==1) v.playbackRate=1; if(v.defaultPlaybackRate!==1) v.defaultPlaybackRate=1; }catch(x){}   /* 全画面で速度を変えられても1倍に戻す */
+      var pc=RR.tick(pos,!v.paused,TOTAL); if(pc>=90) showDone();
+      save(false);
+    }
+    try{ if(wantPlay && v.paused && !v.ended && tap.hidden){ play(); } }catch(x){}   /* 読み直しなどで止まったときだけ自動で再開（本人が止めたときは再開しない） */
+    syncPP();
     setTimeout(tick,1000);
   }
 
   function enter(){
     if(!ready||finished||entered||broken) return;
-    if(!start){
-      var t=now(); if(t>until){ finish(); return; }
-      start=t; if(!NOW0){ try{ localStorage.setItem(KEY,String(t)); }catch(x){} }
+    if(full){
+      if(now()>until){ finish(); return; }
+      free=true; freeT=toVideo(0);
+    } else {
+      if(!start){
+        var t=now(); if(t>until){ finish(); return; }
+        start=t; pos=0; if(!NOW0){ try{ localStorage.setItem(KEY,String(t)); localStorage.setItem(PKEY,"0"); }catch(x){} }
+      }
+      free=false;
     }
-    var e=elapsed(); if(e>=TOTAL){ finish(); return; }
-    entered=true; gate.hidden=true; bar.hidden=false;
-    var tgt=toVideo(Math.max(0,e));
+    entered=true; wantPlay=true; lastWall=0; gate.hidden=true; bar.hidden=false; setMode();
+    var tgt=target();
     if(hls && !loadStarted){ loadStarted=true; try{ hls.startLoad(tgt); }catch(x){} }
     v.muted=false; play(); seekTo(tgt);
-    try{ RR.open(TOTAL); }catch(x){}
+    if(!free){ try{ RR.open(TOTAL); }catch(x){} }
   }
+  /* 本人が止める・再生する */
+  function userPause(){ if(!entered||finished) return; wantPlay=false; try{ v.pause(); }catch(x){} tap.hidden=false; save(true); syncPP(); }
+  function userPlay(){
+    if(!entered||finished) return;
+    wantPlay=true; if(useNative && v.error) kick(); v.muted=false;
+    if(free){ if(v.ended || fromVideo(v.currentTime)>=TOTAL-0.5){ freeT=toVideo(0); seekTo(freeT); } }
+    else { var ex=toVideo(pos); if(v.readyState<1 || Math.abs(v.currentTime-ex)>1) seekTo(ex); }
+    play(); syncPP();
+  }
+  function toggle(){ if(!entered||finished) return; if(v.paused) userPlay(); else userPause(); }
   btn.addEventListener("click",enter);
-  tap.addEventListener("click",function(){ kick(); v.muted=false; play(); seekTo(target()); });
-  $("resync").addEventListener("click",function(){ kick(); try{ v.muted=false; v.volume=1; }catch(x){} seekTo(target()); play(); });
+  tap.addEventListener("click",userPlay);
+  pp.addEventListener("click",toggle);
+  $("resync").addEventListener("click",function(){ kick(); try{ v.muted=false; v.volume=1; }catch(x){} userPlay(); });
+  /* 2回目のバー：離したときに、その場面へ移る */
+  seek.max=String(Math.floor(TOTAL));
+  seek.addEventListener("input",function(){ if(!free||!entered) return; dragging=true; el.textContent=hms(Number(seek.value))+" / "+hms(TOTAL); });
+  seek.addEventListener("change",function(){ dragging=false; if(!free||!entered||finished) return; freeT=toVideo(Math.min(TOTAL-1,Math.max(0,Number(seek.value)))); seekTo(freeT); });
   /* 大きく見る：Android・パソコンは枠ごと画面いっぱい（横向きにできれば横向き）、iPhone は動画を全画面に。
-     全画面の中で動画を進めたり戻したりしても、1秒ごとの合わせ直しで当日の場面に戻る */
+     1回目は、全画面の中で動画を進めたり戻したりしても、見張り（guard）で見た位置に戻る */
   var stage=$("stage"), big=$("big"), fsx=$("fsx");
   var reqFS=stage.requestFullscreen||stage.webkitRequestFullscreen, exitFS=document.exitFullscreen||document.webkitExitFullscreen;
   var canStageFS=!!reqFS && !!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
@@ -574,12 +638,28 @@ var RR=(function(){
   fsx.addEventListener("click",function(){ try{ if(fsEl()&&exitFS){ var r=exitFS.call(document); if(r&&r.catch) r.catch(function(){}); } }catch(x){} });
   function onFS(){ var on=fsEl()===stage; fsx.hidden=!on; if(!on){ try{ if(screen.orientation&&screen.orientation.unlock) screen.orientation.unlock(); }catch(x){} } }
   document.addEventListener("fullscreenchange",onFS); document.addEventListener("webkitfullscreenchange",onFS);
-  $("cover").addEventListener("click",function(ev){ ev.preventDefault(); });
+  $("cover").addEventListener("click",function(ev){ ev.preventDefault(); toggle(); });   /* 動画をタップ：止める・再生する */
   $("cover").addEventListener("contextmenu",function(ev){ ev.preventDefault(); });
   v.addEventListener("contextmenu",function(ev){ ev.preventDefault(); });
-  v.addEventListener("ratechange",function(){ try{ if(v.playbackRate!==1) v.playbackRate=1; }catch(x){} });
-  v.addEventListener("playing",function(){ tap.hidden=true; });   /* 全画面の中で本人が再生したときも「タップで再生する」を消す */
-  v.addEventListener("ended",function(){ if(entered && elapsed()>=TOTAL-6) finish(); });
+  v.addEventListener("ratechange",function(){ try{ if(!free && v.playbackRate!==1) v.playbackRate=1; }catch(x){} });
+  v.addEventListener("playing",function(){ tap.hidden=true; syncPP(); });   /* 全画面の中で本人が再生したときも「タップで再生する」を消す */
+  v.addEventListener("timeupdate",guard); v.addEventListener("seeked",guard);
+  /* 止まったとき：本人が止めた（全画面の中の停止ボタンも）なら、そのまま止めておく。読み直しの途中の停止は数えない */
+  v.addEventListener("pause",function(){
+    if(!entered||finished) return;
+    var n=Date.now(); lastPauseAt=n; prevWant=wantPlay;
+    if(n<internalUntil || v.error) return;
+    if(n-fsEndAt<1200 && wantPlay){ play(); return; }   /* iPhone：全画面を閉じたときに勝手に止まった分は再開する */
+    wantPlay=false; if(!v.ended) tap.hidden=false; save(true); syncPP();
+  });
+  v.addEventListener("webkitendfullscreen",function(){ fsEndAt=Date.now(); if(entered && !finished && prevWant && fsEndAt-lastPauseAt<1200){ wantPlay=true; play(); } });
+  v.addEventListener("ended",function(){
+    if(!entered||finished) return;
+    if(free){ wantPlay=false; tap.hidden=false; syncPP(); return; }
+    guard(); if(pos>=TOTAL-6) complete();
+  });
+  window.addEventListener("pagehide",function(){ save(true); });
+  document.addEventListener("visibilitychange",function(){ if(document.hidden) save(true); });
 
   /* お話の流れ */
   var fl=$("flow");
@@ -591,7 +671,8 @@ var RR=(function(){
     li.appendChild(d); fl.appendChild(li);
   });
   $("factMin").textContent=durLabel(TOTAL);
-  if(RR.wasDone()) showDone();
+  if(RR.wasDone()||full) showDone();
+  setMode();
   tick();
 })();
 </script>
@@ -657,70 +738,19 @@ var RR=(function(){
 </script>
 
 <script>
-/* 個別カウンセリングの予約：空き枠はボット（クローザーの Google カレンダーの「予約可能」）から。スイッチが切れている・枠が無いときは何も出さない */
+/* 個別相談の予約：プロライン（Re:che 12月チャレンジ）の予約カレンダーへ、その人専用のリンクでつなぐ。
+   スイッチ BOOK_ON が false・リンクに番号（uid）が無い・受付の期限を過ぎた、のどれかなら何も出さない */
 (function(){
-  var API="https://merone-ai-boss-bot-production.up.railway.app/rerun/api/counsel/", PAGE="xmas1220-rerun", ACCT="xmas", DONE="rr_counsel_"+PAGE;
-  var $=function(id){ return document.getElementById(id); };
-  var box=$("book"), days=$("bkDays"), form=$("bkForm"), pick=$("bkPick"), nameI=$("bkName"), qI=$("bkQ"), go=$("bkGo"), err=$("bkErr"), done=$("bkDone");
-  if(!box) return;
-  var q=new URLSearchParams(location.search), uid=(q.get("uid")||"").trim();
+  var BOOK_ON=false, BOOK_URL="https://ht0xbqzr.autosns.app/cl/cVhZCYgMD6", PAGE="xmas1220-rerun";
+  var box=document.getElementById("book"), link=document.getElementById("bkLink");
+  if(!box || !link || !BOOK_ON) return;
+  var uid=(new URLSearchParams(location.search).get("uid")||"").trim();
   if(!/^[A-Za-z0-9]{4,12}$/.test(uid)){ try{ uid=localStorage.getItem("rr_uid_"+PAGE)||""; }catch(e){ uid=""; } }
-  if(!/^[A-Za-z0-9]{4,12}$/.test(uid)) uid="";
-  var W=["日","月","火","水","木","金","土"], chosen="", busy=false;
-  function p2(n){ return (n<10?"0":"")+n; }
-  function jst(iso){ var d=new Date(Date.parse(iso)+9*3600000); return { day:(d.getUTCMonth()+1)+"月"+d.getUTCDate()+"日（"+W[d.getUTCDay()]+"）", time:p2(d.getUTCHours())+":"+p2(d.getUTCMinutes()) }; }
-  function esc(t){ return String(t).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
-  function showDone(r){
-    days.hidden=true; form.hidden=true; box.querySelector(".bk-lead").hidden=true;
-    var h="<b>ご予約を受け付けました</b>"+esc(r.label)+"<br>担当："+esc(r.closer);
-    if(r.join && /^https:\/\//.test(r.join)) h+="<br>当日は、こちらから入ってください：<br><a href=\""+esc(r.join)+"\" target=\"_blank\" rel=\"noopener\">"+esc(r.join)+"</a>";
-    h+= r.line ? "<br>LINEにも同じ内容をお送りしました。" : "<br>この画面を、スクリーンショットなどで残しておいてください。";
-    done.innerHTML=h; done.hidden=false; box.hidden=false;
-  }
-  try{ var saved=JSON.parse(localStorage.getItem(DONE)||"null"); if(saved && saved.label && saved.end>Date.now()){ showDone(saved); return; } }catch(e){}
-  function render(slots){
-    days.innerHTML=""; var groups={}, order=[];
-    slots.forEach(function(s){ var j=jst(s); if(!groups[j.day]){ groups[j.day]=[]; order.push(j.day); } groups[j.day].push([s,j.time]); });
-    order.forEach(function(d){
-      var g=document.createElement("div"); g.className="bk-day";
-      var t=document.createElement("p"); t.className="bk-date"; t.textContent=d; g.appendChild(t);
-      var w=document.createElement("div"); w.className="bk-times";
-      groups[d].forEach(function(x){ var b=document.createElement("button"); b.type="button"; b.className="bk-t"; b.textContent=x[1]; b.setAttribute("aria-pressed", x[0]===chosen?"true":"false"); b.addEventListener("click",function(){ choose(x[0]); }); w.appendChild(b); });
-      g.appendChild(w); days.appendChild(g);
-    });
-  }
-  var last=[];
-  function choose(s){ chosen=s; render(last); var j=jst(s); pick.textContent=j.day+" "+j.time+"〜 を選びました"; form.hidden=false; err.hidden=true; try{ nameI.focus({preventScroll:true}); }catch(e){} }
-  function load(cb){
-    fetch(API+"slots",{mode:"cors",cache:"no-store"}).then(function(r){ return r.json(); }).then(function(d){
-      if(!d || !d.ok || !d.on){ box.hidden=true; return; }
-      last=d.slots||[];
-      if(!last.length){ if(cb){ days.innerHTML='<p class="bk-lead">ただいま、ご予約いただける日時がありません。</p>'; form.hidden=true; } else { box.hidden=true; } return; }
-      if(chosen && last.indexOf(chosen)<0){ chosen=""; form.hidden=true; }
-      render(last); box.hidden=false; if(cb) cb();
-    }).catch(function(){ if(!cb) box.hidden=true; });
-  }
-  form.addEventListener("submit",function(ev){
-    ev.preventDefault(); if(busy) return;
-    var name=nameI.value.trim();
-    if(!chosen){ err.textContent="日時を選んでください。"; err.hidden=false; return; }
-    if(!name){ err.textContent="お名前を入れてください。"; err.hidden=false; try{ nameI.focus(); }catch(e){} return; }
-    busy=true; go.disabled=true; go.textContent="予約しています…"; err.hidden=true;
-    fetch(API+"book",{method:"POST",mode:"cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({p:PAGE,a:ACCT,u:uid,s:chosen,name:name,q:qI.value.trim()})})
-      .then(function(r){ return r.json().catch(function(){ return {ok:false,error:"http"+r.status}; }); })
-      .then(function(d){
-        if(d && d.ok){ var keep={label:d.label,closer:d.closer,join:d.join||"",line:!!d.line,end:Date.parse(chosen)+3600000}; try{ localStorage.setItem(DONE,JSON.stringify(keep)); }catch(e){} showDone(keep); return; }
-        var e=(d&&d.error)||"";
-        if(e==="already"){ err.textContent="すでに "+(d.label||"")+" でご予約いただいています。日時を変えたいときは、LINEでお知らせください。"; }
-        else if(e==="taken"){ err.textContent="この時間は、先にご予約が入りました。ほかの時間を選んでください。"; load(function(){}); }
-        else if(e==="off"){ err.textContent="ただいま予約を受け付けていません。LINEに「迷い」と送ってください。"; }
-        else { err.textContent="うまく予約できませんでした。少し時間をおいて、もう一度お試しください。"; }
-        err.hidden=false;
-      })
-      .catch(function(){ err.textContent="通信がうまくいきませんでした。電波のよいところで、もう一度お試しください。"; err.hidden=false; })
-      .then(function(){ busy=false; go.disabled=false; go.textContent="この日時で予約する"; });
-  });
-  load();
+  if(!/^[A-Za-z0-9]{4,12}$/.test(uid)) return;
+  var until=new Date(PERSONAL_UNTIL).getTime();
+  if(isFinite(until) && Date.now()>until) return;
+  link.href=BOOK_URL+"?uid="+encodeURIComponent(uid);
+  box.hidden=false;
 })();
 </script>
 </body>
