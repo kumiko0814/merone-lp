@@ -27,7 +27,10 @@ button{background:none;border:0;color:inherit;font:inherit;padding:0}
 .brand img{width:136px}
 .mast nav{font-size:14px;letter-spacing:.035em;font-weight:600;gap:clamp(24px,3vw,44px)}
 .mast nav a{padding-block:10px}
-.ask{gap:8px;color:var(--red);border:1px solid #eab3c2;border-radius:40px;padding-inline:21px;line-height:1.6}
+.ask{gap:8px;color:var(--red);border:1px solid #eab3c2;border-radius:40px;padding-inline:19px;line-height:1.6;display:none}
+.mast nav .ask-join{color:#fff;border-color:transparent;background:linear-gradient(107deg,#df315a,#b60740 86%);box-shadow:0 5px 13px -5px #ab214866}
+.ask-counsel{background:#fff}.tag{flex:none;font-style:normal;font-weight:800;font-size:.8em;line-height:1.5;letter-spacing:.02em;color:#fff;background:#b9782d;border-radius:50px;padding:0 .62em;white-space:nowrap}
+@media(min-width:1101px){.ask{display:flex}.mast nav{gap:clamp(16px,2vw,30px)}}
 .ask .i{width:20px;height:20px}
 .btn,.ask,.mast nav a{transition:box-shadow .2s,transform .2s,background-color .2s,color .2s}
 .btn{justify-content:center;gap:9px;min-height:54px;padding:13px 23px;border-radius:60px;text-align:center;line-height:1.5;font-size:16px;font-weight:700;letter-spacing:.045em}
@@ -113,7 +116,7 @@ h2{font-size:clamp(22px,2.1vw,29px)}
 .ended p,.done p{font-size:14px;margin-top:8px}
 .done{margin-top:20px}.done .label{font-size:13px;margin:0 0 7px;color:var(--wine)}
 .responses{display:grid;gap:10px;margin:18px auto 0;max-width:370px}
-@media(min-width:961px) and (min-height:710px){.primary{position:sticky;top:22px}.has-fix .primary,.started:not(.ok) .primary{position:static}}
+@media(min-width:961px) and (min-height:800px){.primary{position:sticky;top:22px}.has-fix .primary,.started:not(.ok) .primary{position:static}}
 .caption,.fallback{font-size:13px;color:var(--muted);line-height:1.8}
 .caption{margin:13px 0 6px;font-size:14px;color:var(--body)}.readme{font-size:12.5px;color:var(--muted);margin-bottom:18px}
 .tabs{display:flex;gap:3px;background:#faf2f2;border-radius:14px;padding:4px}
@@ -151,9 +154,26 @@ h2{font-size:clamp(22px,2.1vw,29px)}
 .small{display:none}footer{justify-content:space-between;gap:10px;padding:24px 0;color:var(--muted);font-size:12px}
 footer a{padding-block:6px;gap:5px}
 .fix{position:fixed;bottom:0;left:0;right:0;padding:10px 0 max(10px,env(safe-area-inset-bottom,0px));z-index:9;background:#fffcfaeb;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
-.fix .btn{max-width:415px;margin:auto}.at-contact .fix{display:none}
-.has-fix{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}.has-fix.at-contact{padding-bottom:0}
-@media(hover:hover){.mast nav a:hover,footer a:hover{color:var(--red)}.btn:not(:disabled):hover,.ask:hover{transform:translateY(-2px);box-shadow:0 10px 22px -5px #b220494d}.flow summary:hover .tt{color:var(--red)}.tabs button:hover{color:var(--wine)}}
+.page{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+.cta{display:grid;grid-template-columns:1fr 1.18fr;gap:10px;max-width:700px}
+.cta-b{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:54px;padding:5px 8px 6px;border-radius:17px;text-align:center;line-height:1.35;transition:box-shadow .2s,transform .2s}
+.cta-b:active{transform:translateY(1px)}
+.cta-s{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.03em}
+.cta-m{font-size:15.5px;font-weight:800;letter-spacing:.03em;white-space:nowrap}
+.cta-join{color:#fff;background:linear-gradient(107deg,#df315a,#b60740 86%);box-shadow:0 7px 16px -6px #ab214866,inset 0 1px 1px #ffffff55}
+.cta-join .cta-s{opacity:.93}
+.cta-counsel{color:var(--red);background:#fff;box-shadow:0 0 0 1.5px #d98aa1 inset,0 7px 16px -9px #ab214850}
+.cta-counsel .cta-s{color:var(--wine)}
+.book .who{display:flex;align-items:center;gap:7px}.book .tag{font-size:11.5px}
+#mayoi,#book{scroll-margin-top:16px}
+/* 動画の上の案内（12/21）：止められること・早送り巻き戻しができないことを、見る前に伝える */
+.rule{display:flex;flex-wrap:wrap;gap:6px 8px;margin:-9px 0 15px;font-size:13px;font-weight:700;line-height:1.5}
+.rule span{display:inline-flex;align-items:center;gap:6px;padding:5px 13px 5px 10px;border-radius:50px}
+.rule .i{width:15px;height:15px;stroke-width:2.2}
+.rule .can{color:#7a5113;background:#fff5e1;box-shadow:0 0 0 1px #efd9ae inset}
+.rule .cant{color:var(--wine);background:var(--pink);box-shadow:0 0 0 1px #f3ccd6 inset}
+.started .rule{margin-bottom:17px}
+@media(hover:hover){.mast nav a:hover,footer a:hover{color:var(--red)}.mast nav .ask-join:hover{color:#fff}.btn:not(:disabled):hover,.ask:hover,.cta-b:hover{transform:translateY(-2px);box-shadow:0 10px 22px -5px #b220494d}.flow summary:hover .tt{color:var(--red)}.tabs button:hover{color:var(--wine)}}
 @media(max-width:1100px){
  .wrap{width:91%}.hero .scene{width:87%}.ways{gap:14px}.way{padding:22px 18px}.cinema{gap:3.4vw;grid-template-columns:1.55fr 1fr}
  .tabs button{font-size:13px}.airDate{font-size:12px}
@@ -209,6 +229,10 @@ footer a{padding-block:6px;gap:5px}
  .facts .length{display:none}.row .airDate{display:none}
  .short-length{display:block;color:var(--muted);font-size:12px;font-weight:600}.when{display:inline;color:var(--wine);font-size:12px}.past .facts{display:none}.page:not(.past) .facts:has(#factUntil[hidden]){display:none}
 }
+@media(min-width:701px) and (min-height:481px){.page{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}.cta{gap:14px}.cta-b{min-height:60px;border-radius:19px}.cta-s{font-size:12.5px;gap:7px}.cta-m{font-size:17.5px}}
+@media(max-width:500px){.cta{gap:8px}.cta-b{border-radius:15px}.cta-m{font-size:14.5px}.cta-s{font-size:10.5px;gap:4px}.rule{font-size:12px;margin:-6px 0 13px}.rule span{padding:4px 11px 4px 8px}}
+@media(max-width:345px){.cta-m{font-size:13.5px;letter-spacing:0}.cta-s{font-size:10px;letter-spacing:0}}
+@media(max-height:480px){.page{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}.fix{padding-top:7px;padding-bottom:max(7px,env(safe-area-inset-bottom,0px))}.cta-b{flex-direction:row;gap:9px;min-height:42px}}
 @media(max-width:360px){
  .mast nav{gap:11px;font-size:11.5px}.mast nav .ask{padding-inline:10px}.brand img{width:89px}h2{font-size:19px}
  .tabs button{font-size:13px}.flow summary{grid-template-columns:72px auto}.flow .at{font-size:10.5px}
@@ -219,7 +243,7 @@ footer a{padding-block:6px;gap:5px}
  .watching .primary,.watching #movie{display:contents}
  .watching #vwrap{background:white;position:sticky;top:0;padding:8px 0 10px;z-index:5;box-shadow:0 12px 10px -12px #4b273320}
  .watching .bar{margin-top:6px}
- .watching #program,.watching #program summary,.watching #program button,.watching #done a{scroll-margin-top:min(calc(51.25vw + 65px),455px)}
+ .watching #program,.watching #program summary,.watching #program button,.watching #done a,.watching #mayoi,.watching #book{scroll-margin-top:min(calc(51.25vw + 65px),455px)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 
@@ -251,7 +275,8 @@ footer a{padding-block:6px;gap:5px}
   <nav aria-label="ページ内メニュー">
     <a class="watchNav" href="#movie">再放送を見る</a>
     <a href="#program">再放送の内容</a>
-    <a class="ask" href="#next"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8 10.9c0 4.6-4.5 8.2-9.9 8.2l-1.5-.1-5.7 2.4 1.2-4.1a7.8 7.8 0 0 1-3.7-6.4C2.2 6.5 6.5 3 12 3s9.8 3.5 9.8 7.9Z"/><path d="M8 11h.1m3.8 0h.1m3.8 0h.1" stroke-width="2.6"/></svg>入会・ご相談</a>
+    <a class="ask ask-join" href="https://line.me/R/oaMessage/%40856sfsvy/?%E5%85%A5%E4%BC%9A">ご入会の方はこちら</a>
+    <a class="ask ask-counsel" id="askCounsel" href="#mayoi">迷い中の方は<b class="tag">限定10名</b>無料カウンセリング</a>
   </nav>
 </header>
 <main>
@@ -282,6 +307,7 @@ footer a{padding-block:6px;gap:5px}
           <h2 id="t-movie"><span class="titleIcon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5.2c0-1.3 1.2-2 2.3-1.4l12 7a1.4 1.4 0 0 1 0 2.5l-12 7c-1 .6-2.3-.1-2.3-1.4Z" fill="currentColor" stroke="none"/></svg></span>再放送の会場</h2>
           <span class="airDate">12/20（日）21:00 開催</span><span class="short-length">約1時間25分</span>
         </div>
+        <p class="rule" id="rule"><span class="can"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13m7-13v13" stroke-width="2.8"/></svg>途中で止められます</span><span class="cant"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/></svg>早送り・巻き戻しはできません</span></p>
         <p class="status" id="status"><b id="startLabel">再放送の準備をしています</b><span class="cd" id="cd" role="timer"></span></p>
         <div id="vwrap">
 <div class="stage" id="stage">
@@ -335,19 +361,19 @@ footer a{padding-block:6px;gap:5px}
         </div>
       </div>
       <div class="offer"><p id="offerText">動画の中の「今夜24時まで」「明日まで」は、12/20 当日にご参加の方へのご案内です。<br>再放送をご覧の方は、<b>12月25日（金）23:59まで</b>に、LINEに「入会」「相談」「迷い」のどれかを送ってください。再放送をご覧の方へのご案内を、LINEでお伝えします。</p></div>
-      <div class="ways"><article class="way main"><p class="who">Re:che に申し込む方</p><h3>入会する</h3><p>お支払い方法も、このあとLINEで一緒に決められます。</p><a class="btn btn-main" href="https://line.me/R/oaMessage/%40856sfsvy/?%E5%85%A5%E4%BC%9A">LINEに「入会」と送る</a></article><article class="way"><p class="who">お支払いについて相談したい方</p><h3>お支払いを相談する</h3><p>分割・お振込とカードの併用・頭金払いなど、ご希望をお聞かせください。月々のシミュレーションも一緒にできます。</p><a class="btn btn-line" href="https://line.me/R/oaMessage/%40856sfsvy/?%E7%9B%B8%E8%AB%87">LINEに「相談」と送る</a></article><article class="way"><p class="who">ご入会を迷っている方</p><h3>迷っていることを伝える</h3><p>迷うのは自然なことです。どんなことでも、LINEでお返事します。</p><a class="btn btn-line" href="https://line.me/R/oaMessage/%40856sfsvy/?%E8%BF%B7%E3%81%84">LINEに「迷い」と送る</a></article></div>
+      <div class="ways"><article class="way main"><p class="who">Re:che に申し込む方</p><h3>入会する</h3><p>お支払い方法も、このあとLINEで一緒に決められます。</p><a class="btn btn-main" href="https://line.me/R/oaMessage/%40856sfsvy/?%E5%85%A5%E4%BC%9A">LINEに「入会」と送る</a></article><article class="way"><p class="who">お支払いについて相談したい方</p><h3>お支払いを相談する</h3><p>分割・お振込とカードの併用・頭金払いなど、ご希望をお聞かせください。月々のシミュレーションも一緒にできます。</p><a class="btn btn-line" href="https://line.me/R/oaMessage/%40856sfsvy/?%E7%9B%B8%E8%AB%87">LINEに「相談」と送る</a></article><article class="way" id="mayoi"><p class="who">ご入会を迷っている方</p><h3>迷っていることを伝える</h3><p>迷うのは自然なことです。どんなことでも、LINEでお返事します。<span id="mayoiCounsel">無料カウンセリングをご希望の方も、こちらからどうぞ。</span></p><a class="btn btn-line" href="https://line.me/R/oaMessage/%40856sfsvy/?%E8%BF%B7%E3%81%84">LINEに「迷い」と送る</a></article></div>
       <div class="book" id="book" hidden aria-labelledby="t-book">
-        <p class="who">迷い中の方は個別カウンセリングも可能</p>
-        <h3 id="t-book">個別カウンセリングの日時を選ぶ</h3>
-        <p class="bk-lead">ご都合のよい日時を選んでください。担当のスタッフが、1時間ほどお話をうかがいます。</p>
-        <a class="btn btn-main bk-go" id="bkLink" href="#book" target="_blank" rel="noopener">個別カウンセリングの日時を選ぶ</a>
+        <p class="who">迷い中の方へ<b class="tag">限定10名</b></p>
+        <h3 id="t-book">無料の個別カウンセリング</h3>
+        <p class="bk-lead">スクールについてのシミュレーションを一緒にしましょう。担当のスタッフが、1時間ほどお話をうかがいます。12/26（土）までの日時から選べます。</p>
+        <a class="btn btn-main bk-go" id="bkLink" href="#book" target="_blank" rel="noopener">日時を選んで予約する</a>
       </div>
       <p class="fallback">LINEが開かない場合は、このページが届いたLINEに<br class="small">「入会」「相談」「迷い」のどれかを送ってください。<br>順番にお返事します。</p>
     </div>
   </section>
 </main>
 <footer class="wrap"><span>運営　株式会社Merone</span><a href="#top">ページ上部へ <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></footer>
-<div class="fix" id="fix" hidden><div class="wrap"><a class="btn btn-main" href="#next"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8 10.9c0 4.6-4.5 8.2-9.9 8.2l-1.5-.1-5.7 2.4 1.2-4.1a7.8 7.8 0 0 1-3.7-6.4C2.2 6.5 6.5 3 12 3s9.8 3.5 9.8 7.9Z"/><path d="M8 11h.1m3.8 0h.1m3.8 0h.1" stroke-width="2.6"/></svg>入会・ご相談はこちら<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></a></div></div>
+<div class="fix" id="fix"><div class="wrap cta"><a class="cta-b cta-join" id="ctaJoin" href="https://line.me/R/oaMessage/%40856sfsvy/?%E5%85%A5%E4%BC%9A"><span class="cta-s">ご入会の方は</span><span class="cta-m">LINEで入会する</span></a><a class="cta-b cta-counsel" id="ctaCounsel" href="#mayoi"><span class="cta-s">迷い中の方は<b class="tag">限定10名</b></span><span class="cta-m">無料カウンセリング</span></a></div></div>
 </div>
 <script>
 /* ▼ここだけ直せば反映されます ------------------------------------------------ */
@@ -488,6 +514,7 @@ var RR=(function(){
   /* 表示の切り替え：1回目（早送り・巻き戻し不可）と2回目（バーで自由に動かせる） */
   function setMode(){
     seek.hidden=!free; onair.textContent=free?"2回目の視聴":"再放送中";
+    var rule=$("rule"); if(rule){ rule.classList.toggle("second",!!(free||full)); rule.querySelector(".can").lastChild.nodeValue=(free||full)?"2回目は、早送り・巻き戻しができます":"途中で止められます"; rule.querySelector(".cant").hidden=!!(free||full); }
     noteSeek.innerHTML=(free||full)?"<strong>2回目は、早送り・巻き戻しができます。</strong>動画の下のバーを動かすと、見たい場面に移れます。途中で止めることもできます。":"<strong>早送り・巻き戻しはできません。</strong>途中で止めることはできます。ページを閉じても、開き直すと続きからご覧いただけます。最後まで見終わると、2回目からは早送り・巻き戻しができます。";
   }
   function syncPP(){ var p=v.paused; pp.textContent=p?"再生する":"一時停止"; pp.setAttribute("aria-label",p?"再生する":"一時停止する"); }
@@ -500,7 +527,7 @@ var RR=(function(){
     if(entered){ try{ RR.end(); }catch(x){} showDone(); }
     finished=true; wantPlay=false; try{ v.pause(); }catch(x){} try{ if(hls) hls.stopLoad(); }catch(x){}
     exitFull();
-    $("vwrap").hidden=true; $("ended").hidden=false; $("note").hidden=true;
+    $("vwrap").hidden=true; $("ended").hidden=false; $("note").hidden=true; if($("rule")) $("rule").hidden=true;
     cd.textContent=""; startLabel.textContent=entered||start||full?"再放送は終了しました":"再放送の受付は終了しました";
     $("endedTitle").textContent=startLabel.textContent;
     $("fix").hidden=false; $("page").classList.add("has-fix");
@@ -749,8 +776,11 @@ var RR=(function(){
   if(!/^[A-Za-z0-9]{4,12}$/.test(uid)) return;
   var until=new Date(PERSONAL_UNTIL).getTime();
   if(isFinite(until) && Date.now()>until) return;
-  link.href=BOOK_URL+"?uid="+encodeURIComponent(uid);
+  var url=BOOK_URL+"?uid="+encodeURIComponent(uid);
+  link.href=url;
   box.hidden=false;
+  ["ctaCounsel","askCounsel"].forEach(function(k){ var a=document.getElementById(k); if(a){ a.href=url; a.target="_blank"; a.rel="noopener"; } });
+  var mc=document.getElementById("mayoiCounsel"); if(mc) mc.hidden=true;
 })();
 </script>
 </body>
