@@ -230,6 +230,7 @@ footer a{padding-block:6px;gap:5px}
  .short-length{display:block;color:var(--muted);font-size:12px;font-weight:600}.when{display:inline;color:var(--wine);font-size:12px}.past .facts{display:none}.page:not(.past) .facts:has(#factUntil[hidden]){display:none}
 }
 @media(min-width:701px) and (min-height:481px){.page{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}.cta{gap:14px}.cta-b{min-height:60px;border-radius:19px}.cta-s{font-size:12.5px;gap:7px}.cta-m{font-size:17.5px}}
+@media(max-width:430px){.cta .lim{display:none}}
 @media(max-width:500px){.cta{gap:8px}.cta-b{border-radius:15px}.cta-m{font-size:14.5px}.cta-s{font-size:10.5px;gap:4px}.rule{font-size:12px;margin:-6px 0 13px}.rule span{padding:4px 11px 4px 8px}}
 @media(max-width:345px){.cta-m{font-size:13.5px;letter-spacing:0}.cta-s{font-size:10px;letter-spacing:0}}
 @media(max-height:480px){.page{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}.fix{padding-top:7px;padding-bottom:max(7px,env(safe-area-inset-bottom,0px))}.cta-b{flex-direction:row;gap:9px;min-height:42px}}
@@ -276,7 +277,7 @@ footer a{padding-block:6px;gap:5px}
     <a class="watchNav" href="#movie">再放送を見る</a>
     <a href="#program">再放送の内容</a>
     <a class="ask ask-join" href="https://line.me/R/oaMessage/%40856sfsvy/?%E5%85%A5%E4%BC%9A">ご入会の方はこちら</a>
-    <a class="ask ask-counsel" id="askCounsel" href="#book">迷い中の方は<b class="tag">限定10名</b>無料カウンセリング</a>
+    <a class="ask ask-counsel" id="askCounsel" href="#book">迷い中の方は<b class="tag"><span class="lim">限定10名・</span>残り6枠</b>無料カウンセリング</a>
   </nav>
 </header>
 <main>
@@ -361,13 +362,13 @@ footer a{padding-block:6px;gap:5px}
         </div>
       </div>
       <div class="offer"><p id="offerText">動画の中の「今夜24時まで」「明日まで」は、12/20 当日にご参加の方へのご案内です。<br>再放送をご覧の方は、<b>12月25日（金）23:59まで</b>に、LINEに「入会」と送るか、個別カウンセリングをお申し込みください。再放送をご覧の方へのご案内を、LINEでお伝えします。</p></div>
-      <div class="ways"><article class="way main"><p class="who">Re:che に申し込む方</p><h3>入会する</h3><p>お支払い方法も、このあとLINEで一緒に決められます。</p><a class="btn btn-main" href="https://line.me/R/oaMessage/%40856sfsvy/?%E5%85%A5%E4%BC%9A">LINEに「入会」と送る</a></article><article class="way" id="book" aria-labelledby="t-book"><p class="who">お支払いのご相談・迷い中の方<b class="tag">限定10名</b></p><h3 id="t-book">無料の個別カウンセリング</h3><p class="bk-lead">分割・お振込とカードの併用・頭金払いなどのご相談も、迷っていることも、担当のスタッフがうかがいます。スクールについてのシミュレーションを一緒にしましょう。<span id="bkHow">ボタンを押すと、「個別カウンセリング」と入った状態でLINEが開きます。そのまま送信してください。</span></p><a class="btn btn-line" id="bkLink" href="https://line.me/R/oaMessage/%40856sfsvy/?%E5%80%8B%E5%88%A5%E3%82%AB%E3%82%A6%E3%83%B3%E3%82%BB%E3%83%AA%E3%83%B3%E3%82%B0">LINEで申し込む</a></article></div>
+      <div class="ways"><article class="way main"><p class="who">Re:che に申し込む方</p><h3>入会する</h3><p>お支払い方法も、このあとLINEで一緒に決められます。</p><a class="btn btn-main" href="https://line.me/R/oaMessage/%40856sfsvy/?%E5%85%A5%E4%BC%9A">LINEに「入会」と送る</a></article><article class="way" id="book" aria-labelledby="t-book"><p class="who">お支払いのご相談・迷い中の方<b class="tag"><span class="lim">限定10名・</span>残り6枠</b></p><h3 id="t-book">無料の個別カウンセリング</h3><p class="bk-lead">分割・お振込とカードの併用・頭金払いなどのご相談も、迷っていることも、担当のスタッフがうかがいます。スクールについてのシミュレーションを一緒にしましょう。<span id="bkHow">ボタンを押すと、「個別カウンセリング」と入った状態でLINEが開きます。そのまま送信してください。</span></p><a class="btn btn-line" id="bkLink" href="https://line.me/R/oaMessage/%40856sfsvy/?%E5%80%8B%E5%88%A5%E3%82%AB%E3%82%A6%E3%83%B3%E3%82%BB%E3%83%AA%E3%83%B3%E3%82%B0">LINEで申し込む</a></article></div>
       <p class="fallback">LINEが開かない場合は、このページが届いたLINEに<br class="small">「入会」または「個別カウンセリング」と送ってください。<br>順番にお返事します。</p>
     </div>
   </section>
 </main>
 <footer class="wrap"><span>運営　株式会社Merone</span><a href="#top">ページ上部へ <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></footer>
-<div class="fix" id="fix"><div class="wrap cta"><a class="cta-b cta-join" id="ctaJoin" href="https://line.me/R/oaMessage/%40856sfsvy/?%E5%85%A5%E4%BC%9A"><span class="cta-s">ご入会の方は</span><span class="cta-m">LINEで入会する</span></a><a class="cta-b cta-counsel" id="ctaCounsel" href="#book"><span class="cta-s">迷い中の方は<b class="tag">限定10名</b></span><span class="cta-m">無料カウンセリング</span></a></div></div>
+<div class="fix" id="fix"><div class="wrap cta"><a class="cta-b cta-join" id="ctaJoin" href="https://line.me/R/oaMessage/%40856sfsvy/?%E5%85%A5%E4%BC%9A"><span class="cta-s">ご入会の方は</span><span class="cta-m">LINEで入会する</span></a><a class="cta-b cta-counsel" id="ctaCounsel" href="#book"><span class="cta-s">迷い中の方は<b class="tag"><span class="lim">限定10名・</span>残り6枠</b></span><span class="cta-m">無料カウンセリング</span></a></div></div>
 </div>
 <script>
 /* ▼ここだけ直せば反映されます ------------------------------------------------ */
