@@ -148,6 +148,7 @@ function cleanName(raw){
 }
 var urlName=cleanName(query.get('n')), name=urlName;
 if(!name){try{name=cleanName(localStorage.getItem(NAMEKEY));}catch(e){}}
+else{try{localStorage.setItem(NAMEKEY,name);}catch(e){}}
 var uid=/^[A-Za-z0-9_-]{1,64}$/.test(query.get('u')||'')?query.get('u'):'';
 var acct=/^[a-z0-9]{1,12}$/.test(query.get('a')||'')?query.get('a'):'';
 // 視聴ページで「どこまで見たか」を残すため、どのLINEのだれか（a= と u=）を同じサイトの端末に控える（視聴ページが読む）
