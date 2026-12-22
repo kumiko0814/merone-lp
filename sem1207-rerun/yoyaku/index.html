@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#fffaf7"><meta name="format-detection" content="telephone=no">
-<title>再放送のご予約｜メルカリ勉強会＆スクール説明会｜Re : che</title>
+<title>再放送のご予約｜2026年と2027年の税金の話、それに伴うメルカリでの売上の作り方とスクール説明会｜Re : che</title>
 <style>
 :root{--ink:#3d4147;--sub:#685e66;--rose:#a63360;--rose2:#b94075;--line:#eadfe3;--navy:#293b4c;--soft:#fff5f8;--script:"Snell Roundhand","Savoye LET","Brush Script MT",cursive}
 *{box-sizing:border-box}
@@ -85,8 +85,8 @@ footer{margin-top:34px;text-align:center;font-size:12px;color:#8a7f85}
 <span class="script" lang="en" aria-hidden="true">Reservation</span>
 <p class="forname" id="forName" hidden></p>
 <h1 id="pickTitle" tabindex="-1"><span>ご都合のよい日時</span>を、<br>1つお選びください</h1>
-<p class="lead">メルカリ勉強会＆スクール説明会の再放送です。選んだ時間になると、専用の視聴ページで勉強会が始まります。</p>
-<p class="facts"><span>視聴時間 <b>約2時間</b></span><span>参加費 <b>無料</b></span><span>スマホで視聴できます</span></p>
+<p class="lead">「2026年と2027年の税金の話、それに伴うメルカリでの売上の作り方とスクール説明会」の再放送です。選んだ時間になると、専用の視聴ページで勉強会が始まります。</p>
+<p class="facts"><span>視聴時間 <b>約100分</b></span><span>参加費 <b>無料</b></span><span>スマホで視聴できます</span></p>
 </div>
 <div class="wrap">
 <p class="current" id="current" hidden><span>いまのご予約：<b id="currentWhen"></b></span><button type="button" class="textbtn" id="keep">変更しない</button></p>
@@ -119,7 +119,7 @@ footer{margin-top:34px;text-align:center;font-size:12px;color:#8a7f85}
 'use strict';
 (function(){
 // 再放送の予約ページ。時刻はすべて日本時間。選んだ回は視聴ページ（../?start=）にそのまま渡す。
-var SLOTS=['10:00','15:00','18:00','21:00'], DAYS=4, LENGTH=7140, SPAN=(LENGTH+600)*1000, KEY='sem1207_yoyaku', NAMEKEY='sem1207_yoyaku_name', API='https://merone-ai-boss-bot-production.up.railway.app/rerun/api/book';
+var SLOTS=['10:00','15:00','18:00','21:00'], DAYS=4, LENGTH=5736, SPAN=(LENGTH+600)*1000, KEY='sem1207_yoyaku', NAMEKEY='sem1207_yoyaku_name', API='https://merone-ai-boss-bot-production.up.railway.app/rerun/api/book';
 var query=new URLSearchParams(location.search);
 if(query.get('debug')==='1'){window.addEventListener('error',function(e){var el=document.getElementById('err')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'err'}));el.textContent+=(e.message||'error')+' @'+(e.lineno||'')+'\n';});}
 function byId(id){return document.getElementById(id);}
