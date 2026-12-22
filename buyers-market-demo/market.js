@@ -132,17 +132,17 @@ function viewRegister(){
   return `<div class="grid2 signup">
     <form class="card registration" id="regForm" novalidate>
       <div class="spread">${fieldHead("id","バイヤー会員登録")}${b.verified?'<span class="pill ok">確認済み</span>':'<span class="pill wait">未提出</span>'}</div>
-      <p class="guidance">古物商許可証をお持ちの方が対象です。登録料・月会費はかかりません。</p>
+      <p class="guidance">古物商許可をお持ちの方が対象です。<span class="unit">登録料・月会費は無料です。</span></p>
+      <p class="demo-guide">${icon('info')}デモではサンプル情報のまま進めます。ご自身の許可証は不要です。</p>
       <div class="fields">
         <div class="field"><label for="rName">お名前・屋号</label><input type="text" id="rName" value="${esc(b.name)}" autocomplete="off"></div>
         <div class="field"><label for="rPermit">古物商許可番号<span class="normal">（12桁）</span></label><input type="text" id="rPermit" inputmode="numeric" value="${esc(b.permit)}" autocomplete="off" aria-describedby="rPermitHint rPermitErr"><span class="sr" id="rPermitHint">許可証に書かれた「第◯◯◯◯号」の数字12桁</span><span class="err" role="alert" id="rPermitErr"></span></div>
         <div class="field"><label for="rPref">許可を出した公安委員会</label><select id="rPref">${PREFS.map(p=>`<option ${p===b.pref?"selected":""}>${p}</option>`).join("")}</select></div>
         <div class="field"><label for="rSchool">スクールの受講状況</label><select id="rSchool">${["在籍中","修了","受講していない"].map(p=>`<option ${p===b.school?"selected":""}>${p}</option>`).join("")}</select></div>
-        <div class="field full"><label for="rFile">許可証の写真<span class="normal">（デモでは省略可）</span></label>
+        <div class="field full"><label for="rFile">許可証の写真<span class="normal">（デモでは添付不要）</span></label>
           <div class="drop">${icon("upload")}<input type="file" id="rFile" accept="image/*,.pdf" aria-describedby="fileHint"><div><b>ファイルを選択</b><span id="fileHint" class="hint">${b.file?esc(b.file):"画像またはPDF"}</span></div></div>
         </div>
       </div>
-      <p class="demo-guide">${icon('info')}デモではサンプル情報のまま進めます。実際の個人情報は入力しないでください。</p>
       <button class="btn primary" type="submit">${b.verified?"登録内容を更新して次へ":"許可証を提出して次へ"}</button>
       <p class="small muted">デモでは提出後すぐに確認済みになります。本番では運営が許可証の写真と番号を確認してからご利用いただけます。</p>
     </form>
@@ -203,11 +203,11 @@ function viewMarket(){
   let lots=allLots().filter(l=>b.filter==="all"||l.kind===b.filter);
   lots=lots.map(l=>({l,s:matchScore(l).s})).sort((a,c)=>c.s-a.s).map(x=>x.l);
   return `<div class="market-head spread">
-    ${heading("For you","あなたに合う案件",[b.want.length?esc(b.want.join("・")):"品目の指定なし",b.way.map(w=>w==="consign"?"委託":"買い取り").join("・")||"仕入れ方の指定なし",b.cap==="200"?"月100着より多い":"月"+esc(b.cap)+"着まで"].join("　/　"))}
+    ${heading("For you","あなたに合う案件",[b.want.length?esc(b.want.join("・")):"品目の指定なし",b.way.map(w=>w==="consign"?"委託":"買い取り").join("・")||"仕入れ方の指定なし",b.cap==="200"?"月100着より多い":"月"+esc(b.cap)+"着まで"].map((v,i)=>i?`<span class="unit">${v}</span>`:v).join(" / "))}
     <button type="button" class="btn sub" data-step="prefs">${icon("sliders")}条件を変える</button>
   </div>
   <div class="spread filters"><div class="seg" role="group" aria-label="案件の絞り込み">${filters.map(([k,t])=>`<button type="button" data-filter="${k}" aria-pressed="${b.filter===k}">${t}</button>`).join("")}</div><span class="small muted" role="status">${lots.length}件 ・ 一致度順</span></div>
-  <div class="cards">${lots.map(lotCard).join("")||'<p class="muted">この条件の案件はまだありません。</p>'}</div>`;
+  <div class="cards catalog">${lots.map(lotCard).join("")||'<p class="muted">この条件の案件はまだありません。</p>'}</div>`;
 }
 
 function entryCard(e){
@@ -289,7 +289,7 @@ function viewSupplier(){
   const rows=SUPPLIER_SAMPLE.map(r=>{const sl=r.sold*r.avg, x=settle(sl,r.sold,p); return Object.assign({},r,{sales:sl,back:sl-x.fee-x.pass})});
   return `
   <div class="shell workspace views supplier">
-  ${heading("For suppliers","在庫を預ける","検品から出品、販売、発送までMeroneが引き受けます。販売者はMeroneで、古物商許可を確認した会員が販売を担当します。")}
+  ${heading("For suppliers","在庫を預ける","Meroneが販売者となり、古物商許可を確認した会員と一緒に、検品から出品・販売・発送まで引き受けます。")}
   <div class="grid3">
     <div class="tile"><span>毎月の固定費</span><b class="num">${yen(p.fixed)}</b><small>1社ごと</small></div>
     <div class="tile"><span>販売手数料</span><b class="num">販売額の${p.rate}%</b><small>売れた分だけ</small></div>
@@ -306,7 +306,6 @@ function viewSupplier(){
         <label class="small"><input type="checkbox" id="eTag" ${e.tagcut?"checked":""}> ブランドタグを切って販売する</label>
         <label class="small"><input type="checkbox" id="eFloor" ${e.floor?"checked":""}> 値下げの下限を決める（想定単価の8割まで）</label></div>
       <div class="field"><label for="eUnsold">売れ残ったとき</label><select id="eUnsold">${["供給元へ返却","Merone が買い取り","会員向けにまとめ売り"].map(c=>`<option ${c===e.unsold?"selected":""}>${c}</option>`).join("")}</select></div>
-      <div class="row"><button class="btn" type="submit">この内容で預ける</button></div>
     </form>
     <div class="stack">
       <div class="card stack" id="estOut" aria-live="polite">
@@ -315,11 +314,12 @@ function viewSupplier(){
           <dt>販売額（${e.qty}点 × ${yen(e.price)}${p.st<100?"・消化率"+p.st+"%":""}）</dt><dd class="num">${yen(sales)}</dd>
           <dt>販売手数料（${p.rate}%）</dt><dd class="num">− ${yen(s.fee)}</dd>
           <dt>固定費</dt><dd class="num">− ${yen(p.fixed)}</dd>
-          ${p.bearer==="supplier"?`<dt>販売先の手数料・送料（実費）</dt><dd class="num">− ${yen(s.pass)}</dd>`:""}
-          <dt style="color:var(--ink);font-weight:700">お戻しする金額</dt><dd class="num" style="font-size:20px">${yen(back)}</dd>
+          ${p.bearer==="supplier"?`<dt>販売先の手数料・送料</dt><dd class="num">− ${yen(s.pass)}</dd>`:""}
+          <dt style="color:var(--ink);font-weight:700">精算額</dt><dd class="num" style="font-size:20px">${yen(back)}</dd>
         </dl>
         <p class="small muted">販売額の ${sales?Math.round(back/sales*100):0}% が戻ります。${p.bearer==="supplier"?"販売先（フリマ等）の手数料と送料は実費で差し引く想定です。":"販売先の手数料と送料は Merone の手数料に含む想定です。"}</p>
       </div>
+      <button type="submit" form="estForm" class="btn deposit">この内容で預ける</button>
       <div class="note">タグの扱いと値下げの下限は、会員が案件を選ぶときに表示されます。デモの販売期間は60日です。</div>
     </div>
   </div>
@@ -392,9 +392,9 @@ function chartSvg(rows){
 function overview(){
   const p=state.sim, rows=simulate(p), r12=rows[11], r24=rows[23];
   return `<div class="grid3">
-    <div class="tile"><span>12か月目の月間手取り</span><b class="num">${man(r12.net)}</b><small class="num">${Math.round(r12.makers)}社（提携先経由 ${Math.round(r12.sm)}社）・累計 ${man(r12.cum)}</small></div>
-    <div class="tile key"><span>24か月目の月間手取り</span><b class="num">${man(r24.net)}</b><small class="num">${Math.round(r24.makers)}社（提携先経由 ${Math.round(r24.sm)}社）・累計 ${man(r24.cum)}</small></div>
-    <div class="tile"><span>24か月目に必要な売り手</span><b class="num">${Math.round(r24.members).toLocaleString()}人</b><small class="num">月 ${Math.round(r24.items).toLocaleString()}着 ÷ 1人 月${p.perMember}着</small></div>
+    <div class="tile"><span>12か月目の<span class="unit">月間手取り</span></span><b class="num">${man(r12.net)}</b><small class="num">${Math.round(r12.makers)}社（提携先経由 ${Math.round(r12.sm)}社）・累計 ${man(r12.cum)}</small></div>
+    <div class="tile key"><span>24か月目の<span class="unit">月間手取り</span></span><b class="num">${man(r24.net)}</b><small class="num">${Math.round(r24.makers)}社（提携先経由 ${Math.round(r24.sm)}社）・累計 ${man(r24.cum)}</small></div>
+    <div class="tile"><span>24か月目の<span class="unit">必要人数</span></span><b class="num">${Math.round(r24.members).toLocaleString()}人</b><small class="num">月 ${Math.round(r24.items).toLocaleString()}着 ÷ 1人 月${p.perMember}着</small></div>
   </div>
   `;
 }
@@ -459,14 +459,14 @@ function ledger(){
 function viewOps(){
   const p=state.sim;
   return `<div class="shell workspace views ops">
-    ${heading("Business overview","運営・事業の数字","メーカーから預かった商品を会員が販売します。会員の登録料・月会費は無料で、供給元からの手数料と取引の成約手数料が収入になります。")}
+    ${heading("Business overview","運営・事業の数字","メーカーの在庫を会員が販売します。収入はメーカーからの固定費・販売手数料と、取引の成約手数料です。")}
     <nav class="jump" aria-label="運営メニュー">
-      <button data-jump="calc">収益試算</button><button data-jump="record">取引の集計</button><button data-jump="fees">収入の内訳</button><button data-jump="compare">他社との比較</button>
+      <button data-jump="calc">収益試算</button><button data-jump="record">取引の集計</button><button data-jump="fees">収入の内訳</button><button data-jump="compare">他社比較</button>
     </nav>
     <section class="simulation stack" id="calc">
       <div id="overview" aria-live="polite">${overview()}</div>
       <div class="card stack controls">
-    <div class="row" style="justify-content:space-between"><h2>収益シミュレーション<span class="normal">（24か月）</span></h2><button type="button" class="btn demo" data-act="resetSim">${icon("rotate")}計画書の前提に戻す</button></div>
+    <div class="row" style="justify-content:space-between"><h2>収益シミュレーション<span class="normal unit">（24か月）</span></h2><button type="button" class="btn demo" data-act="resetSim">${icon("rotate")}計画書の前提に戻す</button></div>
     <div class="knobs">
       ${knob("own","自社で開拓する供給元（月）",0,15,1,"社")}
       ${knob("sm","提携先経由の供給元（月・3か月目〜）",0,15,1,"社")}
@@ -644,6 +644,7 @@ function go(role){ closeSheet(); state.role=role; render(); window.scrollTo(0,0)
 document.addEventListener("click",ev=>{
   const t=ev.target.closest("button"); if(!t) { if(ev.target.id==="overlay") closeSheet(); return; }
   const d=t.dataset, b=state.buyer;
+  if(d.step||d.role||d.open||d.filter||d.jump||d.act==="prefsDone") $("#toast").classList.remove("show");
   if(d.role){ if(d.role!==state.role) go(d.role); else window.scrollTo(0,0); return; }
   if(d.jump){ document.getElementById(d.jump)?.scrollIntoView({block:"start"}); return; }
   if(d.step){ if(!b.verified&&d.step!=="register") return;
