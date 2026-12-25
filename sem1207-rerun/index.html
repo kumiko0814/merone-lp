@@ -387,6 +387,8 @@ details[open] summary{color:var(--wine)}
 // 日時は日本時間。seatLeft は主催者が更新する残席数。
 const sessions=[{start:'2026-12-13T15:00:00+09:00',gift:'2026-12-14T23:59:00+09:00'}];
 const videoId='HulAwRwSxFM', fallbackLength=5786, seatTotal=8, seatLeft=3;
+// 動画は自前の配信（HLS）。YouTube の埋め込みは、LINE の中のブラウザなどで「音を出す」が効かず止まることがあるため使わない（2026-12-25）
+const VIDEO_SRC='/sem1222-rerun/hls/master.m3u8';
 const skipRanges=[[58.4,108.7]];
 let armed=false,soundOn=false;
 const byId=id=>document.getElementById(id);
@@ -516,17 +518,61 @@ function loadError(){
   if(finished)return;
   clearTimeout(bootTimeout);failed=true;ready=false;playing=false;byId('gate').hidden=false;byId('playerBar').hidden=true;tick();
 }
-window.onYouTubeIframeAPIReady=function(){
-  if(finished)return;
-  player=new YT.Player('yt',{videoId,width:'100%',height:'100%',playerVars:{controls:0,disablekb:1,rel:0,playsinline:1,fs:0,iv_load_policy:3,autoplay:0},
-    events:{onReady:()=>{clearTimeout(bootTimeout);if(finished)return;ready=true;failed=false;const duration=player.getDuration();if(duration>600)length=duration;const frame=player.getIframe();frame.title='2027年の税金の話、それに伴うメルカリでの売上の作り方とスクール説明会 の再放送';frame.tabIndex=-1;tick();},
-    onStateChange:event=>{if(event.data===0&&playing)end();},onError:loadError}});
-};
+function setupPlayer(){
+  const v=document.createElement('video');
+  v.muted=true;v.playsInline=true;v.preload='metadata';v.controls=false;v.disablePictureInPicture=true;v.tabIndex=-1;
+  v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.setAttribute('disableremoteplayback','');v.setAttribute('controlslist','nodownload noplaybackrate nofullscreen');
+  v.setAttribute('aria-label','2027年の税金の話、それに伴うメルカリでの売上の作り方とスクール説明会 の再放送');
+  v.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block;background:#0b0b0c;object-fit:contain';
+  byId('yt').replaceChildren(v);
+  let hls=null,pending=null,retryT=0,useNative=false;
+  const setReady=()=>{clearTimeout(bootTimeout);if(finished||ready)return;ready=true;failed=false;tick();};
+  const learn=()=>{const d=v.duration;if(Number.isFinite(d)&&d>600)length=d;if(pending!==null&&v.readyState>=1){const t=pending;pending=null;try{v.currentTime=t;}catch{}}};
+  v.addEventListener('loadedmetadata',learn);v.addEventListener('durationchange',learn);
+  v.addEventListener('ended',()=>{if(playing)end();});
+  player={
+    getDuration:()=>Number.isFinite(v.duration)?v.duration:0,
+    getCurrentTime:()=>pending!==null?pending:v.currentTime,
+    seekTo:t=>{if(v.readyState<1){pending=t;return;}pending=null;try{v.currentTime=t;}catch{}},
+    // 音つきの再生をブラウザが断ったときは、止まったままにせず消音で流し続ける（もう一度タップで音が出る）
+    playVideo:()=>{let p;try{p=v.play();}catch{}if(p&&p.catch)p.catch(err=>{if(err&&err.name==='NotAllowedError'&&!v.muted){v.muted=true;const q=v.play();if(q&&q.catch)q.catch(()=>{});setTimeout(soundLabel,50);}});},
+    pauseVideo:()=>{try{v.pause();}catch{}},
+    stopVideo:()=>{try{v.pause();}catch{}try{if(hls)hls.stopLoad();}catch{}},
+    mute:()=>{v.muted=true;},unMute:()=>{v.muted=false;},isMuted:()=>v.muted,
+    setVolume:x=>{try{v.volume=Math.max(0,Math.min(1,x/100));}catch{}},
+    getPlayerState:()=>v.ended?0:v.paused?2:(v.seeking||v.readyState<3)?3:1
+  };
+  const ua=navigator.userAgent||'';
+  const apple=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)||(/Apple/.test(navigator.vendor||'')&&!/Chrome|CriOS|Chromium|Edg|Android/.test(ua));
+  const nativeOK=!!v.canPlayType('application/vnd.apple.mpegurl');
+  // iPhone・iPad・Mac の Safari（LINE の中も）は直接。それ以外は hls.js（読めない・遅いときは直接）
+  const setupNative=()=>{useNative=true;v.src=VIDEO_SRC;try{v.load();}catch{}setReady();};
+  v.addEventListener('error',()=>{if(!useNative||finished)return;clearTimeout(retryT);retryT=setTimeout(()=>{if(finished)return;try{v.src=VIDEO_SRC;v.load();}catch{}if(playing){player.seekTo(position(elapsed()));player.playVideo();}},3000);});
+  const setupHls=()=>{
+    hls=new Hls({maxBufferLength:40,backBufferLength:30});
+    hls.on(Hls.Events.MANIFEST_PARSED,setReady);
+    hls.on(Hls.Events.ERROR,(_,d)=>{
+      if(!d||!d.fatal)return;
+      if(d.type===Hls.ErrorTypes.MEDIA_ERROR){try{hls.recoverMediaError();}catch{}return;}
+      // 通信の失敗：3秒おいて、読み込み前なら最初から、再生中ならいまの場面から読み直す
+      clearTimeout(retryT);retryT=setTimeout(()=>{if(finished)return;try{if(!ready)hls.loadSource(VIDEO_SRC);else hls.startLoad(playing?position(elapsed()):-1);}catch{}},3000);
+    });
+    hls.loadSource(VIDEO_SRC);hls.attachMedia(v);
+  };
+  if(apple&&nativeOK){setupNative();return;}
+  let picked=false;
+  const fallback=()=>{if(picked)return;picked=true;if(nativeOK)setupNative();else loadError();};
+  const sc=document.createElement('script');sc.async=true;sc.src='https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js';
+  sc.onload=()=>{if(picked)return;if(window.Hls&&Hls.isSupported()){picked=true;setupHls();}else fallback();};
+  sc.onerror=fallback;
+  if(nativeOK)setTimeout(fallback,8000);
+  document.head.appendChild(sc);
+}
 function requestPlayer(){
   if(requested||finished)return;
   requested=true;
   bootTimeout=setTimeout(loadError,16000);
-  const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';tag.onerror=loadError;document.head.appendChild(tag);
+  try{setupPlayer();}catch(e){loadError();}
 }
 function tick(){
   if(now()>=cutoff+60000){setText('seatInfo','特典の受付は終了しました');}
@@ -584,6 +630,7 @@ byId('enter').addEventListener('click',()=>{
   playing=true;byId('gate').hidden=true;byId('playerBar').hidden=false;syncSound();byId('sound').focus({preventScroll:true});
 });
 byId('sound').addEventListener('click',syncSound);
+document.querySelector('.playerCover').addEventListener('click',()=>{if(!playing||!ready||finished)return;let m=true;try{m=player.isMuted();}catch{}if(m||!soundOn)syncSound();});
 byId('retry').addEventListener('click',()=>location.reload());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});
 byId('add-cal').addEventListener('click',()=>{
