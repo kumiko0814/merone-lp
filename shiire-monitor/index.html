@@ -660,7 +660,7 @@ byId('retry').addEventListener('click',()=>location.reload());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});
 // どのLINEから来たかが分かる人（リンクの a=・予約のときの控え）は、言葉を押すとそのLINEが言葉入りでひらく
 (()=>{
-  const LINES={ad:'541gqghq',famm:'964ypdjo',abcash:'915qgamt',she:'258ptodx',bucket:'puz1675a',lili:'619haotm',xmas:'856sfsvy'};
+  const LINES={ad:'541gqghq',famm:'964ypdjo',abcash:'915qgamt',she:'258ptodx',bucket:'puz1675a',lili:'619haotm',xmas:'856sfsvy',shiire:'033etevn'};
   let a=(query.get('a')||query.get('amp;a')||'').trim().toLowerCase();
   if(!LINES.hasOwnProperty(a)){a='';try{const o=JSON.parse(localStorage.getItem('rr_who_shiire')||'null');if(o&&LINES.hasOwnProperty(o.a))a=o.a;}catch(e){}}
   if(!a)return;
