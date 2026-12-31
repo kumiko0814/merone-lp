@@ -7,8 +7,9 @@ for(const item of shots.slice(0,70)) {
  members.get(item.name).push(item);
 }
 for(const rows of members.values()) rows.sort((a,b)=>(a.start||99)-(b.start||99));
-const source=x=>'photos/'+x.id+'.jpg',profile=id=>members.get(get(id).name);
+const source=x=>'photos/'+x.id+'.jpg'+(x.id===76?'?v=2':''),profile=id=>members.get(get(id).name);
 function face(x){
+ if(x.name==='ayano*')return '';
  return '<span class="face" aria-hidden="true"><img loading="lazy" width="'+x.w+'" height="'+x.h+'" src="'+source(x)+'" style="top:'+(x.id===80?-126.67:-10)+'%"></span>'
 }
 function draw(x){
